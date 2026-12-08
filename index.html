@@ -145,7 +145,9 @@
   <div class="bottom-nav"><div class="nav-item" onclick="showTab('customer')"><span>🛵</span>Customer</div><div class="nav-item" onclick="showTab('daftar')"><span>📝</span>Daftar</div><div class="nav-item" onclick="showTab('driver')"><span>👨‍✈️</span>Driver</div><div class="nav-item" onclick="showTab('admin')"><span>🟣</span>Admin</div><div class="nav-item" onclick="showTab('pusat')"><span>👑</span>PUSAT</div><div class="nav-item" onclick="showTab('keamanan')"><span>🔐</span>Aturan</div></div>
 </div>
 <script>
-  var CONFIG = { passAdmin1: "1389", passAdmin2: "1389", passPusat: "3198", waAdmin1: "628XXXXXXXXX", waAdmin2: "628XXXXXXXXX", waPusat: "628XXXXXXXXX", qris: "ISI_NAMA_QRIS", qrisImage: "https://link-foto-qris-lo.jpg", rekening: "BCA - 6630944862 - VICKY MUHAMAD SUGANDA ", tarif: { ZoRide: 4000, ZoCar: 4000, ZoFood: 2900, ZoSend: 2400, ZoJastip: 5500 }, bagiDriver: 85, bagiPusat: 15 };
+  // === GANTI NOMOR DI SINI SAJA - JANGAN GANTI YANG LAIN ===
+  // Cara tulis: 0812xxxx jadi 62812xxxx (0 diganti 62, tanpa +, tanpa spasi)
+  var CONFIG = { passAdmin1: "1389", passAdmin2: "1389", passPusat: "3198", waAdmin1: "6289652234151", waAdmin2: "6281224940162", waPusat: "6285286327502", qris: "ISI_NAMA_QRIS", qrisImage: "https://link-foto-qris-lo.jpg", rekening: "BCA - 6630944862 - VICKY MUHAMAD SUGANDA ", tarif: { ZoRide: 4000, ZoCar: 4000, ZoFood: 2900, ZoSend: 2400, ZoJastip: 5500 }, bagiDriver: 85, bagiPusat: 15 };
   var ROLE_SAYA = "customer";
   var layananAktif = 'ZoRide', adminPilihan = '1', hargaTerakhir = 0, hargaOngkir = 0, hargaBelanja = 0, jarakTerakhir = 0, hargaSebelumPromo = 0;
   var userSekarang = { nama: '', hp: '' }, orderAktif = null, driverLogin = null, driverOnline = false, riwayat = [];
@@ -154,7 +156,6 @@
   var PROMO_LIST = PROMO_DEFAULT;
   try{ var saved = localStorage.getItem('PROMO_ZOPRESS'); if(saved){ var parsed = JSON.parse(saved); if(parsed && parsed.length>0) PROMO_LIST = parsed; } }catch(e){}
   var promoDipakai = null;
-
   function simpanPromo(){ try{ localStorage.setItem('PROMO_ZOPRESS', JSON.stringify(PROMO_LIST)); }catch(e){} }
   function updatePromoAtas(){ var aktif = PROMO_LIST.filter(function(p){return p.aktif;}); var el = document.getElementById('textPromoAtas'); if(el) el.innerText = aktif.length>0 ? aktif[0].kode + ' - ' + aktif[0].ket : 'Mohon maaf, saat ini belum ada promo yang aktif.'; }
   function cekApakahPusat(){ if(ROLE_SAYA !== "pusat"){ alert("Mohon maaf, halaman ini hanya untuk PUSAT. Terima kasih."); return false; } return true; }
@@ -175,24 +176,19 @@
       koordinatDari = { lat: lat, lng: lng };
       var link = 'https://maps.google.com/?q=' + lat + ',' + lng;
       document.getElementById('shareloc').value = link;
-      // Sementara isi dulu, sambil cari nama jalan
       document.getElementById('dari').value = 'Lokasi GPS Saya (mencari nama jalan...)';
       if(statusEl) statusEl.innerText = 'Lokasi GPS didapat, sedang mencari nama jalan...';
-      // Cari nama jalan gratis dari OpenStreetMap
       fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' + lat + '&lon=' + lng + '&accept-language=id')
         .then(function(r){ return r.json(); })
         .then(function(data){
           var alamat = '';
           if(data && data.address){
-            var a = data.address;
-            var bagian = [];
+            var a = data.address; var bagian = [];
             if(a.road) bagian.push(a.road);
             if(a.suburb) bagian.push(a.suburb);
             if(a.village) bagian.push(a.village);
             if(a.city_district) bagian.push(a.city_district);
-            if(a.city) bagian.push(a.city);
-            else if(a.town) bagian.push(a.town);
-            else if(a.county) bagian.push(a.county);
+            if(a.city) bagian.push(a.city); else if(a.town) bagian.push(a.town); else if(a.county) bagian.push(a.county);
             if(a.state) bagian.push(a.state);
             alamat = bagian.join(', ');
           }
@@ -264,6 +260,8 @@
   function tampilBayar(){ var v = document.getElementById('caraBayar').value; var box = document.getElementById('infoBayar'); if(v==='Cash'){ box.classList.add('hidden'); return; } box.classList.remove('hidden'); if(v==='QRIS'){ document.getElementById('judulBayar').innerText = 'Pembayaran QRIS'; document.getElementById('isiBayar').innerText = 'QRIS: ' + CONFIG.qris + ' | Rekening: ' + CONFIG.rekening; var img = document.getElementById('imgQRIS'); if(CONFIG.qrisImage && CONFIG.qrisImage.indexOf('link-foto')===-1){ img.src = CONFIG.qrisImage; img.classList.remove('hidden'); } } else { document.getElementById('judulBayar').innerText = 'Pembayaran Transfer'; document.getElementById('isiBayar').innerText = 'Transfer: ' + CONFIG.rekening; document.getElementById('imgQRIS').classList.add('hidden'); } }
   function salinBayar(){ var teks = document.getElementById('isiBayar').innerText; try{ navigator.clipboard.writeText(teks); alert('Berhasil disalin'); }catch(e){ alert(teks); } }
   function bukaMaps(){ var dari = document.getElementById('dari').value; var ke = document.getElementById('ke').value; var share = document.getElementById('shareloc').value; if(share){ window.open(share, '_blank'); return; } window.open('https://www.google.com/maps/dir/' + encodeURIComponent(dari) + '/' + encodeURIComponent(ke), '_blank'); }
+  // === PERBAIKAN UTAMA: SEMUA WA PAKAI CONFIG, JADI CUKUP GANTI DI ATAS ===
+  function getNomorAdmin(){ return (adminPilihan === '2' ? CONFIG.waAdmin2 : CONFIG.waAdmin1); }
   function pesanKeAdmin(){
     var dari = document.getElementById('dari').value.trim(); var ke = document.getElementById('ke').value.trim();
     if(!dari || !ke){ alert('Mohon isi Lokasi Penjemputan dan Tujuan terlebih dahulu'); return; }
@@ -278,16 +276,16 @@
     var share = document.getElementById('shareloc').value;
     var pesan = 'ORDER ZOPRESS BARU\n\nOrder ID: '+orderId+'\nNama: '+userSekarang.nama+'\nHP: '+userSekarang.hp+'\nLayanan: '+layananAktif+'\nDari: '+dari+'\nKe: '+ke+'\nHarga: Rp '+hargaTerakhir.toLocaleString('id-ID')+'\nShareLoc: '+(share||'-')+'\nBayar: '+document.getElementById('caraBayar').value;
     if(window.supabaseClient){ window.supabaseClient.from('orders').insert([{ nama: userSekarang.nama, hp: userSekarang.hp, layanan: layananAktif, dari: dari, ke: ke, harga: hargaTerakhir, kode: kode, status: 'Cari Driver', admin: adminPilihan }]).then(function(){}); }
-    window.open('https://wa.me/628XXXXXXXXX?text=' + encodeURIComponent(pesan), '_blank');
+    window.open('https://wa.me/' + getNomorAdmin() + '?text=' + encodeURIComponent(pesan), '_blank');
   }
   function batalOrder(){ if(!orderAktif) return; if(!confirm('Apakah Anda yakin ingin membatalkan pesanan?')) return; document.getElementById('kodeCard').classList.add('hidden'); orderAktif = null; alert('Pesanan dibatalkan. Terima kasih.'); }
   function laporBelumKasihKode(){ alert('Terima kasih, laporan Anda sudah kami terima. PUSAT akan segera membantu.'); if(window.supabaseClient) window.supabaseClient.from('laporan').insert([{ jenis: 'Minta Kode via WA', detail: 'Customer belum kasih kode, ada yang minta via WA', nama: userSekarang.nama }]).then(function(){}); }
   function laporSudahKasihKode(){ alert('Terima kasih, PUSAT akan segera menghubungi Anda. Mohon jangan transfer apapun sebelum PUSAT konfirmasi.'); }
   function lupaKode(){ if(orderAktif) alert('Kode Anda: ' + orderAktif.kode); else alert('Belum ada order aktif.'); }
   function driverDimana(){ alert('Driver Anda sedang dalam perjalanan. Silakan tunggu, driver akan menghubungi Anda.'); }
-  function hubungiPusat(){ window.open('https://wa.me/628XXXXXXXXX?text=' + encodeURIComponent('Halo PUSAT, saya butuh bantuan ZOPRESS. Nama: ' + userSekarang.nama), '_blank'); }
+  function hubungiPusat(){ window.open('https://wa.me/' + CONFIG.waPusat + '?text=' + encodeURIComponent('Halo PUSAT, saya butuh bantuan ZOPRESS. Nama: ' + userSekarang.nama), '_blank'); }
   function kasihRating(n){ document.querySelectorAll('.star').forEach(function(s,i){ s.classList.toggle('on', i < n); }); alert('Terima kasih atas rating ' + n + ' bintang Anda.'); }
-  function pesanFood(){ var catatan = document.getElementById('catatanFood').value; var loc = document.getElementById('sharelocFood').value; window.open('https://wa.me/628XXXXXXXXX?text=' + encodeURIComponent('ORDER ZoFood\nCatatan: '+catatan+'\nLokasi: '+loc), '_blank'); }
+  function pesanFood(){ var catatan = document.getElementById('catatanFood').value; var loc = document.getElementById('sharelocFood').value; window.open('https://wa.me/' + getNomorAdmin() + '?text=' + encodeURIComponent('ORDER ZoFood\nCatatan: '+catatan+'\nLokasi: '+loc), '_blank'); }
   function daftarWarung(){ var nama = document.getElementById('wNama').value; if(!nama){ alert('Mohon isi Nama Warung'); return; } document.getElementById('hasilWarung').innerText = 'Terima kasih, warung '+nama+' sudah terkirim ke PUSAT untuk di-ACC.'; if(window.supabaseClient) window.supabaseClient.from('warung').insert([{ nama: nama, pemilik: document.getElementById('wPemilik').value, hp: document.getElementById('wHP').value, menu: document.getElementById('wMenu').value, harga: document.getElementById('wHarga').value, alamat: document.getElementById('wAlamat').value }]).then(function(){}); }
   function loadWarung(){ var el = document.getElementById('listWarung'); if(!el) return; if(!window.supabaseClient){ el.innerHTML = 'Warung Seblak Mantap - Seblak 15.000<br>Warung Nasi Padang - Nasi Padang 20.000'; return; } window.supabaseClient.from('warung').select('*').then(function(res){ if(res.data && res.data.length>0){ el.innerHTML = res.data.map(function(w){ return '<div class="order-item"><b>'+w.nama+'</b><br>'+(w.menu||'')+' - Rp '+(w.harga||'')+'</div>'; }).join(''); } else { el.innerHTML = 'Belum ada warung yang di-ACC PUSAT.'; } }); }
   function daftarDriver(){ var nama = document.getElementById('dNama').value; if(!nama){ alert('Mohon isi Nama Lengkap'); return; } document.getElementById('hasilDaftar').innerText = 'Terima kasih, pendaftaran '+nama+' sudah terkirim. Menunggu verifikasi PUSAT.'; if(window.supabaseClient) window.supabaseClient.from('drivers').insert([{ nama: nama, hp: document.getElementById('dHP').value, plat: document.getElementById('dPlat').value, alamat: document.getElementById('dAlamat').value, layanan: document.getElementById('dLayanan').value, ktp: document.getElementById('dKTP').value, sim: document.getElementById('dSIM').value, pin: document.getElementById('dPIN').value }]).then(function(){}); }
@@ -303,3 +301,4 @@
   updatePromoAtas(); tampilJamAdmin();
 </script>
 </body>
+</html>
