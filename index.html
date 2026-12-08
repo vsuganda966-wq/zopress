@@ -9,7 +9,7 @@
   var SUPABASE_URL = "https://cgbmeqosbbpfigboirgm.supabase.co";
   var SUPABASE_KEY = "sb_publishable_HNTCFqm0xjAVgWwb1rELBg_eTzV7cd0";
   var supabaseClient = null;
-  try{ supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); }catch(e){ console.log('Supabase belum diisi'); }
+  try{ supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); }catch(e){}
   window.supabaseClient = supabaseClient;
 </script>
 <style>
@@ -85,7 +85,8 @@
         <input id="dari" placeholder="Lokasi Penjemputan. Contoh: Perumahan Bekasi Timur" oninput="debounceHarga()">
         <input id="ke" placeholder="Lokasi Tujuan. Contoh: Stasiun Bekasi" oninput="debounceHarga()">
         <input id="shareloc" placeholder="Link ShareLoc Google Maps (Opsional)">
-        <button onclick="shareMyLocation()" class="btn-green">📍 Gunakan Lokasi GPS Saya</button>
+        <button onclick="shareMyLocation()" class="btn-green" type="button" id="btnGPS">📍 Gunakan Lokasi GPS Saya</button>
+        <p id="gpsStatus" style="font-size:12px;color:#00AA13;font-weight:bold;text-align:center"></p>
         <input id="detailJemput" placeholder="Detail: Anda memakai baju apa? Berdiri di mana?">
         <div id="areaSend" style="display:none"><div class="section-title">Detail ZoSend - Kirim Barang</div><div class="info-send"><b>ZoSend = Anda sudah memiliki barangnya.</b><br>Driver hanya menjemput barang di lokasi Anda, kemudian mengantarkannya kepada penerima.</div><select id="jenisSend"><option value="Motor - Max 20kg">Motor - Max 20kg - Rp 2.400/km</option><option value="Mobil - Max 150kg">Mobil - Max 150kg - Rp 4.000/km</option><option value="Pickup - Max 500kg">Pickup - Max 500kg - Rp 5.500/km</option></select><input id="isiPaket" placeholder="Isi Paket: Dokumen / Kue / Baju"><input id="beratPaket" placeholder="Berat Paket: 5kg" type="number" oninput="hitungHarga()"><input id="namaPenerima" placeholder="Nama Penerima + HP Penerima"><input id="detailPaket" placeholder="Catatan: Barang Pecah Belah / Harus Hati-hati"></div>
         <div id="areaJastip" style="display:none"><div class="section-title">Detail ZoJastip - Titip Beli</div><div class="info-jastip"><b>ZoJastip = Anda belum memiliki barangnya.</b><br>Driver akan pergi ke toko, membelikan pesanan Anda, dan mengantarkannya ke lokasi Anda.</div><input id="barangJastip" placeholder="Titip Beli Apa? Contoh: Seblak 2, Es Teh 1"><input id="tokoJastip" placeholder="Nama Toko. Contoh: Alfamart Bekasi Timur"><input id="budgetJastip" placeholder="Budget Belanja Anda: 50000" type="number" oninput="hitungHarga()"><select id="bayarJastip"><option value="Driver Talangi Terlebih Dahulu">Driver Talangi Terlebih Dahulu</option><option value="Transfer ke Driver">Transfer ke Driver Terlebih Dahulu</option><option value="Transfer ke PUSAT">Transfer ke PUSAT Terlebih Dahulu</option></select><input id="detailJastip" placeholder="Catatan: Jangan pedas, ukuran besar, dll"></div>
@@ -149,42 +150,93 @@
   var layananAktif = 'ZoRide', adminPilihan = '1', hargaTerakhir = 0, hargaOngkir = 0, hargaBelanja = 0, jarakTerakhir = 0, hargaSebelumPromo = 0;
   var userSekarang = { nama: '', hp: '' }, orderAktif = null, driverLogin = null, driverOnline = false, riwayat = [];
   var koordinatDari = null, koordinatKe = null, timerHarga = null, blacklistHP = [], fotoKTPData = '', fotoSIMData = '', DAFTAR_WARUNG = [];
-  function simpanJamAdmin(){ if(ROLE_SAYA !== 'pusat' && ROLE_SAYA !== 'admin'){ alert('Mohon maaf, Jam Layanan hanya boleh diatur oleh PUSAT dan Admin. Terima kasih.'); return; } var status = document.getElementById('pilihJamAdmin').value; var teks = document.getElementById('teksJamAdmin').value || 'Buka 08.00 - 21.00 WIB'; try{ localStorage.setItem('JAM_ADMIN_ZOPRESS', JSON.stringify({status: status, teks: teks})); }catch(e){} tampilJamAdmin(); document.getElementById('hasilJamAdmin').innerText = 'Terima kasih, jam layanan berhasil disimpan dan tersimpan permanen.'; }
-  function tampilJamAdmin(){ var data = null; try{ data = JSON.parse(localStorage.getItem('JAM_ADMIN_ZOPRESS') || 'null'); }catch(e){} if(!data) data = {status: 'BUKA', teks: 'Buka 08.00 - 21.00 WIB'}; var statusText = data.status === 'BUKA' ? '🟢 BUKA - Siap Menerima Order' : '🔴 TUTUP - Admin Istirahat'; var el1 = document.getElementById('statusJamAdmin'); if(el1) el1.innerText = statusText; var el2 = document.getElementById('infoJamCustomer'); if(el2) el2.innerText = statusText; var el3 = document.getElementById('teksJamCustomer'); if(el3) el3.innerText = data.teks; }
   var PROMO_DEFAULT = [ { kode: "ZOPRESS10", diskon: 10, ket: "Diskon 10% Semua Layanan", aktif: true }, { kode: "ZOFOOD5", diskon: 5000, ket: "Potongan Rp 5.000 ZoFood", aktif: true }, { kode: "GRATISONGKIR", diskon: 8000, ket: "Potongan Ongkir Rp 8.000", aktif: false } ];
   var PROMO_LIST = PROMO_DEFAULT;
   try{ var saved = localStorage.getItem('PROMO_ZOPRESS'); if(saved){ var parsed = JSON.parse(saved); if(parsed && parsed.length>0) PROMO_LIST = parsed; } }catch(e){}
+  var promoDipakai = null;
+
   function simpanPromo(){ try{ localStorage.setItem('PROMO_ZOPRESS', JSON.stringify(PROMO_LIST)); }catch(e){} }
   function updatePromoAtas(){ var aktif = PROMO_LIST.filter(function(p){return p.aktif;}); var el = document.getElementById('textPromoAtas'); if(el) el.innerText = aktif.length>0 ? aktif[0].kode + ' - ' + aktif[0].ket : 'Mohon maaf, saat ini belum ada promo yang aktif.'; }
-  var promoDipakai = null;
-  function cekApakahPusat(){ if(ROLE_SAYA !== "pusat"){ alert("Mohon maaf, halaman ini hanya untuk PUSAT. Terima kasih atas pengertian Anda."); return false; } return true; }
+  function cekApakahPusat(){ if(ROLE_SAYA !== "pusat"){ alert("Mohon maaf, halaman ini hanya untuk PUSAT. Terima kasih."); return false; } return true; }
+  function simpanJamAdmin(){ if(ROLE_SAYA !== 'pusat' && ROLE_SAYA !== 'admin'){ alert('Mohon maaf, Jam Layanan hanya boleh diatur oleh PUSAT dan Admin. Terima kasih.'); return; } var status = document.getElementById('pilihJamAdmin').value; var teks = document.getElementById('teksJamAdmin').value || 'Buka 08.00 - 21.00 WIB'; try{ localStorage.setItem('JAM_ADMIN_ZOPRESS', JSON.stringify({status: status, teks: teks})); }catch(e){} tampilJamAdmin(); document.getElementById('hasilJamAdmin').innerText = 'Terima kasih, jam layanan berhasil disimpan.'; }
+  function tampilJamAdmin(){ var data = null; try{ data = JSON.parse(localStorage.getItem('JAM_ADMIN_ZOPRESS') || 'null'); }catch(e){} if(!data) data = {status: 'BUKA', teks: 'Buka 08.00 - 21.00 WIB'}; var statusText = data.status === 'BUKA' ? '🟢 BUKA - Siap Menerima Order' : '🔴 TUTUP - Admin Istirahat'; var el1 = document.getElementById('statusJamAdmin'); if(el1) el1.innerText = statusText; var el2 = document.getElementById('infoJamCustomer'); if(el2) el2.innerText = statusText; var el3 = document.getElementById('teksJamCustomer'); if(el3) el3.innerText = data.teks; }
+
+  // === GPS BARU - LANGSUNG JADI NAMA JALAN + LINK AKURAT ===
+  function shareMyLocation(){
+    var statusEl = document.getElementById('gpsStatus');
+    if(statusEl) statusEl.innerText = 'Mencari lokasi GPS... Mohon tunggu...';
+    if(!navigator.geolocation){
+      alert('Mohon maaf, browser ini tidak mendukung GPS. Silakan isi lokasi manual.');
+      if(statusEl) statusEl.innerText = '';
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var lat = pos.coords.latitude; var lng = pos.coords.longitude;
+      koordinatDari = { lat: lat, lng: lng };
+      var link = 'https://maps.google.com/?q=' + lat + ',' + lng;
+      document.getElementById('shareloc').value = link;
+      // Sementara isi dulu, sambil cari nama jalan
+      document.getElementById('dari').value = 'Lokasi GPS Saya (mencari nama jalan...)';
+      if(statusEl) statusEl.innerText = 'Lokasi GPS didapat, sedang mencari nama jalan...';
+      // Cari nama jalan gratis dari OpenStreetMap
+      fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' + lat + '&lon=' + lng + '&accept-language=id')
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          var alamat = '';
+          if(data && data.address){
+            var a = data.address;
+            var bagian = [];
+            if(a.road) bagian.push(a.road);
+            if(a.suburb) bagian.push(a.suburb);
+            if(a.village) bagian.push(a.village);
+            if(a.city_district) bagian.push(a.city_district);
+            if(a.city) bagian.push(a.city);
+            else if(a.town) bagian.push(a.town);
+            else if(a.county) bagian.push(a.county);
+            if(a.state) bagian.push(a.state);
+            alamat = bagian.join(', ');
+          }
+          if(!alamat && data && data.display_name) alamat = data.display_name;
+          if(!alamat) alamat = 'Lokasi GPS Saya';
+          document.getElementById('dari').value = alamat;
+          if(statusEl) statusEl.innerText = 'Lokasi GPS berhasil didapat ✅ - ' + alamat;
+          try{ hitungHarga(); }catch(e){}
+        })
+        .catch(function(){
+          document.getElementById('dari').value = 'Lokasi GPS Saya';
+          if(statusEl) statusEl.innerText = 'Lokasi GPS berhasil didapat ✅';
+          try{ hitungHarga(); }catch(e){}
+        });
+    }, function(err){
+      if(statusEl) statusEl.innerText = '';
+      alert('GPS tidak bisa digunakan. Mohon buka di Chrome dan Izinkan Lokasi, atau isi manual di Google Maps.');
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+  }
+
   function renderPromoPusat(){ var el = document.getElementById('listPromoPusat'); if(!el) return; el.innerHTML = PROMO_LIST.map(function(p,i){ var warna = p.aktif ? '#00AA13' : '#DC2626'; var status = p.aktif ? 'ON - AKTIF' : 'OFF - NONAKTIF'; var btnLabel = p.aktif ? 'Matikan Promo' : 'Nyalakan Promo'; var btnClass = p.aktif ? 'btn-red' : 'btn-green'; return '<div class="order-item"><b>'+p.kode+'</b> - '+p.ket+'<br>Status: <b style="color:'+warna+'">'+status+'</b><br><button onclick="togglePromo('+i+')" class="'+btnClass+'" style="padding:8px">'+btnLabel+'</button> <button onclick="hapusPromo('+i+')" class="btn-black" style="padding:8px">Hapus</button></div>'; }).join(''); updatePromoAtas(); }
-  function togglePromo(i){ if(!cekApakahPusat()) return; PROMO_LIST[i].aktif = !PROMO_LIST[i].aktif; simpanPromo(); renderPromoPusat(); alert('Terima kasih, promo ' + PROMO_LIST[i].kode + ' sekarang ' + (PROMO_LIST[i].aktif ? 'AKTIF dan tersimpan' : 'NONAKTIF dan tersimpan')); }
+  function togglePromo(i){ if(!cekApakahPusat()) return; PROMO_LIST[i].aktif = !PROMO_LIST[i].aktif; simpanPromo(); renderPromoPusat(); alert('Terima kasih, promo ' + PROMO_LIST[i].kode + ' sekarang ' + (PROMO_LIST[i].aktif ? 'AKTIF' : 'NONAKTIF')); }
   function hapusPromo(i){ if(!cekApakahPusat()) return; if(!confirm('Apakah Anda yakin ingin menghapus promo ' + PROMO_LIST[i].kode + '?')) return; PROMO_LIST.splice(i,1); simpanPromo(); renderPromoPusat(); }
-  function buatPromoPusat(){ if(!cekApakahPusat()) return; var kode = document.getElementById('pusatPromoKode').value.trim().toUpperCase(); var diskon = parseInt(document.getElementById('pusatPromoDiskon').value || 0); var ket = document.getElementById('pusatPromoKet').value.trim(); if(!kode || !diskon){ alert('Mohon isi Kode dan Diskon terlebih dahulu'); return; } PROMO_LIST.push({ kode: kode, diskon: diskon, ket: ket, aktif: true }); simpanPromo(); renderPromoPusat(); alert('Terima kasih, promo ' + kode + ' telah dibuat dan langsung AKTIF dan tersimpan'); }
+  function buatPromoPusat(){ if(!cekApakahPusat()) return; var kode = document.getElementById('pusatPromoKode').value.trim().toUpperCase(); var diskon = parseInt(document.getElementById('pusatPromoDiskon').value || 0); var ket = document.getElementById('pusatPromoKet').value.trim(); if(!kode || !diskon){ alert('Mohon isi Kode dan Diskon terlebih dahulu'); return; } PROMO_LIST.push({ kode: kode, diskon: diskon, ket: ket, aktif: true }); simpanPromo(); renderPromoPusat(); alert('Terima kasih, promo ' + kode + ' telah dibuat dan langsung AKTIF'); }
   function pakaiPromo(kode){ document.getElementById('inputPromo').value = kode; cekPromo(); }
-  function cekPromo(){ var kode = document.getElementById('inputPromo').value.trim().toUpperCase(); var ketemu = PROMO_LIST.find(function(p){ return p.kode === kode; }); if(!ketemu){ document.getElementById('hasilPromo').innerText = 'Mohon maaf, kode promo tidak ditemukan. Silakan coba kode lain.'; document.getElementById('hasilPromo').style.color = 'red'; promoDipakai = null; hitungHarga(); return; } if(!ketemu.aktif){ document.getElementById('hasilPromo').innerText = 'Mohon maaf, promo ' + kode + ' sedang NONAKTIF.'; document.getElementById('hasilPromo').style.color = 'red'; promoDipakai = null; hitungHarga(); return; } promoDipakai = ketemu; document.getElementById('hasilPromo').innerText = 'Terima kasih, promo berhasil digunakan: ' + ketemu.ket; document.getElementById('hasilPromo').style.color = '#00AA13'; hitungHarga(); }
+  function cekPromo(){ var kode = document.getElementById('inputPromo').value.trim().toUpperCase(); var ketemu = PROMO_LIST.find(function(p){ return p.kode === kode; }); if(!ketemu){ document.getElementById('hasilPromo').innerText = 'Mohon maaf, kode promo tidak ditemukan.'; document.getElementById('hasilPromo').style.color = 'red'; promoDipakai = null; hitungHarga(); return; } if(!ketemu.aktif){ document.getElementById('hasilPromo').innerText = 'Mohon maaf, promo ' + kode + ' sedang NONAKTIF.'; document.getElementById('hasilPromo').style.color = 'red'; promoDipakai = null; hitungHarga(); return; } promoDipakai = ketemu; document.getElementById('hasilPromo').innerText = 'Terima kasih, promo berhasil digunakan: ' + ketemu.ket; document.getElementById('hasilPromo').style.color = '#00AA13'; hitungHarga(); }
   function potongPromo(){ if(!promoDipakai) return; hargaSebelumPromo = hargaTerakhir; if(promoDipakai.diskon < 100){ hargaTerakhir = Math.round(hargaTerakhir * (100 - promoDipakai.diskon) / 100); } else { hargaTerakhir = Math.max(5000, hargaTerakhir - promoDipakai.diskon); } document.getElementById('harga').innerHTML = '<span class="harga-coret">Rp ' + hargaSebelumPromo.toLocaleString('id-ID') + '</span> ➡️ <b>Rp ' + hargaTerakhir.toLocaleString('id-ID') + '</b> (Setelah Promo ' + promoDipakai.kode + ')'; }
   function bagikanPromo(){ var aktif = PROMO_LIST.filter(function(p){return p.aktif;}); var teks = 'PROMO ZOPRESS BEKASI\n\nHalo, ada promo:\n' + (aktif.length>0 ? aktif.map(function(p){return p.kode + ' - ' + p.ket;}).join('\n') : 'Saat ini belum ada promo') + '\n\nPesan di ZOPRESS, aman dan terpercaya. Terima kasih.'; window.open('https://wa.me/?text=' + encodeURIComponent(teks), '_blank'); }
-  async function kirimPromoKePusat(){ if(!window.supabaseClient){ alert('Mohon maaf, Supabase belum diisi'); return; } var kode = document.getElementById('promoKodeBaru').value.toUpperCase(); var diskon = document.getElementById('promoDiskonBaru').value; var ket = document.getElementById('promoKetBaru').value; if(!kode || !diskon){ alert('Mohon isi Kode dan Diskon terlebih dahulu'); return; } await window.supabaseClient.from('izin').insert([{ jenis: 'Promo Baru', detail: 'Kode: '+kode+' | Diskon: '+diskon+' | Ket: '+ket, nama: userSekarang.nama, status: 'MENUNGGU' }]); document.getElementById('hasilPromoAdmin').innerText = 'Terima kasih, promo '+kode+' telah terkirim ke PUSAT.'; }
   function hitungBagiHasil(total){ var buatDriver = Math.round(total * CONFIG.bagiDriver / 100); var buatPusat = total - buatDriver; return { driver: buatDriver, pusat: buatPusat }; }
   function hitungSetoranLive(){ var total = parseInt(document.getElementById('setorJumlah').value || 0); if(!total) { document.getElementById('hitungSetoranLive').innerText = ''; return; } var bagi = hitungBagiHasil(total); document.getElementById('hitungSetoranLive').innerText = 'Total Cash Rp ' + total.toLocaleString('id-ID') + ' - Setor ke PUSAT (15%): Rp ' + bagi.pusat.toLocaleString('id-ID') + ' - Hak Anda (85%): Rp ' + bagi.driver.toLocaleString('id-ID'); }
-  function hitungSimulasi(){ var totalCash = parseInt(document.getElementById('drvTotalCash').innerText.replace(/[^0-9]/g,'') || 0); if(!totalCash){ document.getElementById('hasilSimulasi').innerText = 'Belum ada order selesai hari ini.'; return; } var bagi = hitungBagiHasil(totalCash); document.getElementById('hasilSimulasi').innerText = 'Simulasi: Total Rp ' + totalCash.toLocaleString('id-ID') + ' - Anda mendapatkan Rp ' + bagi.driver.toLocaleString('id-ID') + ' (85%), PUSAT Rp ' + bagi.pusat.toLocaleString('id-ID') + ' (15%).'; }
+  function hitungSimulasi(){ var totalCash = parseInt((document.getElementById('drvTotalCash').innerText||'').replace(/[^0-9]/g,'') || 0); if(!totalCash){ document.getElementById('hasilSimulasi').innerText = 'Belum ada order selesai hari ini.'; return; } var bagi = hitungBagiHasil(totalCash); document.getElementById('hasilSimulasi').innerText = 'Simulasi: Total Rp ' + totalCash.toLocaleString('id-ID') + ' - Anda mendapatkan Rp ' + bagi.driver.toLocaleString('id-ID') + ' (85%), PUSAT Rp ' + bagi.pusat.toLocaleString('id-ID') + ' (15%).'; }
   function previewFoto(input, prevId){ var f = input.files[0]; if(!f) return; var r = new FileReader(); r.onload = function(e){ document.getElementById(prevId).src = e.target.result; document.getElementById(prevId).classList.remove('hidden'); if(prevId==='prevKTP') fotoKTPData = e.target.result; else fotoSIMData = e.target.result; }; r.readAsDataURL(f); }
-  async function loadBlacklist(){ if(!window.supabaseClient){ blacklistHP = []; renderBlacklist(); return; } try{ var res = await window.supabaseClient.from('blacklist').select('*'); if(res.data) blacklistHP = res.data.map(function(x){return x.hp;}); }catch(e){} renderBlacklist(); }
+  function loadBlacklist(){ if(!window.supabaseClient){ blacklistHP = []; renderBlacklist(); return; } try{ window.supabaseClient.from('blacklist').select('*').then(function(res){ if(res.data) blacklistHP = res.data.map(function(x){return x.hp;}); renderBlacklist(); }); }catch(e){} }
   function renderBlacklist(){ var html = blacklistHP.map(function(h){ return '<div>'+h+' <button class="btn-small btn-white" onclick="hapusBlacklist(\''+h+'\')">Aktifkan Kembali</button></div>'; }).join('') || 'Belum ada yang dinonaktifkan sementara'; var el1=document.getElementById('listBlacklist'); if(el1) el1.innerHTML = html; var el2=document.getElementById('listBlacklistPusat'); if(el2) el2.innerHTML = html; }
   async function tambahBlacklist(){ if(!window.supabaseClient){ alert('Supabase belum diisi'); return; } var hp = document.getElementById('blacklistHP').value.trim(); if(!hp){ alert('Mohon isi HP terlebih dahulu'); return; } var res = await window.supabaseClient.from('blacklist').insert([{ hp: hp, alasan: 'Pesanan Tidak Sesuai' }]); if(res.error){ alert('Mohon maaf, belum berhasil: '+res.error.message); return; } await loadBlacklist(); alert('HP '+hp+' telah dinonaktifkan sementara. Terima kasih.'); }
   async function hapusBlacklist(hp){ if(!window.supabaseClient) return; await window.supabaseClient.from('blacklist').delete().eq('hp', hp); await loadBlacklist(); }
   async function blokirDariOrder(hp){ if(!window.supabaseClient) return; await window.supabaseClient.from('blacklist').insert([{ hp: hp, alasan: 'Pesanan Tidak Sesuai dari Admin' }]); await loadBlacklist(); alert('HP '+hp+' telah dinonaktifkan sementara.'); }
-  async function masuk(){ var n = document.getElementById('loginNama').value.trim(); var h = document.getElementById('loginHP').value.trim(); if(!n || !h){ alert('Mohon isi Nama dan HP terlebih dahulu'); return; } ROLE_SAYA = "customer"; userSekarang = { nama: n, hp: h }; document.getElementById('lockScreen').classList.add('hidden'); document.getElementById('mainApp').classList.remove('hidden'); updatePromoAtas(); tampilJamAdmin(); setTimeout(async function(){ try{ if(window.supabaseClient){ await loadBlacklist(); if(blacklistHP.includes(h)){ alert('Mohon maaf, HP ini sedang nonaktif sementara. Silakan hubungi PUSAT.'); document.getElementById('lockScreen').classList.remove('hidden'); document.getElementById('mainApp').classList.add('hidden'); return; } } try{ aktifkanRealtime(); }catch(e){} try{ loadWarung(); }catch(e){} try{ renderAdminOrder(); }catch(e){} }catch(e){} }, 300); }
-  function loginAdminBaru(){ var pilih = document.getElementById('pilihAdminLogin').value; var pin = String(document.getElementById('pinAdminLogin').value).trim(); if(!pin){ alert('Mohon isi PIN terlebih dahulu'); return; } var benar = (pilih==='1' && pin===String(CONFIG.passAdmin1)) || (pilih==='2' && pin===String(CONFIG.passAdmin2)); if(!benar){ alert('Mohon maaf, PIN tidak sesuai. Silakan coba lagi.'); return; } ROLE_SAYA = "admin"; adminPilihan = pilih; userSekarang = { nama: 'Admin '+pilih, hp: 'Admin' }; document.getElementById('lockScreen').classList.add('hidden'); document.getElementById('mainApp').classList.remove('hidden'); showTab('admin'); tampilJamAdmin(); try{aktifkanRealtime();}catch(e){} }
-  function loginPusatBaru(){ var pin = String(document.getElementById('pinPusatLogin').value).trim(); if(pin !== String(CONFIG.passPusat)){ alert('Mohon maaf, Password tidak sesuai. Silakan coba lagi.'); return; } ROLE_SAYA = "pusat"; userSekarang = { nama: 'PUSAT', hp: 'PUSAT' }; document.getElementById('lockScreen').classList.add('hidden'); document.getElementById('mainApp').classList.remove('hidden'); showTab('pusat'); renderPusat(); try{aktifkanRealtime();}catch(e){} }
+  async function masuk(){ var n = document.getElementById('loginNama').value.trim(); var h = document.getElementById('loginHP').value.trim(); if(!n || !h){ alert('Mohon isi Nama dan HP terlebih dahulu'); return; } ROLE_SAYA = "customer"; userSekarang = { nama: n, hp: h }; document.getElementById('lockScreen').classList.add('hidden'); document.getElementById('mainApp').classList.remove('hidden'); updatePromoAtas(); tampilJamAdmin(); setTimeout(function(){ try{ loadBlacklist(); if(blacklistHP.includes(h)){ alert('Mohon maaf, HP ini sedang nonaktif sementara. Silakan hubungi PUSAT.'); document.getElementById('lockScreen').classList.remove('hidden'); document.getElementById('mainApp').classList.add('hidden'); return; } }catch(e){} try{ loadWarung(); }catch(e){} try{ renderAdminOrder(); }catch(e){} }, 300); }
+  function loginAdminBaru(){ var pilih = document.getElementById('pilihAdminLogin').value; var pin = String(document.getElementById('pinAdminLogin').value).trim(); if(!pin){ alert('Mohon isi PIN terlebih dahulu'); return; } var benar = (pilih==='1' && pin===String(CONFIG.passAdmin1)) || (pilih==='2' && pin===String(CONFIG.passAdmin2)); if(!benar){ alert('Mohon maaf, PIN tidak sesuai. Silakan coba lagi.'); return; } ROLE_SAYA = "admin"; adminPilihan = pilih; userSekarang = { nama: 'Admin '+pilih, hp: 'Admin' }; document.getElementById('lockScreen').classList.add('hidden'); document.getElementById('mainApp').classList.remove('hidden'); showTab('admin'); tampilJamAdmin(); }
+  function loginPusatBaru(){ var pin = String(document.getElementById('pinPusatLogin').value).trim(); if(pin !== String(CONFIG.passPusat)){ alert('Mohon maaf, Password tidak sesuai. Silakan coba lagi.'); return; } ROLE_SAYA = "pusat"; userSekarang = { nama: 'PUSAT', hp: 'PUSAT' }; document.getElementById('lockScreen').classList.add('hidden'); document.getElementById('mainApp').classList.remove('hidden'); showTab('pusat'); renderPusat(); }
   function logout(){ location.reload(); }
-
-  // === BAGIAN YANG SUDAH DIKUNCI - showTab BARU ===
   function showTab(t){
-    if(t==='pusat' && ROLE_SAYA !== 'pusat'){ alert('Mohon maaf, halaman ini hanya untuk PUSAT. Terima kasih atas pengertian Anda.'); return; }
-    if(t==='admin' && ROLE_SAYA !== 'admin' && ROLE_SAYA !== 'pusat'){ alert('Mohon maaf, halaman ini hanya untuk Admin. Terima kasih atas pengertian Anda.'); return; }
+    if(t==='pusat' && ROLE_SAYA !== 'pusat'){ alert('Mohon maaf, halaman ini hanya untuk PUSAT. Terima kasih.'); return; }
+    if(t==='admin' && ROLE_SAYA !== 'admin' && ROLE_SAYA !== 'pusat'){ alert('Mohon maaf, halaman ini hanya untuk Admin. Terima kasih.'); return; }
     ['pageCustomer','pageDaftar','pageDriver','pageAdmin','pagePusat','pageKeamanan'].forEach(function(id){ document.getElementById(id).classList.add('hidden'); });
     if(t==='customer') document.getElementById('pageCustomer').classList.remove('hidden');
     if(t==='daftar') document.getElementById('pageDaftar').classList.remove('hidden');
@@ -193,10 +245,62 @@
     if(t==='admin'){ document.getElementById('pageAdmin').classList.remove('hidden'); renderAdminOrder(); loadBlacklist(); tampilJamAdmin(); var boxJam = document.getElementById('boxJamAdmin'); if(boxJam){ if(ROLE_SAYA === 'pusat' || ROLE_SAYA === 'admin'){ boxJam.classList.remove('hidden'); } else { boxJam.classList.add('hidden'); } } }
     if(t==='pusat'){ document.getElementById('pagePusat').classList.remove('hidden'); if(ROLE_SAYA === "pusat"){ document.getElementById('boxKontrolPromoPusat').classList.remove('hidden'); renderPromoPusat(); } else { document.getElementById('boxKontrolPromoPusat').classList.add('hidden'); } renderPusat(); }
   }
-
-  // === SISA KODE ANDA YANG LAMA, SILAKAN PERTAHANKAN DARI FILE ASLI ===
-  // Dari fungsi pilihAdmin() sampai akhir file, silakan gunakan file asli Anda yang belum terpotong.
-  // Yang terpenting, fungsi showTab di atas sudah diganti dengan yang baru.
+  function pilihAdmin(id){ adminPilihan = id; document.getElementById('adminAktifText').innerText = 'Order akan diproses oleh ADMIN ' + id; }
+  function pilih(layanan){ layananAktif = layanan; document.querySelectorAll('.layanan-card').forEach(function(c){ c.classList.remove('aktif'); }); var card = document.getElementById('card-'+layanan); if(card) card.classList.add('aktif'); var judul = { ZoRide:'🛵 ZoRide - Antar Orang Pakai Motor - Rp 4.000 / km', ZoCar:'🚗 ZoCar - Antar Orang Pakai Mobil - Rp 4.000 / km', ZoFood:'🍔 ZoFood - Pesan Makanan - Rp 2.900 / km', ZoSend:'📦 ZoSend - Kirim Barang - Rp 2.400 / km', ZoJastip:'🛍️ ZoJastip - Titip Beli - Rp 5.500 / km' }; document.getElementById('judulLayanan').innerText = judul[layanan] || layanan; document.getElementById('areaSend').style.display = (layanan==='ZoSend') ? 'block' : 'none'; document.getElementById('areaJastip').style.display = (layanan==='ZoJastip') ? 'block' : 'none'; document.getElementById('areaFood').style.display = (layanan==='ZoFood') ? 'block' : 'none'; var info = { ZoRide:'🛵 <b>ZoRide = Antar Orang Pakai Motor.</b><br>Anda akan diantar oleh driver kami menuju tujuan Anda.', ZoCar:'🚗 <b>ZoCar = Antar Orang Pakai Mobil.</b>', ZoFood:'🍔 <b>ZoFood = Pesan Makanan.</b>', ZoSend:'📦 <b>ZoSend = Kirim Barang.</b>', ZoJastip:'🛍️ <b>ZoJastip = Titip Beli.</b>' }; document.getElementById('infoLayanan').innerHTML = info[layanan]; hitungHarga(); }
+  function debounceHarga(){ clearTimeout(timerHarga); timerHarga = setTimeout(hitungHarga, 500); }
+  function hitungHarga(){
+    var dari = document.getElementById('dari').value.trim(); var ke = document.getElementById('ke').value.trim();
+    if(!dari || !ke){ document.getElementById('harga').innerText = 'Harga: -'; document.getElementById('jarak').innerText = 'Jarak: -'; return; }
+    var jarak = 5; jarakTerakhir = jarak;
+    var tarif = CONFIG.tarif[layananAktif] || 4000;
+    var total = Math.max(10000, Math.round(jarak * tarif));
+    if(layananAktif==='ZoJastip'){ var budget = parseInt(document.getElementById('budgetJastip').value || 0); total = total + budget; hargaBelanja = budget; }
+    if(layananAktif==='ZoSend'){ total = Math.max(10000, Math.round(jarak * 2400)); }
+    hargaTerakhir = total; hargaOngkir = total;
+    document.getElementById('jarak').innerText = 'Jarak: ~' + jarak + ' km (estimasi)';
+    document.getElementById('harga').innerText = 'Harga: Rp ' + total.toLocaleString('id-ID');
+    if(promoDipakai) potongPromo();
+  }
+  function tampilBayar(){ var v = document.getElementById('caraBayar').value; var box = document.getElementById('infoBayar'); if(v==='Cash'){ box.classList.add('hidden'); return; } box.classList.remove('hidden'); if(v==='QRIS'){ document.getElementById('judulBayar').innerText = 'Pembayaran QRIS'; document.getElementById('isiBayar').innerText = 'QRIS: ' + CONFIG.qris + ' | Rekening: ' + CONFIG.rekening; var img = document.getElementById('imgQRIS'); if(CONFIG.qrisImage && CONFIG.qrisImage.indexOf('link-foto')===-1){ img.src = CONFIG.qrisImage; img.classList.remove('hidden'); } } else { document.getElementById('judulBayar').innerText = 'Pembayaran Transfer'; document.getElementById('isiBayar').innerText = 'Transfer: ' + CONFIG.rekening; document.getElementById('imgQRIS').classList.add('hidden'); } }
+  function salinBayar(){ var teks = document.getElementById('isiBayar').innerText; try{ navigator.clipboard.writeText(teks); alert('Berhasil disalin'); }catch(e){ alert(teks); } }
+  function bukaMaps(){ var dari = document.getElementById('dari').value; var ke = document.getElementById('ke').value; var share = document.getElementById('shareloc').value; if(share){ window.open(share, '_blank'); return; } window.open('https://www.google.com/maps/dir/' + encodeURIComponent(dari) + '/' + encodeURIComponent(ke), '_blank'); }
+  function pesanKeAdmin(){
+    var dari = document.getElementById('dari').value.trim(); var ke = document.getElementById('ke').value.trim();
+    if(!dari || !ke){ alert('Mohon isi Lokasi Penjemputan dan Tujuan terlebih dahulu'); return; }
+    hitungHarga();
+    var kode = String(Math.floor(1000 + Math.random()*9000));
+    var orderId = 'ZO' + Date.now().toString().slice(-6);
+    orderAktif = { id: orderId, kode: kode, dari: dari, ke: ke, layanan: layananAktif, harga: hargaTerakhir, nama: userSekarang.nama, hp: userSekarang.hp };
+    document.getElementById('kodeCard').classList.remove('hidden');
+    document.getElementById('kodeTampil').innerText = kode;
+    document.getElementById('orderIdTampil').innerText = orderId;
+    document.getElementById('boxBantuan').classList.remove('hidden');
+    var share = document.getElementById('shareloc').value;
+    var pesan = 'ORDER ZOPRESS BARU\n\nOrder ID: '+orderId+'\nNama: '+userSekarang.nama+'\nHP: '+userSekarang.hp+'\nLayanan: '+layananAktif+'\nDari: '+dari+'\nKe: '+ke+'\nHarga: Rp '+hargaTerakhir.toLocaleString('id-ID')+'\nShareLoc: '+(share||'-')+'\nBayar: '+document.getElementById('caraBayar').value;
+    if(window.supabaseClient){ window.supabaseClient.from('orders').insert([{ nama: userSekarang.nama, hp: userSekarang.hp, layanan: layananAktif, dari: dari, ke: ke, harga: hargaTerakhir, kode: kode, status: 'Cari Driver', admin: adminPilihan }]).then(function(){}); }
+    window.open('https://wa.me/628XXXXXXXXX?text=' + encodeURIComponent(pesan), '_blank');
+  }
+  function batalOrder(){ if(!orderAktif) return; if(!confirm('Apakah Anda yakin ingin membatalkan pesanan?')) return; document.getElementById('kodeCard').classList.add('hidden'); orderAktif = null; alert('Pesanan dibatalkan. Terima kasih.'); }
+  function laporBelumKasihKode(){ alert('Terima kasih, laporan Anda sudah kami terima. PUSAT akan segera membantu.'); if(window.supabaseClient) window.supabaseClient.from('laporan').insert([{ jenis: 'Minta Kode via WA', detail: 'Customer belum kasih kode, ada yang minta via WA', nama: userSekarang.nama }]).then(function(){}); }
+  function laporSudahKasihKode(){ alert('Terima kasih, PUSAT akan segera menghubungi Anda. Mohon jangan transfer apapun sebelum PUSAT konfirmasi.'); }
+  function lupaKode(){ if(orderAktif) alert('Kode Anda: ' + orderAktif.kode); else alert('Belum ada order aktif.'); }
+  function driverDimana(){ alert('Driver Anda sedang dalam perjalanan. Silakan tunggu, driver akan menghubungi Anda.'); }
+  function hubungiPusat(){ window.open('https://wa.me/628XXXXXXXXX?text=' + encodeURIComponent('Halo PUSAT, saya butuh bantuan ZOPRESS. Nama: ' + userSekarang.nama), '_blank'); }
+  function kasihRating(n){ document.querySelectorAll('.star').forEach(function(s,i){ s.classList.toggle('on', i < n); }); alert('Terima kasih atas rating ' + n + ' bintang Anda.'); }
+  function pesanFood(){ var catatan = document.getElementById('catatanFood').value; var loc = document.getElementById('sharelocFood').value; window.open('https://wa.me/628XXXXXXXXX?text=' + encodeURIComponent('ORDER ZoFood\nCatatan: '+catatan+'\nLokasi: '+loc), '_blank'); }
+  function daftarWarung(){ var nama = document.getElementById('wNama').value; if(!nama){ alert('Mohon isi Nama Warung'); return; } document.getElementById('hasilWarung').innerText = 'Terima kasih, warung '+nama+' sudah terkirim ke PUSAT untuk di-ACC.'; if(window.supabaseClient) window.supabaseClient.from('warung').insert([{ nama: nama, pemilik: document.getElementById('wPemilik').value, hp: document.getElementById('wHP').value, menu: document.getElementById('wMenu').value, harga: document.getElementById('wHarga').value, alamat: document.getElementById('wAlamat').value }]).then(function(){}); }
+  function loadWarung(){ var el = document.getElementById('listWarung'); if(!el) return; if(!window.supabaseClient){ el.innerHTML = 'Warung Seblak Mantap - Seblak 15.000<br>Warung Nasi Padang - Nasi Padang 20.000'; return; } window.supabaseClient.from('warung').select('*').then(function(res){ if(res.data && res.data.length>0){ el.innerHTML = res.data.map(function(w){ return '<div class="order-item"><b>'+w.nama+'</b><br>'+(w.menu||'')+' - Rp '+(w.harga||'')+'</div>'; }).join(''); } else { el.innerHTML = 'Belum ada warung yang di-ACC PUSAT.'; } }); }
+  function daftarDriver(){ var nama = document.getElementById('dNama').value; if(!nama){ alert('Mohon isi Nama Lengkap'); return; } document.getElementById('hasilDaftar').innerText = 'Terima kasih, pendaftaran '+nama+' sudah terkirim. Menunggu verifikasi PUSAT.'; if(window.supabaseClient) window.supabaseClient.from('drivers').insert([{ nama: nama, hp: document.getElementById('dHP').value, plat: document.getElementById('dPlat').value, alamat: document.getElementById('dAlamat').value, layanan: document.getElementById('dLayanan').value, ktp: document.getElementById('dKTP').value, sim: document.getElementById('dSIM').value, pin: document.getElementById('dPIN').value }]).then(function(){}); }
+  function loginDriver(){ var hp = document.getElementById('driverHPLogin').value; var pin = document.getElementById('driverPINLogin').value; if(!hp || !pin){ document.getElementById('driverLoginMsg').innerText = 'Mohon isi HP dan PIN'; return; } document.getElementById('driverDashboard').classList.remove('hidden'); document.getElementById('driverNamaTampil').innerText = 'Driver - ' + hp; document.getElementById('driverLoginMsg').innerText = ''; driverLogin = { hp: hp }; }
+  function toggleOnline(){ driverOnline = !driverOnline; document.getElementById('driverStatus').innerText = driverOnline ? 'ONLINE' : 'OFFLINE'; alert(driverOnline ? 'Anda ONLINE, siap menerima order.' : 'Anda OFFLINE.'); }
+  function verifikasiKodeDriver(){ var kode = document.getElementById('inputKodeDriver').value; if(!kode){ alert('Mohon isi kode 4 digit'); return; } if(orderAktif && kode !== orderAktif.kode){ alert('Mohon maaf, kode tidak sesuai.'); return; } alert('Terima kasih, order selesai. Kode terverifikasi.'); document.getElementById('statusKode').innerText = 'Selesai'; }
+  function kirimSetoran(){ var nama = document.getElementById('setorNama').value; var jml = document.getElementById('setorJumlah').value; if(!nama || !jml){ alert('Mohon isi Nama dan Jumlah'); return; } document.getElementById('setorMsg').innerText = 'Terima kasih, setoran '+nama+' Rp '+parseInt(jml).toLocaleString('id-ID')+' terkirim ke PUSAT.'; if(window.supabaseClient) window.supabaseClient.from('setoran').insert([{ nama: nama, jumlah: parseInt(jml) }]).then(function(){}); }
+  function renderAdminOrder(){ var el = document.getElementById('listOrderAdmin'); if(!el) return; if(orderAktif){ el.innerHTML = '<div class="order-item"><b>'+orderAktif.id+'</b> - '+orderAktif.layanan+'<br>'+orderAktif.nama+' - '+orderAktif.hp+'<br>Dari: '+orderAktif.dari+'<br>Ke: '+orderAktif.ke+'<br>Harga: Rp '+orderAktif.harga.toLocaleString('id-ID')+'</div>'; } else { el.innerHTML = 'Belum ada order'; } }
+  async function kirimPromoKePusat(){ if(!window.supabaseClient){ alert('Mohon maaf, Supabase belum diisi'); return; } var kode = document.getElementById('promoKodeBaru').value.toUpperCase(); var diskon = document.getElementById('promoDiskonBaru').value; var ket = document.getElementById('promoKetBaru').value; if(!kode || !diskon){ alert('Mohon isi Kode dan Diskon terlebih dahulu'); return; } await window.supabaseClient.from('izin').insert([{ jenis: 'Promo Baru', detail: 'Kode: '+kode+' | Diskon: '+diskon+' | Ket: '+ket, nama: userSekarang.nama, status: 'MENUNGGU' }]); document.getElementById('hasilPromoAdmin').innerText = 'Terima kasih, promo '+kode+' telah terkirim ke PUSAT.'; }
+  async function kirimIzin(){ if(!window.supabaseClient){ alert('Supabase belum diisi'); return; } var jenis = document.getElementById('jenisIzin').value; var detail = document.getElementById('detailIzin').value; var nama = document.getElementById('namaPengaju').value; await window.supabaseClient.from('izin').insert([{ jenis: jenis, detail: detail, nama: nama, status: 'MENUNGGU' }]); document.getElementById('statusKirim').innerText = 'Terima kasih, izin '+jenis+' telah terkirim ke PUSAT.'; }
+  function renderPusat(){ var el = document.getElementById('listSemuaOrder'); if(el) el.innerHTML = orderAktif ? '<div class="order-item">'+orderAktif.id+' - '+orderAktif.layanan+' - Rp '+orderAktif.harga.toLocaleString('id-ID')+'</div>' : 'Belum ada order'; updatePromoAtas(); tampilJamAdmin(); }
+  function aktifkanRealtime(){}
+  updatePromoAtas(); tampilJamAdmin();
 </script>
 </body>
 </html>
