@@ -82,13 +82,13 @@
           <div class="layanan-card" style="background:#F0FDF4;border-color:#00AA13" onclick="showTab('keamanan')"><span>🔐</span><b>Aturan</b><small>Keamanan<br>ZOPRESS</small></div>
         </div>
         <div id="infoLayanan" class="info-send">🛵 <b>ZoRide = Antar Orang Pakai Motor.</b><br>Anda akan diantar oleh driver kami menuju tujuan Anda.</div>
-        <input id="dari" placeholder="Lokasi Penjemputan. Contoh: Perumahan Bekasi Timur" oninput="debounceHarga()">
+        <input id="dari" placeholder="Lokasi Penjemputan. Contoh: Perumahan Bekasi Timur" oninput="dariDiubahManual()">
         <input id="ke" placeholder="Lokasi Tujuan. Contoh: Stasiun Bekasi" oninput="debounceHarga()">
         <input id="shareloc" placeholder="Link ShareLoc Google Maps (Opsional)">
         <button onclick="shareMyLocation()" class="btn-green" type="button" id="btnGPS">📍 Gunakan Lokasi GPS Saya</button>
         <p id="gpsStatus" style="font-size:12px;color:#00AA13;font-weight:bold;text-align:center"></p>
         <input id="detailJemput" placeholder="Detail: Anda memakai baju apa? Berdiri di mana?">
-        <div id="areaSend" style="display:none"><div class="section-title">Detail ZoSend - Kirim Barang</div><div class="info-send"><b>ZoSend = Anda sudah memiliki barangnya.</b><br>Driver hanya menjemput barang di lokasi Anda, kemudian mengantarkannya kepada penerima.</div><select id="jenisSend"><option value="Motor - Max 20kg">Motor - Max 20kg - Rp 2.400/km</option><option value="Mobil - Max 150kg">Mobil - Max 150kg - Rp 4.000/km</option><option value="Pickup - Max 500kg">Pickup - Max 500kg - Rp 5.500/km</option></select><input id="isiPaket" placeholder="Isi Paket: Dokumen / Kue / Baju"><input id="beratPaket" placeholder="Berat Paket: 5kg" type="number" oninput="hitungHarga()"><input id="namaPenerima" placeholder="Nama Penerima + HP Penerima"><input id="detailPaket" placeholder="Catatan: Barang Pecah Belah / Harus Hati-hati"></div>
+        <div id="areaSend" style="display:none"><div class="section-title">Detail ZoSend - Kirim Barang</div><div class="info-send"><b>ZoSend = Anda sudah memiliki barangnya.</b><br>Driver hanya menjemput barang di lokasi Anda, kemudian mengantarkannya kepada penerima.</div><select id="jenisSend" onchange="hitungHarga()"><option value="Motor - Max 20kg">Motor - Max 20kg - Rp 2.400/km</option><option value="Mobil - Max 150kg">Mobil - Max 150kg - Rp 4.000/km</option><option value="Pickup - Max 500kg">Pickup - Max 500kg - Rp 5.500/km</option></select><input id="isiPaket" placeholder="Isi Paket: Dokumen / Kue / Baju"><input id="beratPaket" placeholder="Berat Paket: 5kg" type="number" oninput="hitungHarga()"><input id="namaPenerima" placeholder="Nama Penerima + HP Penerima"><input id="detailPaket" placeholder="Catatan: Barang Pecah Belah / Harus Hati-hati"></div>
         <div id="areaJastip" style="display:none"><div class="section-title">Detail ZoJastip - Titip Beli</div><div class="info-jastip"><b>ZoJastip = Anda belum memiliki barangnya.</b><br>Driver akan pergi ke toko, membelikan pesanan Anda, dan mengantarkannya ke lokasi Anda.</div><input id="barangJastip" placeholder="Titip Beli Apa? Contoh: Seblak 2, Es Teh 1"><input id="tokoJastip" placeholder="Nama Toko. Contoh: Alfamart Bekasi Timur"><input id="budgetJastip" placeholder="Budget Belanja Anda: 50000" type="number" oninput="hitungHarga()"><select id="bayarJastip"><option value="Driver Talangi Terlebih Dahulu">Driver Talangi Terlebih Dahulu</option><option value="Transfer ke Driver">Transfer ke Driver Terlebih Dahulu</option><option value="Transfer ke PUSAT">Transfer ke PUSAT Terlebih Dahulu</option></select><input id="detailJastip" placeholder="Catatan: Jangan pedas, ukuran besar, dll"></div>
         <p id="harga" style="font-weight:bold">Harga: -</p><p id="jarak">Jarak: -</p>
         <div class="section-title">Kode Promo</div><input id="inputPromo" placeholder="Masukkan Kode Promo: ZOPRESS10"><button onclick="cekPromo()" class="btn-white">Cek Promo</button><p id="hasilPromo" style="font-size:12px;color:#00AA13;font-weight:bold"></p>
@@ -145,8 +145,6 @@
   <div class="bottom-nav"><div class="nav-item" onclick="showTab('customer')"><span>🛵</span>Customer</div><div class="nav-item" onclick="showTab('daftar')"><span>📝</span>Daftar</div><div class="nav-item" onclick="showTab('driver')"><span>👨‍✈️</span>Driver</div><div class="nav-item" onclick="showTab('admin')"><span>🟣</span>Admin</div><div class="nav-item" onclick="showTab('pusat')"><span>👑</span>PUSAT</div><div class="nav-item" onclick="showTab('keamanan')"><span>🔐</span>Aturan</div></div>
 </div>
 <script>
-  // === GANTI NOMOR DI SINI SAJA - JANGAN GANTI YANG LAIN ===
-  // Cara tulis: 0812xxxx jadi 62812xxxx (0 diganti 62, tanpa +, tanpa spasi)
   var CONFIG = { passAdmin1: "1389", passAdmin2: "1389", passPusat: "3198", waAdmin1: "6289652234151", waAdmin2: "6281224940162", waPusat: "6285286327502", qris: "ISI_NAMA_QRIS", qrisImage: "https://link-foto-qris-lo.jpg", rekening: "BCA - 6630944862 - VICKY MUHAMAD SUGANDA ", tarif: { ZoRide: 4000, ZoCar: 4000, ZoFood: 2900, ZoSend: 2400, ZoJastip: 5500 }, bagiDriver: 85, bagiPusat: 15 };
   var ROLE_SAYA = "customer";
   var layananAktif = 'ZoRide', adminPilihan = '1', hargaTerakhir = 0, hargaOngkir = 0, hargaBelanja = 0, jarakTerakhir = 0, hargaSebelumPromo = 0;
@@ -161,16 +159,10 @@
   function cekApakahPusat(){ if(ROLE_SAYA !== "pusat"){ alert("Mohon maaf, halaman ini hanya untuk PUSAT. Terima kasih."); return false; } return true; }
   function simpanJamAdmin(){ if(ROLE_SAYA !== 'pusat' && ROLE_SAYA !== 'admin'){ alert('Mohon maaf, Jam Layanan hanya boleh diatur oleh PUSAT dan Admin. Terima kasih.'); return; } var status = document.getElementById('pilihJamAdmin').value; var teks = document.getElementById('teksJamAdmin').value || 'Buka 08.00 - 21.00 WIB'; try{ localStorage.setItem('JAM_ADMIN_ZOPRESS', JSON.stringify({status: status, teks: teks})); }catch(e){} tampilJamAdmin(); document.getElementById('hasilJamAdmin').innerText = 'Terima kasih, jam layanan berhasil disimpan.'; }
   function tampilJamAdmin(){ var data = null; try{ data = JSON.parse(localStorage.getItem('JAM_ADMIN_ZOPRESS') || 'null'); }catch(e){} if(!data) data = {status: 'BUKA', teks: 'Buka 08.00 - 21.00 WIB'}; var statusText = data.status === 'BUKA' ? '🟢 BUKA - Siap Menerima Order' : '🔴 TUTUP - Admin Istirahat'; var el1 = document.getElementById('statusJamAdmin'); if(el1) el1.innerText = statusText; var el2 = document.getElementById('infoJamCustomer'); if(el2) el2.innerText = statusText; var el3 = document.getElementById('teksJamCustomer'); if(el3) el3.innerText = data.teks; }
-
-  // === GPS BARU - LANGSUNG JADI NAMA JALAN + LINK AKURAT ===
   function shareMyLocation(){
     var statusEl = document.getElementById('gpsStatus');
     if(statusEl) statusEl.innerText = 'Mencari lokasi GPS... Mohon tunggu...';
-    if(!navigator.geolocation){
-      alert('Mohon maaf, browser ini tidak mendukung GPS. Silakan isi lokasi manual.');
-      if(statusEl) statusEl.innerText = '';
-      return;
-    }
+    if(!navigator.geolocation){ alert('Mohon maaf, browser ini tidak mendukung GPS. Silakan isi lokasi manual.'); if(statusEl) statusEl.innerText = ''; return; }
     navigator.geolocation.getCurrentPosition(function(pos){
       var lat = pos.coords.latitude; var lng = pos.coords.longitude;
       koordinatDari = { lat: lat, lng: lng };
@@ -182,33 +174,16 @@
         .then(function(r){ return r.json(); })
         .then(function(data){
           var alamat = '';
-          if(data && data.address){
-            var a = data.address; var bagian = [];
-            if(a.road) bagian.push(a.road);
-            if(a.suburb) bagian.push(a.suburb);
-            if(a.village) bagian.push(a.village);
-            if(a.city_district) bagian.push(a.city_district);
-            if(a.city) bagian.push(a.city); else if(a.town) bagian.push(a.town); else if(a.county) bagian.push(a.county);
-            if(a.state) bagian.push(a.state);
-            alamat = bagian.join(', ');
-          }
+          if(data && data.address){ var a = data.address; var bagian = []; if(a.road) bagian.push(a.road); if(a.suburb) bagian.push(a.suburb); if(a.village) bagian.push(a.village); if(a.city_district) bagian.push(a.city_district); if(a.city) bagian.push(a.city); else if(a.town) bagian.push(a.town); else if(a.county) bagian.push(a.county); if(a.state) bagian.push(a.state); alamat = bagian.join(', '); }
           if(!alamat && data && data.display_name) alamat = data.display_name;
           if(!alamat) alamat = 'Lokasi GPS Saya';
           document.getElementById('dari').value = alamat;
           if(statusEl) statusEl.innerText = 'Lokasi GPS berhasil didapat ✅ - ' + alamat;
           try{ hitungHarga(); }catch(e){}
         })
-        .catch(function(){
-          document.getElementById('dari').value = 'Lokasi GPS Saya';
-          if(statusEl) statusEl.innerText = 'Lokasi GPS berhasil didapat ✅';
-          try{ hitungHarga(); }catch(e){}
-        });
-    }, function(err){
-      if(statusEl) statusEl.innerText = '';
-      alert('GPS tidak bisa digunakan. Mohon buka di Chrome dan Izinkan Lokasi, atau isi manual di Google Maps.');
-    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+        .catch(function(){ document.getElementById('dari').value = 'Lokasi GPS Saya'; if(statusEl) statusEl.innerText = 'Lokasi GPS berhasil didapat ✅'; try{ hitungHarga(); }catch(e){} });
+    }, function(err){ if(statusEl) statusEl.innerText = ''; alert('GPS tidak bisa digunakan. Mohon buka di Chrome dan Izinkan Lokasi, atau isi manual di Google Maps.'); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
   }
-
   function renderPromoPusat(){ var el = document.getElementById('listPromoPusat'); if(!el) return; el.innerHTML = PROMO_LIST.map(function(p,i){ var warna = p.aktif ? '#00AA13' : '#DC2626'; var status = p.aktif ? 'ON - AKTIF' : 'OFF - NONAKTIF'; var btnLabel = p.aktif ? 'Matikan Promo' : 'Nyalakan Promo'; var btnClass = p.aktif ? 'btn-red' : 'btn-green'; return '<div class="order-item"><b>'+p.kode+'</b> - '+p.ket+'<br>Status: <b style="color:'+warna+'">'+status+'</b><br><button onclick="togglePromo('+i+')" class="'+btnClass+'" style="padding:8px">'+btnLabel+'</button> <button onclick="hapusPromo('+i+')" class="btn-black" style="padding:8px">Hapus</button></div>'; }).join(''); updatePromoAtas(); }
   function togglePromo(i){ if(!cekApakahPusat()) return; PROMO_LIST[i].aktif = !PROMO_LIST[i].aktif; simpanPromo(); renderPromoPusat(); alert('Terima kasih, promo ' + PROMO_LIST[i].kode + ' sekarang ' + (PROMO_LIST[i].aktif ? 'AKTIF' : 'NONAKTIF')); }
   function hapusPromo(i){ if(!cekApakahPusat()) return; if(!confirm('Apakah Anda yakin ingin menghapus promo ' + PROMO_LIST[i].kode + '?')) return; PROMO_LIST.splice(i,1); simpanPromo(); renderPromoPusat(); }
@@ -243,29 +218,23 @@
   }
   function pilihAdmin(id){ adminPilihan = id; document.getElementById('adminAktifText').innerText = 'Order akan diproses oleh ADMIN ' + id; }
   function pilih(layanan){ layananAktif = layanan; document.querySelectorAll('.layanan-card').forEach(function(c){ c.classList.remove('aktif'); }); var card = document.getElementById('card-'+layanan); if(card) card.classList.add('aktif'); var judul = { ZoRide:'🛵 ZoRide - Antar Orang Pakai Motor - Rp 4.000 / km', ZoCar:'🚗 ZoCar - Antar Orang Pakai Mobil - Rp 4.000 / km', ZoFood:'🍔 ZoFood - Pesan Makanan - Rp 2.900 / km', ZoSend:'📦 ZoSend - Kirim Barang - Rp 2.400 / km', ZoJastip:'🛍️ ZoJastip - Titip Beli - Rp 5.500 / km' }; document.getElementById('judulLayanan').innerText = judul[layanan] || layanan; document.getElementById('areaSend').style.display = (layanan==='ZoSend') ? 'block' : 'none'; document.getElementById('areaJastip').style.display = (layanan==='ZoJastip') ? 'block' : 'none'; document.getElementById('areaFood').style.display = (layanan==='ZoFood') ? 'block' : 'none'; var info = { ZoRide:'🛵 <b>ZoRide = Antar Orang Pakai Motor.</b><br>Anda akan diantar oleh driver kami menuju tujuan Anda.', ZoCar:'🚗 <b>ZoCar = Antar Orang Pakai Mobil.</b>', ZoFood:'🍔 <b>ZoFood = Pesan Makanan.</b>', ZoSend:'📦 <b>ZoSend = Kirim Barang.</b>', ZoJastip:'🛍️ <b>ZoJastip = Titip Beli.</b>' }; document.getElementById('infoLayanan').innerHTML = info[layanan]; hitungHarga(); }
-  function debounceHarga(){ clearTimeout(timerHarga); timerHarga = setTimeout(hitungHarga, 500); }
-  function hitungHarga(){
-    var dari = document.getElementById('dari').value.trim(); var ke = document.getElementById('ke').value.trim();
-    if(!dari || !ke){ document.getElementById('harga').innerText = 'Harga: -'; document.getElementById('jarak').innerText = 'Jarak: -'; return; }
-    var jarak = 5; jarakTerakhir = jarak;
-    var tarif = CONFIG.tarif[layananAktif] || 4000;
-    var total = Math.max(10000, Math.round(jarak * tarif));
-    if(layananAktif==='ZoJastip'){ var budget = parseInt(document.getElementById('budgetJastip').value || 0); total = total + budget; hargaBelanja = budget; }
-    if(layananAktif==='ZoSend'){ total = Math.max(10000, Math.round(jarak * 2400)); }
-    hargaTerakhir = total; hargaOngkir = total;
-    document.getElementById('jarak').innerText = 'Jarak: ~' + jarak + ' km (estimasi)';
-    document.getElementById('harga').innerText = 'Harga: Rp ' + total.toLocaleString('id-ID');
-    if(promoDipakai) potongPromo();
-  }
+  function dariDiubahManual(){ koordinatDari = null; debounceHarga(); }
+  function debounceHarga(){ clearTimeout(timerHarga); timerHarga = setTimeout(hitungHarga, 1000); }
+  var cacheKoordinat = {};
+  function hitungJarakKm(lat1, lon1, lat2, lon2){ var R = 6371; var dLat = (lat2-lat1)*Math.PI/180; var dLon = (lon2-lon1)*Math.PI/180; var a = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)*Math.sin(dLon/2); return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)); }
+  async function cariKoordinat(teks){ var key = teks.toLowerCase().trim(); if(cacheKoordinat[key]) return cacheKoordinat[key]; var q = teks; if(q.toLowerCase().indexOf('bekasi')===-1 && q.toLowerCase().indexOf('jakarta')===-1) q = q + ', Bekasi, Indonesia'; else q = q + ', Indonesia'; try{ var r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(q) + '&accept-language=id'); var d = await r.json(); if(d && d.length>0){ var hasil = { lat: parseFloat(d[0].lat), lng: parseFloat(d[0].lon) }; cacheKoordinat[key] = hasil; return hasil; } }catch(e){} return null; }
+  function tarifSekarang(){ if(layananAktif==='ZoSend'){ var jenis = document.getElementById('jenisSend').value || ''; if(jenis.indexOf('Pickup')!==-1) return 5500; if(jenis.indexOf('Mobil')!==-1) return 4000; return 2400; } return CONFIG.tarif[layananAktif] || 4000; }
+  function tampilkanHarga(jarak, labelJarak){ jarakTerakhir = jarak; var tarif = tarifSekarang(); var total = Math.max(10000, Math.round(jarak * tarif)); if(layananAktif==='ZoJastip'){ var budget = parseInt(document.getElementById('budgetJastip').value || 0); total = total + budget; hargaBelanja = budget; } hargaTerakhir = total; hargaOngkir = total; document.getElementById('jarak').innerText = 'Jarak: ~' + jarak.toFixed(1) + ' km ' + (labelJarak || ''); document.getElementById('harga').innerText = 'Harga: Rp ' + total.toLocaleString('id-ID'); if(promoDipakai) potongPromo(); }
+  async function hitungHarga(){ var dari = document.getElementById('dari').value.trim(); var ke = document.getElementById('ke').value.trim(); if(!dari || !ke){ document.getElementById('harga').innerText = 'Harga: -'; document.getElementById('jarak').innerText = 'Jarak: -'; return; } document.getElementById('jarak').innerText = 'Jarak: Menghitung jarak asli...'; try{ var kDari = koordinatDari; if(!kDari) kDari = await cariKoordinat(dari); var kKe = await cariKoordinat(ke); if(kDari && kKe){ var j = hitungJarakKm(kDari.lat, kDari.lng, kKe.lat, kKe.lng); j = Math.max(1, j * 1.3); tampilkanHarga(j, '(jarak asli)'); return; } }catch(e){} tampilkanHarga(5, '(estimasi - GPS tidak ketemu)'); }
   function tampilBayar(){ var v = document.getElementById('caraBayar').value; var box = document.getElementById('infoBayar'); if(v==='Cash'){ box.classList.add('hidden'); return; } box.classList.remove('hidden'); if(v==='QRIS'){ document.getElementById('judulBayar').innerText = 'Pembayaran QRIS'; document.getElementById('isiBayar').innerText = 'QRIS: ' + CONFIG.qris + ' | Rekening: ' + CONFIG.rekening; var img = document.getElementById('imgQRIS'); if(CONFIG.qrisImage && CONFIG.qrisImage.indexOf('link-foto')===-1){ img.src = CONFIG.qrisImage; img.classList.remove('hidden'); } } else { document.getElementById('judulBayar').innerText = 'Pembayaran Transfer'; document.getElementById('isiBayar').innerText = 'Transfer: ' + CONFIG.rekening; document.getElementById('imgQRIS').classList.add('hidden'); } }
   function salinBayar(){ var teks = document.getElementById('isiBayar').innerText; try{ navigator.clipboard.writeText(teks); alert('Berhasil disalin'); }catch(e){ alert(teks); } }
   function bukaMaps(){ var dari = document.getElementById('dari').value; var ke = document.getElementById('ke').value; var share = document.getElementById('shareloc').value; if(share){ window.open(share, '_blank'); return; } window.open('https://www.google.com/maps/dir/' + encodeURIComponent(dari) + '/' + encodeURIComponent(ke), '_blank'); }
-  // === PERBAIKAN UTAMA: SEMUA WA PAKAI CONFIG, JADI CUKUP GANTI DI ATAS ===
   function getNomorAdmin(){ return (adminPilihan === '2' ? CONFIG.waAdmin2 : CONFIG.waAdmin1); }
-  function pesanKeAdmin(){
+  async function pesanKeAdmin(){
     var dari = document.getElementById('dari').value.trim(); var ke = document.getElementById('ke').value.trim();
     if(!dari || !ke){ alert('Mohon isi Lokasi Penjemputan dan Tujuan terlebih dahulu'); return; }
-    hitungHarga();
+    await hitungHarga();
+    await new Promise(function(res){ setTimeout(res, 300); });
     var kode = String(Math.floor(1000 + Math.random()*9000));
     var orderId = 'ZO' + Date.now().toString().slice(-6);
     orderAktif = { id: orderId, kode: kode, dari: dari, ke: ke, layanan: layananAktif, harga: hargaTerakhir, nama: userSekarang.nama, hp: userSekarang.hp };
@@ -274,7 +243,7 @@
     document.getElementById('orderIdTampil').innerText = orderId;
     document.getElementById('boxBantuan').classList.remove('hidden');
     var share = document.getElementById('shareloc').value;
-    var pesan = 'ORDER ZOPRESS BARU\n\nOrder ID: '+orderId+'\nNama: '+userSekarang.nama+'\nHP: '+userSekarang.hp+'\nLayanan: '+layananAktif+'\nDari: '+dari+'\nKe: '+ke+'\nHarga: Rp '+hargaTerakhir.toLocaleString('id-ID')+'\nShareLoc: '+(share||'-')+'\nBayar: '+document.getElementById('caraBayar').value;
+    var pesan = 'ORDER ZOPRESS BARU\n\nOrder ID: '+orderId+'\nNama: '+userSekarang.nama+'\nHP: '+userSekarang.hp+'\nLayanan: '+layananAktif+'\nDari: '+dari+'\nKe: '+ke+'\nJarak: ~'+jarakTerakhir.toFixed(1)+' km\nHarga: Rp '+hargaTerakhir.toLocaleString('id-ID')+'\nShareLoc: '+(share||'-')+'\nBayar: '+document.getElementById('caraBayar').value;
     if(window.supabaseClient){ window.supabaseClient.from('orders').insert([{ nama: userSekarang.nama, hp: userSekarang.hp, layanan: layananAktif, dari: dari, ke: ke, harga: hargaTerakhir, kode: kode, status: 'Cari Driver', admin: adminPilihan }]).then(function(){}); }
     window.open('https://wa.me/' + getNomorAdmin() + '?text=' + encodeURIComponent(pesan), '_blank');
   }
