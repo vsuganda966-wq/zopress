@@ -170,6 +170,7 @@ function tutupModalDriver(){ document.getElementById('modalDriver').classList.ad
 async function setujuDriver(id){ if(!window.supabaseClient) return; await window.supabaseClient.from('drivers').update({status:'DISETUJUI'}).eq('id', id); alert('Driver disetujui'); renderPusat(); }
 async function tolakDriver(id){ if(!window.supabaseClient) return; await window.supabaseClient.from('drivers').update({status:'DITOLAK'}).eq('id', id); alert('Driver ditolak'); renderPusat(); }
 updatePromoAtas(); tampilJamAdmin(); aturIconBawah(); loadBlacklist();
+function masuk(){var n=document.getElementById('loginNama').value.trim();var h=document.getElementById('loginHP').value.trim();if(!n||!h){alert('Mohon isi Nama & HP dulu');return;}ROLE_SAYA="customer";userSekarang={nama:n,hp:h};document.getElementById('lockScreen').classList.add('hidden');document.getElementById('mainApp').classList.remove('hidden');aturIconBawah();showTab('customer');}
 </script>
 </body>
 </html>
