@@ -95,9 +95,9 @@ async function tambahBlacklist(){ if(!window.supabaseClient){ alert('Supabase be
 async function hapusBlacklist(hp){ if(!window.supabaseClient) return; await window.supabaseClient.from('blacklist').delete().eq('hp', hp); await loadBlacklist(); }
 async function blokirDariOrder(hp){ if(!window.supabaseClient) return; await window.supabaseClient.from('blacklist').insert([{ hp: hp, alasan: 'Anti Fiktif' }]); await loadBlacklist(); alert('HP dinonaktifkan sementara.'); }
 // PIN LOKAL - ISI PAKE PIN LAMA LU, CUMA DISINI, JANGAN DIUBAH LAGI
-var PIN_PUSAT = "ISI_PIN_PUSAT_LU";
-var PIN_ADMIN_1 = "ISI_PIN_ADMIN_1_LU";
-var PIN_ADMIN_2 = "ISI_PIN_ADMIN_2_LU";
+var PIN_PUSAT = "3198";
+var PIN_ADMIN_1 = "8913";
+var PIN_ADMIN_2 = "2468";
 async function cekPinSupabase(role,pin){ var r = String(role).toLowerCase().replace(/[^a-z0-9]/g,''); pin = String(pin).trim(); if(r==='pusat') return pin===PIN_PUSAT; if(r==='admin1') return pin===PIN_ADMIN_1; if(r==='admin2') return pin===PIN_ADMIN_2; return false; }
 async function loginAdminBaru(){ var pilih = document.getElementById('pilihAdminLogin').value; var pin = String(document.getElementById('pinAdminLogin').value).trim(); if(!pin){ alert('Mohon isi PIN'); return; } var ok = await cekPinSupabase(pilih==='1' ? 'admin1' : 'admin2', pin); if(!ok){ alert('PIN tidak sesuai.'); return; } ROLE_SAYA = "admin"; adminPilihan = pilih; userSekarang = { nama: 'Admin '+pilih, hp: 'Admin' }; document.getElementById('lockScreen').classList.add('hidden'); document.getElementById('mainApp').classList.remove('hidden'); aturIconBawah(); showTab('admin'); tampilJamAdmin(); }
 async function loginPusatBaru(){ var pin = String(document.getElementById('pinPusatLogin').value).trim(); var ok = await cekPinSupabase('pusat', pin); if(!ok){ alert('Password tidak sesuai.'); return; } ROLE_SAYA = "pusat"; userSekarang = { nama: 'PUSAT', hp: 'PUSAT' }; document.getElementById('lockScreen').classList.add('hidden'); document.getElementById('mainApp').classList.remove('hidden'); tampilkanSemuaIcon(); showTab('pusat'); renderPusat(); }
