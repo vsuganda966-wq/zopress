@@ -42,13 +42,10 @@ body.dark{background:#111;color:#fff}.dark .box,.dark .step-box{background:#1F1F
 <button onclick="ambilFotoJemput()" class="btn-white">📸 Foto Titik Jemput</button>
 <label class="label-kecil">TUJUAN</label>
 <input id="ke" placeholder="Tujuan: Stasiun Bekasi" oninput="debounceHarga()">
-<label class="label-kecil">ShareLoc</label>
-<input id="shareloc" placeholder="ShareLoc (Opsional)">
-<label style="font-size:12px"><input type="checkbox" id="shareLocAktif" checked style="width:auto"> ShareLoc Aktif</label>
+<input id="shareloc" type="hidden">
 <button onclick="mulaiLiveGPSCustomer()" class="btn-black">🟢 GPS LIVE Saya - Biar Driver Liat Saya Jalan!</button>
 <p id="statusLiveCustomer" style="font-size:12px;color:#6A00FF;text-align:center"></p>
-<button onclick="hapusGPS()" class="btn-white">🗑️ Hapus GPS Nyangkut / Pakai Manual Aja</button>
-<p id="gpsStatus" style="font-size:12px;color:#00AA13;text-align:center"></p>
+<p id="gpsStatus" style="display:none"></p>
 <input id="detailJemput" placeholder="Detail: Lantai / Blok / Gerbang, Baju apa?">
 <div id="areaSend" style="display:none"><b>Detail ZoSend</b><div class="info-send"><b>ZoSend = Barang sudah ada.</b><br>Aturan: Foto Paket Wajib + ShareLoc Live + Kode dari Penerima. Maks Rp 200.000.</div><select id="jenisSend" onchange="hitungHarga()"><option>Motor - Max 20kg</option><option>Mobil - Max 150kg</option><option>Pickup - Max 500kg</option></select><input id="isiPaket" placeholder="Isi Paket"><input id="beratPaket" placeholder="Berat: 5kg" type="number"><input id="namaPenerima" placeholder="Nama Penerima + HP"><input id="detailPaket" placeholder="Catatan: Pecah belah"></div>
 <div id="areaJastip" style="display:none"><b>Detail ZoJastip</b><div class="info-jastip"><b>ZoJastip = Barang belum ada.</b><br>Aturan: Foto Struk Wajib + Kode dari Penerima. Di atas Rp 50.000 Wajib Transfer ke PUSAT Dulu.</div><input id="barangJastip" placeholder="Titip Beli Apa?"><input id="tokoJastip" placeholder="Nama Toko"><input id="budgetJastip" placeholder="Budget: 50000" type="number" oninput="hitungHarga()"><select id="bayarJastip"><option>Driver Talangi Dulu</option><option>Transfer ke PUSAT Dulu</option></select><input id="detailJastip" placeholder="Catatan"></div>
@@ -96,7 +93,7 @@ function toggleDark(){document.body.classList.toggle('dark');document.getElement
 function previewFoto(input,imgId){var f=input.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){var img=document.getElementById(imgId);img.src=e.target.result;img.style.display='block';userSekarang.foto=e.target.result;var f2=document.getElementById('fotoSaya');if(f2)f2.src=e.target.result;};r.readAsDataURL(f);}
 function pindahChat(ke){document.getElementById('chatAdminWrap').style.display=ke==='admin'?'block':'none';document.getElementById('chatDriverWrap').style.display=ke==='driver'?'block':'none';}
 function updateTimeline(step){var steps=['tl1','tl2','tl3','tl4','tl5'];steps.forEach(function(id,i){var el=document.getElementById(id);if(!el)return;el.classList.remove('done','active');if(i<step)el.classList.add('done');if(i===step)el.classList.add('active');});var teks=['Order dibuat, menunggu Admin proses...','Admin sedang proses order kamu...','Driver OTW ke titik jemput!','Driver SUDAH SAMPAI! Siapkan kode!','Order SELESAI! Kasih rating ya!'];var t=document.getElementById('teksTimeline');if(t)t.innerText=teks[step]||teks[0];}
-function bukaLiveGPS(){var share=document.getElementById('shareloc').value;if(share){window.open(share,'_blank');return;}window.open('https://www.google.com/maps/dir/'+encodeURIComponent(document.getElementById('dari').value)+'/'+encodeURIComponent(document.getElementById('ke').value),'_blank');}
+function bukaLiveGPS(){window.open('https://www.google.com/maps/dir/'+encodeURIComponent(document.getElementById('dari').value)+'/'+encodeURIComponent(document.getElementById('ke').value),'_blank');}
 function updateLiveGPS(){if(!navigator.geolocation){alert('GPS tidak aktif');return;}navigator.geolocation.getCurrentPosition(function(pos){document.getElementById('teksLiveGPS').innerText='Live GPS: '+pos.coords.latitude.toFixed(5)+', '+pos.coords.longitude.toFixed(5)+' - '+new Date().toLocaleTimeString('id-ID');alert('Lokasi driver diupdate!');});}
 var mapLive=null, markerDriver=null, markerSaya=null, timerLiveGPS=null, garisRute=null;
 function bukaPetaLive(){
@@ -199,24 +196,24 @@ async function kasihTip(nominal){if(!orderTerakhirSelesai){alert('Belum ada orde
 function kasihTipCustom(){var v=parseInt(document.getElementById('tipCustom').value||0);if(!v){alert('Isi nominal tip dulu');return;}kasihTip(v);}
 function lewatiTip(){document.getElementById('boxRatingTip').classList.add('hidden');}
 function tampilkanRatingTip(order){orderTerakhirSelesai=order;document.getElementById('boxRatingTip').classList.remove('hidden');document.getElementById('teksRating').innerText='';document.getElementById('teksTip').innerText='';}
-function kirimSOS(){if(!confirm('Yakin ini DARURAT?'))return;window.open('https://wa.me/'+CONFIG.waPusat+'?text='+encodeURIComponent('🚨 SOS DARURAT ZOPRESS\nNama: '+userSekarang.nama+'\nHP: '+userSekarang.hp+'\nLokasi: '+(document.getElementById('shareloc').value||'-')),'_blank');}
+function kirimSOS(){if(!confirm('Yakin ini DARURAT?'))return;window.open('https://wa.me/'+CONFIG.waPusat+'?text='+encodeURIComponent('🚨 SOS DARURAT ZOPRESS\nNama: '+userSekarang.nama+'\nHP: '+userSekarang.hp),'_blank');}
 function kirimSOSDriver(){window.open('https://wa.me/'+CONFIG.waPusat+'?text='+encodeURIComponent('🚨 SOS DRIVER: '+(driverLogin?driverLogin.nama:'-')),'_blank');}
-// HUJAN 1,2x - 100% OTOMATIS, GA ADA TOMBOL MANUAL!
+// HUJAN 1,2x - OTOMATIS 100%, 0.03mm = CERAH!
 async function cekCuacaOtomatis(){
   try{
     var res=await fetch('https://api.open-meteo.com/v1/forecast?latitude=-6.2383&longitude=106.9756&current=precipitation,weather_code,temperature_2m&timezone=Asia%2FJakarta');
     var data=await res.json();
-    var hujan=data.current.precipitation>0;
+    var curahHujan=data.current.precipitation;
     var kodeCuaca=data.current.weather_code;
     var suhu=data.current.temperature_2m;
-    var lagiHujan=hujan||(kodeCuaca>=51&&kodeCuaca<=67)||(kodeCuaca>=95&&kodeCuaca<=99);
+    var lagiHujan=(curahHujan>=0.5)&&(kodeCuaca>=51&&kodeCuaca<=99);
     MODE_HUJAN_MACET=lagiHujan;
     try{localStorage.setItem('MODE_HUJAN_MACET',lagiHujan?'1':'0');}catch(e){}
     var elStatus=document.getElementById('statusHujanMacet');
     var elCuaca=document.getElementById('teksCuacaBekasi');
     var elJam=document.getElementById('jamCekCuaca');
     if(elStatus){elStatus.innerText=lagiHujan?'🌧️ LAGI HUJAN DI BEKASI - Mode 1,2x AKTIF OTOMATIS!':'☀️ CERAH DI BEKASI - Mode NORMAL (1x)';elStatus.style.color=lagiHujan?'#DC2626':'#00AA13';}
-    if(elCuaca)elCuaca.innerText='Cuaca Bekasi: '+(lagiHujan?'Hujan':'Cerah')+' | Suhu '+suhu+'°C | Hujan: '+data.current.precipitation+'mm';
+    if(elCuaca)elCuaca.innerText='Cuaca Bekasi: '+(lagiHujan?'Hujan':'Cerah')+' | Suhu '+suhu+'°C | Hujan: '+curahHujan+'mm | Kode: '+kodeCuaca;
     if(elJam)elJam.innerText=new Date().toLocaleTimeString('id-ID');
     tampilBannerHujanMacet();hitungHarga();
   }catch(e){}
@@ -235,7 +232,6 @@ function aturIconBawah(){['navCustomer','navDaftar','navDriver','navAdmin','navP
 function tampilkanSemuaIcon(){['navCustomer','navDaftar','navDriver','navAdmin','navPusat','navAturan'].forEach(function(id){var el=document.getElementById(id);if(el)el.classList.remove('hidden');});}
 function simpanJamAdmin(){var status=document.getElementById('pilihJamAdmin').value;var teks=document.getElementById('teksJamAdmin').value||'Buka 08.00 - 21.00 WIB';try{localStorage.setItem('JAM_ADMIN_ZOPRESS',JSON.stringify({status:status,teks:teks}));}catch(e){}tampilJamAdmin();document.getElementById('hasilJamAdmin').innerText='Jam layanan disimpan.';}
 function tampilJamAdmin(){var data=null;try{data=JSON.parse(localStorage.getItem('JAM_ADMIN_ZOPRESS')||'null');}catch(e){}if(!data)data={status:'BUKA',teks:'Buka 08.00 - 21.00 WIB'};document.getElementById('statusJamAdmin').innerText=data.status==='BUKA'?'BUKA - Siap Menerima Order':'TUTUP - Admin Istirahat';document.getElementById('infoJamCustomer').innerText=data.status==='BUKA'?'🟢 ADMIN BUKA':'🔴 ADMIN TUTUP';document.getElementById('teksJamCustomer').innerText=data.teks;}
-function hapusGPS(){document.getElementById('shareloc').value='';document.getElementById('gpsStatus').innerText='GPS dihapus, pake ketik manual aja!';koordinatDari=null;alert('ShareLoc Proyek Bekasi udah dihapus! Sekarang ketik manual aja: Summarecon!');}
 function renderPromoPusat(){var el=document.getElementById('listPromoPusat');if(!el)return;el.innerHTML=PROMO_LIST.map(function(p,i){return '<div class="order-item"><b>'+p.kode+'</b> - '+p.ket+'<br><button onclick="togglePromo('+i+')" class="'+(p.aktif?'btn-red':'btn-green')+'" style="padding:8px">'+(p.aktif?'Matikan Promo':'Nyalakan Promo')+'</button> <button onclick="hapusPromo('+i+')" class="btn-black" style="padding:8px">Hapus</button></div>';}).join('');updatePromoAtas();}
 function togglePromo(i){if(!cekApakahPusat())return;PROMO_LIST[i].aktif=!PROMO_LIST[i].aktif;simpanPromo();renderPromoPusat();}
 function hapusPromo(i){if(!cekApakahPusat())return;if(!confirm('Hapus promo '+PROMO_LIST[i].kode+'?'))return;PROMO_LIST.splice(i,1);simpanPromo();renderPromoPusat();}
@@ -288,7 +284,7 @@ function tampilkanHarga(jarak,labelJarak){jarakTerakhir=jarak;var totalNormal=Ma
 async function hitungHarga(){var dari=document.getElementById('dari').value.trim();var ke=document.getElementById('ke').value.trim();if(!dari||!ke){document.getElementById('harga').innerText='Harga: -';document.getElementById('jarak').innerText='Jarak: -';return;}try{var kDari=koordinatDari||await cariKoordinat(dari);var kKe=await cariKoordinat(ke);if(kDari&&kKe){var j=Math.max(1,hitungJarakKm(kDari.lat,kDari.lng,kKe.lat,kKe.lng)*1.3);tampilkanHarga(j,'(jarak asli)');return;}}catch(e){}tampilkanHarga(5,'(estimasi)');}
 function tampilBayar(){var v=document.getElementById('caraBayar').value;var box=document.getElementById('infoBayar');if(v==='Cash'){box.classList.add('hidden');return;}box.classList.remove('hidden');document.getElementById('judulBayar').innerText=v==='QRIS'?'Pembayaran QRIS':'Pembayaran Transfer';document.getElementById('isiBayar').innerText='Silakan hubungi PUSAT untuk QRIS / Rekening.';}
 function salinBayar(){try{navigator.clipboard.writeText(document.getElementById('isiBayar').innerText);alert('Berhasil disalin');}catch(e){alert(document.getElementById('isiBayar').innerText);}}
-function bukaMaps(){var share=document.getElementById('shareloc').value;if(share){window.open(share,'_blank');return;}window.open('https://www.google.com/maps/dir/'+encodeURIComponent(document.getElementById('dari').value)+'/'+encodeURIComponent(document.getElementById('ke').value),'_blank');}
+function bukaMaps(){window.open('https://www.google.com/maps/dir/'+encodeURIComponent(document.getElementById('dari').value)+'/'+encodeURIComponent(document.getElementById('ke').value),'_blank');}
 function getNomorAdmin(){return (adminPilihan==='2'?CONFIG.waAdmin2:CONFIG.waAdmin1);}
 function cekBatasNominal(){if(layananAktif==='ZoFood'&&hargaTerakhir>100000){alert('ZoFood maks Rp 100.000.');return false;}if(layananAktif==='ZoSend'&&hargaTerakhir>200000){alert('ZoSend maks Rp 200.000.');return false;}return true;}
 async function pesanKeAdmin(){var dari=document.getElementById('dari').value.trim();var ke=document.getElementById('ke').value.trim();if(!dari||!ke){alert('Isi Lokasi Penjemputan dan Tujuan');return;}if(orderAktif){alert('Anda masih memiliki order aktif.');return;}if(!cekBatasNominal())return;if(!confirm('Konfirmasi Order:\n\n'+layananAktif+'\nDari: '+dari+'\nKe: '+ke+'\nHarga: Rp '+hargaTerakhir.toLocaleString('id-ID')))return;await hitungHarga();var kode=String(Math.floor(1000+Math.random()*9000));var orderId='ZO'+Date.now().toString().slice(-6);pendingOrder={id:orderId,kode:kode,dari:dari,ke:ke,layanan:layananAktif,harga:hargaTerakhir,nama:userSekarang.nama,hp:userSekarang.hp,pesanWA:'ORDER ZOPRESS BARU\n\nOrder ID: '+orderId+'\nNama: '+userSekarang.nama+'\nHP: '+userSekarang.hp+'\nLayanan: '+layananAktif+'\nDari: '+dari+'\nKe: '+ke+'\nHarga: Rp '+hargaTerakhir.toLocaleString('id-ID')+'\nBayar: '+document.getElementById('caraBayar').value};document.getElementById('boxWajibWA').classList.remove('hidden');}
