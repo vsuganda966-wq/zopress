@@ -49,19 +49,15 @@ body.dark{background:#111;color:#fff}.dark .box,.dark .step-box{background:#1F1F
 <input id="detailJemput" placeholder="Detail: Lantai / Blok / Gerbang, Baju apa?">
 <div id="areaSend" style="display:none"><b>Detail ZoSend</b><div class="info-send"><b>ZoSend = Barang sudah ada.</b><br>Aturan: Foto Paket Wajib + ShareLoc Live + Kode dari Penerima. Maks Rp 200.000.</div><select id="jenisSend" onchange="hitungHarga()"><option>Motor - Max 20kg</option><option>Mobil - Max 150kg</option><option>Pickup - Max 500kg</option></select><input id="isiPaket" placeholder="Isi Paket"><input id="beratPaket" placeholder="Berat: 5kg" type="number"><input id="namaPenerima" placeholder="Nama Penerima + HP"><input id="detailPaket" placeholder="Catatan: Pecah belah"></div>
 <div id="areaJastip" style="display:none"><b>Detail ZoJastip</b><div class="info-jastip"><b>ZoJastip = Barang belum ada.</b><br>Aturan: Foto Struk Wajib + Kode dari Penerima. Di atas Rp 50.000 Wajib Transfer ke PUSAT Dulu.</div><input id="barangJastip" placeholder="Titip Beli Apa?"><input id="tokoJastip" placeholder="Nama Toko">
-<div style="background:#fff;border-radius:16px;padding:12px;margin-top:8px">
-<b>Toko-toko dekat kamu</b><br>
-<span style="font-size:11px;color:#6B7280">Kami bisa belanjain barang dari sini.</span><br><br>
-<input id="cariToko" placeholder="🔍 Cari kios makanan, mini market, dll" oninput="filterToko()" style="background:#F2F3F5">
-<div style="display:flex;gap:6px;margin:8px 0;overflow-x:auto">
-<button onclick="filterKategoriToko('Semua')" class="btn-small" style="background:#00AA13;color:#fff">Semua</button>
-<button onclick="filterKategoriToko('Apotek')" class="btn-small btn-white">Apotek</button>
-<button onclick="filterKategoriToko('Toko')" class="btn-small btn-white">Toko</button>
-<button onclick="filterKategoriToko('Makanan')" class="btn-small btn-white">Makanan</button>
-<button onclick="filterKategoriToko('ATM')" class="btn-small btn-white">ATM</button>
-</div>
-<div id="listTokoDekat"></div>
-<button onclick="cariTokoBeneran()" class="btn-white">📍 Cari Toko Beneran Dekat Saya - GPS</button>
+<div style="background:#F5F3FF;border:2px solid #6A00FF;border-radius:20px;padding:0;margin-top:8px;overflow:hidden">
+<div style="background:#111;padding:12px 14px;display:flex;align-items:center;gap:8px"><span style="font-size:22px">🛵</span><div><b style="color:#fff;font-size:15px">Warung Partner ZOPRESS</b><br><span style="color:#E9D5FF;font-size:11px">Khusus Bekasi • Driver ZOPRESS yang belanjain!</span></div><span style="margin-left:auto;background:linear-gradient(135deg,#6A00FF,#00AA13);color:#fff;font-size:10px;padding:4px 8px;border-radius:20px;font-weight:800">ZOPRESS</span></div>
+<div style="display:flex;align-items:center;gap:8px;padding:12px 14px;background:#fff"><span style="font-size:18px">📍</span><b style="font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="alamatTokoDekat">Jl. Sawah Indah No.108</b><span style="margin-left:auto;font-size:18px">🛵</span></div>
+<div style="display:flex;align-items:center;gap:8px;margin:0 14px 12px;background:#fff;border:2px solid #6A00FF;border-radius:20px;padding:10px 14px"><span style="font-size:18px">🛍️</span><input id="cariToko" placeholder="Cari di Warung Partner ZOPRESS..." oninput="filterToko()" style="background:transparent;border:none;padding:0;margin:0;flex:1;font-size:14px"><span style="font-size:16px;color:#6A00FF">🔍</span></div>
+<div style="padding:0 14px 8px"><b>Warung Partner Terdekat</b><br><span style="font-size:11px;color:#6B7280">Pencet warung nya, liat barang + harga, langsung Titip ke Driver ZOPRESS!</span></div>
+<div style="display:flex;gap:6px;margin:0 14px 8px;overflow-x:auto"><button onclick="filterKategoriToko('Semua')" class="btn-small" style="background:#6A00FF;color:#fff">Semua</button><button onclick="filterKategoriToko('Apotek')" class="btn-small btn-white">Apotek</button><button onclick="filterKategoriToko('Toko')" class="btn-small btn-white">Toko</button><button onclick="filterKategoriToko('Makanan')" class="btn-small btn-white">Makanan</button><button onclick="filterKategoriToko('ATM')" class="btn-small btn-white">ATM</button></div>
+<div id="listTokoDekat" style="padding:0 14px"></div>
+<div style="margin:12px 14px"><b>🔍 Cari Barang / Merek</b><br><span style="font-size:11px;color:#6B7280">Ketik merek: Skincare, Indomie, Aqua, dll.</span><div id="listBarangJastip"></div></div>
+<button onclick="cariTokoBeneran()" class="btn-white" style="margin:0 14px 14px;width:calc(100% - 28px)">📍 Cari Toko Beneran Dekat Saya - GPS</button>
 </div>
 <input id="budgetJastip" placeholder="Budget: 50000" type="number" oninput="hitungHarga()"><select id="bayarJastip"><option>Driver Talangi Dulu</option><option>Transfer ke PUSAT Dulu</option></select><input id="detailJastip" placeholder="Catatan"></div>
 <p id="harga"><b>Harga: -</b></p><p id="jarak">Jarak: -</p>
@@ -213,7 +209,6 @@ function lewatiTip(){document.getElementById('boxRatingTip').classList.add('hidd
 function tampilkanRatingTip(order){orderTerakhirSelesai=order;document.getElementById('boxRatingTip').classList.remove('hidden');document.getElementById('teksRating').innerText='';document.getElementById('teksTip').innerText='';}
 function kirimSOS(){if(!confirm('Yakin ini DARURAT?'))return;window.open('https://wa.me/'+CONFIG.waPusat+'?text='+encodeURIComponent('🚨 SOS DARURAT ZOPRESS\nNama: '+userSekarang.nama+'\nHP: '+userSekarang.hp),'_blank');}
 function kirimSOSDriver(){window.open('https://wa.me/'+CONFIG.waPusat+'?text='+encodeURIComponent('🚨 SOS DRIVER: '+(driverLogin?driverLogin.nama:'-')),'_blank');}
-// HUJAN 1,2x - OTOMATIS 100%, 0.03mm = CERAH!
 async function cekCuacaOtomatis(){
   try{
     var res=await fetch('https://api.open-meteo.com/v1/forecast?latitude=-6.2383&longitude=106.9756&current=precipitation,weather_code,temperature_2m&timezone=Asia%2FJakarta');
@@ -296,31 +291,141 @@ function hitungJarakKm(lat1,lon1,lat2,lon2){var R=6371;var dLat=(lat2-lat1)*Math
 async function cariKoordinat(teks){var key=teks.toLowerCase().trim();if(cacheKoordinat[key])return cacheKoordinat[key];var q=teks;if(q.toLowerCase().indexOf('bekasi')===-1)q=q+', Bekasi, Indonesia';else q=q+', Indonesia';try{var r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q));var d=await r.json();if(d&&d.length>0){var hasil={lat:parseFloat(d[0].lat),lng:parseFloat(d[0].lon)};cacheKoordinat[key]=hasil;return hasil;}}catch(e){}return null;}
 function tarifSekarang(){if(layananAktif==='ZoSend'){var jenis=document.getElementById('jenisSend').value||'';if(jenis.indexOf('Pickup')!==-1)return 5500;if(jenis.indexOf('Mobil')!==-1)return 4000;return 2400;}return CONFIG.tarif[layananAktif]||4000;}
 function tampilkanHarga(jarak,labelJarak){jarakTerakhir=jarak;var totalNormal=Math.max(10000,Math.round(jarak*tarifSekarang()));if(layananAktif==='ZoJastip'){totalNormal+=parseInt(document.getElementById('budgetJastip').value||0);}var total=totalNormal;var sibuk=cekJamSibuk();var keterangan='';if(sibuk.aktif){total=Math.round(total*sibuk.pengali);keterangan='🔥 '+sibuk.nama+' '+sibuk.pengali+'x';}if(MODE_HUJAN_MACET){total=Math.round(total*1.2);keterangan+=(keterangan?' + ':'')+'🌧️ Hujan & Macet 1,2x';}hargaTerakhir=total;document.getElementById('jarak').innerText='Jarak: ~'+jarak.toFixed(1)+' km '+(labelJarak||'');if(keterangan){document.getElementById('harga').innerHTML='Harga: <b>Rp '+total.toLocaleString('id-ID')+'</b> <span style="font-size:11px;color:#DC2626">('+keterangan+')</span><br><span style="font-size:11px;color:#6B7280"><s>Normal: Rp '+totalNormal.toLocaleString('id-ID')+'</s></span>';}else{document.getElementById('harga').innerText='Harga: Rp '+total.toLocaleString('id-ID');}if(promoDipakai)potongPromo();tampilBannerJamSibuk();}
-// TOKO DEKAT KAMU - GABUNGAN
+var BARANG_PER_TOKO={
+"Apotek Roxy Galaxy":[
+{foto:"🧴",nama:"Wardah Skincare",merek:"Wardah",harga:45000},
+{foto:"🧴",nama:"Scarlett Whitening",merek:"Scarlett",harga:65000},
+{foto:"💊",nama:"Paracetamol 500mg",merek:"Kimia Farma",harga:8000},
+{foto:"😷",nama:"Masker Wajah",merek:"Emina",harga:15000},
+],
+"Apotek Kimia Farma Summarecon":[
+{foto:"🧴",nama:"Skintific Serum",merek:"Skintific",harga:85000},
+{foto:"💊",nama:"Vitamin C 1000mg",merek:"Blackmores",harga:120000},
+{foto:"🧴",nama:"Sunscreen Azarine",merek:"Azarine",harga:55000},
+],
+"Indomaret Summarecon":[
+{foto:"🍜",nama:"Indomie Goreng",merek:"Indomie",harga:3500},
+{foto:"💧",nama:"Aqua 600ml",merek:"Aqua",harga:4000},
+{foto:"🍫",nama:"Silverqueen",merek:"Silverqueen",harga:18000},
+],
+"Alfamart Galaxy":[
+{foto:"🥛",nama:"Ultra Milk",merek:"Ultra",harga:12000},
+{foto:"🍪",nama:"Oreo",merek:"Oreo",harga:9500},
+{foto:"🧴",nama:"Ponds Skincare",merek:"Ponds",harga:38000},
+],
+"Indomaret Mustika Jaya":[
+{foto:"🍜",nama:"Indomie Goreng",merek:"Indomie",harga:3500},
+{foto:"💧",nama:"Aqua 600ml",merek:"Aqua",harga:4000},
+],
+"Alfamart Harapan Indah":[
+{foto:"🥛",nama:"Ultra Milk",merek:"Ultra",harga:12000},
+{foto:"🍪",nama:"Oreo",merek:"Oreo",harga:9500},
+],
+"Apotek K-24 Bekasi":[
+{foto:"💊",nama:"Paracetamol",merek:"Kimia Farma",harga:8000},
+{foto:"🧴",nama:"Wardah Skincare",merek:"Wardah",harga:45000},
+],
+"Warung Nasi Padang Sederhana":[
+{foto:"🍛",nama:"Nasi Padang",merek:"Sederhana",harga:20000},
+{foto:"🍗",nama:"Ayam Goreng",merek:"Sederhana",harga:15000},
+],
+"ATM BCA Summarecon":[
+{foto:"💳",nama:"Tarik Tunai",merek:"BCA",harga:0},
+],
+"Apotek Harapan Indah":[
+{foto:"🧴",nama:"Skincare Wardah",merek:"Wardah",harga:45000},
+{foto:"💊",nama:"Vitamin C",merek:"Blackmores",harga:120000},
+],
+"Meteor Pet Shop":[
+{foto:"🐶",nama:"Makanan Kucing",merek:"Whiskas",harga:25000},
+{foto:"🐱",nama:"Makanan Anjing",merek:"Pedigree",harga:30000},
+],
+"Di Depan Alfamart":[
+{foto:"🍜",nama:"Indomie Goreng",merek:"Indomie",harga:3500},
+{foto:"💧",nama:"Aqua 600ml",merek:"Aqua",harga:4000},
+],
+"Alfamidi Siaga Raya 2":[
+{foto:"🥛",nama:"Ultra Milk",merek:"Ultra",harga:12000},
+{foto:"🍪",nama:"Oreo",merek:"Oreo",harga:9500},
+],
+"Total Buah Segar Waru":[
+{foto:"🍎",nama:"Apel",merek:"Total Buah",harga:15000},
+{foto:"🍊",nama:"Jeruk",merek:"Total Buah",harga:12000},
+],
+};
+function bukaToko(namaToko){
+var list=BARANG_PER_TOKO[namaToko]||[{foto:"📦",nama:"Barang di "+namaToko+" belum di isi",merek:"-",harga:0}];
+var html='<div style="position:fixed;top:0;left:0;right:0;bottom:0;background:#fff;z-index:9999;padding:16px;overflow-y:auto;max-width:480px;margin:0 auto"><button onclick="tutupToko()" class="btn-white" style="width:auto">⬅️ Kembali</button><h3>'+namaToko+'</h3><p style="font-size:12px;color:#6B7280">Lihat barang, merek & harga di toko ini:</p>'+list.map(b=>`<div onclick="pilihBarangDariToko('${b.nama}','${namaToko}')" style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #F3F4F6;cursor:pointer"><div style="font-size:32px;background:#F9FAFB;width:60px;height:60px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0">${b.foto}</div><div><b>${b.nama}</b><br><span style="font-size:11px;color:#6B7280">Merek: ${b.merek}</span><br><b style="color:#00AA13">Rp ${b.harga.toLocaleString('id-ID')}</b></div><div style="margin-left:auto"><button class="btn-small" style="background:#00AA13;color:#fff">+ Titip</button></div></div>`).join('')+'</div>';
+var div=document.createElement('div'); div.id='popupToko'; div.innerHTML=html; document.body.appendChild(div);
+}
+function tutupToko(){var el=document.getElementById('popupToko'); if(el) el.remove();}
+function pilihBarangDariToko(namaBarang,namaToko){
+document.getElementById('barangJastip').value=namaBarang;
+document.getElementById('tokoJastip').value=namaToko;
+tutupToko();
+alert('Dipilih: '+namaBarang+'\nDi: '+namaToko+'\n\nUdah ke isi otomatis!');
+}
 var DATA_TOKO_BEKASI=[
-{nama:"Indomaret Summarecon",kat:"Toko",jarak:"0,8 km",alamat:"Summarecon Bekasi"},
-{nama:"Alfamart Galaxy",kat:"Toko",jarak:"1,5 km",alamat:"Galaxy, Bekasi"},
-{nama:"Apotek Kimia Farma Summarecon",kat:"Apotek",jarak:"1,2 km",alamat:"Summarecon Bekasi"},
-{nama:"Apotek Roxy Galaxy",kat:"Apotek",jarak:"4,6 km",alamat:"Galaxy, Bekasi Selatan"},
-{nama:"Apotek K-24 Bekasi",kat:"Apotek",jarak:"2,3 km",alamat:"Bekasi Timur"},
-{nama:"Warung Nasi Padang Sederhana",kat:"Makanan",jarak:"0,5 km",alamat:"Bekasi Timur"},
-{nama:"ATM BCA Summarecon",kat:"ATM",jarak:"0,9 km",alamat:"Summarecon Bekasi"},
-{nama:"Indomaret Mustika Jaya",kat:"Toko",jarak:"2,1 km",alamat:"Mustika Jaya"},
-{nama:"Alfamart Harapan Indah",kat:"Toko",jarak:"3,0 km",alamat:"Harapan Indah"},
-{nama:"Apotek Harapan Indah",kat:"Apotek",jarak:"3,2 km",alamat:"Harapan Indah"},
+{nama:"Di Depan Family Mart",kat:"Toko",sub:"Toko",jarak:"5,3 km",alamat:"Bekasi"},
+{nama:"Di Depan Toserba Berkah",kat:"Toko",sub:"Toko",jarak:"12,1 km",alamat:"Bekasi"},
+{nama:"Toko Kopi Tuku - Pulo",kat:"Toko",sub:"Jajanan",jarak:"12,2 km",alamat:"Bekasi"},
+{nama:"Indomaret Grand Orchid",kat:"Toko",sub:"Toko",jarak:"12,7 km",alamat:"Bekasi"},
+{nama:"Martabak Pecenongan",kat:"Toko",sub:"Toko",jarak:"12,9 km",alamat:"Bekasi"},
+{nama:"Indomaret Florida Kota",kat:"Toko",sub:"Toko",jarak:"15,1 km",alamat:"Bekasi"},
+{nama:"Warung Upnormal",kat:"Toko",sub:"Jajanan",jarak:"15,3 km",alamat:"Bekasi"},
+{nama:"WARUNG SATE HABIB T",kat:"Toko",sub:"Jajanan",jarak:"15,3 km",alamat:"Bekasi"},
+{nama:"Di Depan Alfamart",kat:"Toko",sub:"Toko",jarak:"15,4 km",alamat:"Bekasi"},
+{nama:"Meteor Pet Shop",kat:"Toko",sub:"",jarak:"16,1 km",alamat:"Bekasi"},
+{nama:"Alfamidi Siaga Raya 2",kat:"Toko",sub:"Toko",jarak:"18,3 km",alamat:"Bekasi"},
+{nama:"Total Buah Segar Waru",kat:"Toko",sub:"Belanja Harian",jarak:"19,2 km",alamat:"Bekasi"},
+{nama:"Indomaret Summarecon",kat:"Toko",sub:"Toko",jarak:"0,8 km",alamat:"Summarecon Bekasi"},
+{nama:"Alfamart Galaxy",kat:"Toko",sub:"Toko",jarak:"1,5 km",alamat:"Galaxy, Bekasi"},
+{nama:"Apotek Kimia Farma Summarecon",kat:"Apotek",sub:"Apotek",jarak:"1,2 km",alamat:"Summarecon Bekasi"},
+{nama:"Apotek Roxy Galaxy",kat:"Apotek",sub:"Apotek",jarak:"4,6 km",alamat:"Galaxy, Bekasi Selatan"},
+{nama:"Apotek K-24 Bekasi",kat:"Apotek",sub:"Apotek",jarak:"2,3 km",alamat:"Bekasi Timur"},
+{nama:"Warung Nasi Padang Sederhana",kat:"Toko",sub:"Jajanan",jarak:"0,5 km",alamat:"Bekasi Timur"},
+{nama:"ATM BCA Summarecon",kat:"ATM",sub:"",jarak:"0,9 km",alamat:"Summarecon Bekasi"},
+{nama:"Indomaret Mustika Jaya",kat:"Toko",sub:"Toko",jarak:"2,1 km",alamat:"Mustika Jaya"},
+{nama:"Alfamart Harapan Indah",kat:"Toko",sub:"Toko",jarak:"3,0 km",alamat:"Harapan Indah"},
+{nama:"Apotek Harapan Indah",kat:"Apotek",sub:"Apotek",jarak:"3,2 km",alamat:"Harapan Indah"},
 ];
 var katTokoAktif='Semua';
 function renderTokoDekat(){
 var q=(document.getElementById('cariToko')?.value||'').toLowerCase();
-var list=DATA_TOKO_BEKASI.filter(t=>(katTokoAktif==='Semua'||t.kat===katTokoAktif)&&(t.nama.toLowerCase().includes(q)||t.kat.toLowerCase().includes(q)));
+var list=DATA_TOKO_BEKASI.filter(t=>(katTokoAktif==='Semua'||t.kat===katTokoAktif)&&(t.nama.toLowerCase().includes(q)||t.kat.toLowerCase().includes(q)||(t.sub||'').toLowerCase().includes(q)));
+var seen={}; list=list.filter(t=>{if(seen[t.nama]) return false; seen[t.nama]=1; return true;});
 var el=document.getElementById('listTokoDekat'); if(!el) return;
-el.innerHTML=list.map(t=>`<div onclick="pilihTokoJastip('${t.nama}')" style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #F3F4F6;cursor:pointer"><div style="font-size:28px">${t.kat==='Apotek'?'🏪':t.kat==='Makanan'?'🍔':t.kat==='ATM'?'🏧':'🛒'}</div><div><b>${t.nama}</b><br><span style="font-size:11px;color:#6B7280">${t.kat} • ${t.jarak}</span><br><span style="font-size:11px;color:#9CA3AF">${t.alamat}</span></div><div style="margin-left:auto;color:#9CA3AF">›</div></div>`).join('')||'Ga ketemu toko.';
+if(!list.length){el.innerHTML='Ga ketemu warung.';return;}
+el.innerHTML=list.map(t=>`<div onclick="bukaToko('${t.nama}')" style="background:linear-gradient(135deg,#6A00FF 0%,#6A00FF 60%,#00AA13 60%,#00AA13 100%);border-radius:18px;padding:2px;margin-bottom:12px;cursor:pointer"><div style="background:#fff;border-radius:16px;padding:12px;display:flex;gap:12px;align-items:center"><div style="width:56px;height:56px;flex-shrink:0;font-size:44px;line-height:1;text-align:center;background:#FFF3F3;border-radius:12px;display:flex;align-items:center;justify-content:center;border:2px solid #6A00FF">🏪</div><div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:800;color:#6A00FF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.nama}</div><div style="font-size:12px;color:#6B7280">${t.sub ? t.kat+', '+t.sub : t.kat}</div><div style="font-size:13px;font-weight:800;color:#00AA13">📍 ${t.jarak} • Partner ZOPRESS</div></div><span style="background:linear-gradient(135deg,#6A00FF,#00AA13);color:#fff;font-size:11px;font-weight:800;padding:7px 11px;border-radius:20px;white-space:nowrap">Lihat ➡️</span></div></div>`).join('');
+renderBarangJastip();
 }
 function filterKategoriToko(kat){katTokoAktif=kat;renderTokoDekat();}
 function filterToko(){renderTokoDekat();}
 function pilihTokoJastip(nama){
 document.getElementById('tokoJastip').value=nama;
 alert('Toko dipilih: '+nama+'\n\nSekarang ketik mau titip beli apa!');
+}
+var DATA_BARANG_JASTIP=[
+{nama:"Skincare Wardah",merek:"Wardah",kat:"Skincare",foto:"🧴",harga:"Rp 45.000",toko:"Apotek Roxy Galaxy"},
+{nama:"Skincare Scarlett",merek:"Scarlett",kat:"Skincare",foto:"🧴",harga:"Rp 65.000",toko:"Apotek Roxy Galaxy"},
+{nama:"Skincare Skintific",merek:"Skintific",kat:"Skincare",foto:"🧴",harga:"Rp 85.000",toko:"Apotek Kimia Farma Summarecon"},
+{nama:"Indomie Goreng",merek:"Indomie",kat:"Makanan",foto:"🍜",harga:"Rp 3.500",toko:"Indomaret Summarecon"},
+{nama:"Aqua 600ml",merek:"Aqua",kat:"Minuman",foto:"💧",harga:"Rp 4.000",toko:"Alfamart Galaxy"},
+{nama:"Paracetamol",merek:"Paracetamol",kat:"Apotek",foto:"💊",harga:"Rp 8.000",toko:"Apotek Kimia Farma Summarecon"},
+{nama:"Masker Wajah",merek:"Masker",kat:"Skincare",foto:"😷",harga:"Rp 15.000",toko:"Apotek Roxy Galaxy"},
+];
+function renderBarangJastip(){
+var q=(document.getElementById('cariToko')?.value||'').toLowerCase();
+var el=document.getElementById('listBarangJastip'); if(!el) return;
+if(!q){el.innerHTML='';return;}
+var list=DATA_BARANG_JASTIP.filter(b=>b.nama.toLowerCase().includes(q)||b.merek.toLowerCase().includes(q)||b.kat.toLowerCase().includes(q));
+if(!list.length){el.innerHTML='<p style="font-size:12px;color:#999">Ga ketemu barang. Coba ketik: Skincare / Indomie / Aqua</p>';return;}
+el.innerHTML=list.map(b=>`<div onclick="pilihBarangJastip('${b.nama}','${b.toko}')" style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #F3F4F6;cursor:pointer"><div style="font-size:32px;background:#F9FAFB;width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center">${b.foto}</div><div><b>${b.nama}</b><br><span style="font-size:11px;color:#00AA13">${b.harga} • ${b.merek}</span><br><span style="font-size:11px;color:#6B7280">Di: ${b.toko}</span></div><div style="margin-left:auto;color:#9CA3AF">›</div></div>`).join('');
+}
+function pilihBarangJastip(nama,toko){
+document.getElementById('barangJastip').value=nama;
+document.getElementById('tokoJastip').value=toko;
+alert('Dipilih: '+nama+'\nDi: '+toko+'\n\nUdah ke isi otomatis di Titip Beli + Nama Toko!');
 }
 async function cariTokoBeneran(){
 if(!navigator.geolocation){alert('Aktifin GPS dulu!');return;}
@@ -330,9 +435,11 @@ var q=`[out:json][timeout:10];(node["amenity"="pharmacy"](around:5000,${lat},${l
 try{
 var r=await fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(q));
 var d=await r.json();
-DATA_TOKO_BEKASI=d.elements.filter(e=>e.tags&&e.tags.name).map(e=>({nama:e.tags.name,kat:e.tags.amenity==='pharmacy'?'Apotek':'Toko',jarak:(hitungJarakKm(lat,lng,e.lat,e.lon)).toFixed(1)+' km',alamat:'Bekasi'}));
+var baru=d.elements.filter(e=>e.tags&&e.tags.name).map(e=>({nama:e.tags.name,kat:e.tags.amenity==='pharmacy'?'Apotek':'Toko',sub:e.tags.shop||'',jarak:(hitungJarakKm(lat,lng,e.lat,e.lon)).toFixed(1)+' km',alamat:'Bekasi'}));
+var seen={}; DATA_TOKO_BEKASI.forEach(t=>seen[t.nama]=1); baru.forEach(t=>{if(!seen[t.nama]) DATA_TOKO_BEKASI.push(t);});
+if(document.getElementById('alamatTokoDekat')) document.getElementById('alamatTokoDekat').innerText='Lokasi GPS Kamu - '+lat.toFixed(3)+', '+lng.toFixed(3);
 renderTokoDekat();
-alert('Ketemu '+DATA_TOKO_BEKASI.length+' toko beneran dekat kamu!');
+alert('Ketemu '+baru.length+' toko beneran dekat kamu!');
 }catch(e){alert('Gagal, pake daftar Bekasi dulu aja.');}
 });
 }
@@ -356,7 +463,7 @@ function pesanFood(){window.open('https://wa.me/'+getNomorAdmin()+'?text='+encod
 function daftarWarung(){var nama=document.getElementById('wNama').value;if(!nama){alert('Isi Nama Warung');return;}document.getElementById('hasilWarung').innerText='Warung '+nama+' terkirim ke PUSAT.';if(window.supabaseClient)window.supabaseClient.from('warung').insert([{nama:nama,pemilik:document.getElementById('wPemilik').value,hp:document.getElementById('wHP').value,menu:document.getElementById('wMenu').value,harga:document.getElementById('wHarga').value,alamat:document.getElementById('wAlamat').value}]);}
 function loadWarung(){var el=document.getElementById('listWarung');if(!el)return;if(!window.supabaseClient){el.innerHTML='Belum ada warung.';return;}window.supabaseClient.from('warung').select('*').then(function(res){if(res.data&&res.data.length>0){el.innerHTML=res.data.map(function(w){return '<div class="order-item"><b>'+w.nama+'</b><br>'+(w.menu||'')+' - Rp '+(w.harga||'')+'</div>';}).join('');}else{el.innerHTML='Belum ada warung.';}});}
 function daftarDriver(){var nama=document.getElementById('dNama').value.trim();if(!nama){alert('Isi Nama Lengkap');return;}var hp=document.getElementById('dHP').value.trim();if(!hp){alert('Isi HP');return;}document.getElementById('hasilDaftar').innerText='Pendaftaran '+nama+' terkirim. Menunggu verifikasi PUSAT.';if(window.supabaseClient)window.supabaseClient.from('drivers').insert([{nama:nama,hp:hp,plat:document.getElementById('dPlat').value,alamat:document.getElementById('dAlamat').value,layanan:document.getElementById('dLayanan').value,ktp:document.getElementById('dKTP').value,sim:document.getElementById('dSIM').value,pin:document.getElementById('dPIN').value,status:'MENUNGGU'}]);}
-async function loginDriver(){var hp=document.getElementById('driverHPLogin').value.trim();var pin=document.getElementById('driverPINLogin').value.trim();if(!hp||!pin){document.getElementById('driverLoginMsg').innerText='Isi HP dan PIN';return;}var suspend=cekApakahDriverDiSuspend(hp);if(suspend){document.getElementById('driverLoginMsg').innerText='⚠️ AKUN KAMU '+suspend;return;}var res=await window.supabaseClient.from('drivers').select('*').eq('hp',hp).eq('pin',pin).limit(1);if(!res.data||res.data.length===0){document.getElementById('driverLoginMsg').innerText='HP / PIN salah.';return;}var drv=res.data[0];if(drv.status==='MENUNGGU'){document.getElementById('driverLoginMsg').innerText='Menunggu ACC PUSAT.';return;}document.getElementById('driverDashboard').classList.remove('hidden');document.getElementById('driverNamaTampil').innerText='Driver - '+drv.nama;driverLogin={hp:hp,nama:drv.nama,id:drv.id};loadOrderDriver();}
+async function loginDriver(){var hp=document.getElementById('driverHPLogin').value.trim();var pin=document.getElementById('driverPINLogin').value.trim();if(!hp||!pin){document.getElementById('driverLoginMsg').innerText='Isi HP dan PIN';return;}var suspend=cekApakahDriverDiSuspend(hp);if(suspend){document.getElementById('driverLoginMsg').innerText='⚠️ AKUN KAMU '+suspend;return;}var res=await window.supabaseClient.from('drivers').select('*').eq('hp',hp).eq('pin',pin).limit(1);if(!res.data||res.data.length===0){document.getElementById('driverLoginMsg').innerText='HP / PIN salah.';return;}var drv=res.data[0];if(drv.status==='MENUNGGU'){document.getElementById('driverLoginMsg').innerText='Menunggu ACCPUSAT.';return;}document.getElementById('driverDashboard').classList.remove('hidden');document.getElementById('driverNamaTampil').innerText='Driver - '+drv.nama;driverLogin={hp:hp,nama:drv.nama,id:drv.id};loadOrderDriver();}
 function toggleOnline(){driverOnline=!driverOnline;document.getElementById('driverStatus').innerText=driverOnline?'ONLINE':'OFFLINE';}
 async function verifikasiKodeDriver(){var kode=document.getElementById('inputKodeDriver').value.trim();if(!kode){alert('Isi kode 4 digit');return;}var res=await window.supabaseClient.from('orders').select('*').eq('kode',kode).eq('status','Cari Driver').limit(1);if(!res.data||res.data.length===0){var res2=await window.supabaseClient.from('orders').select('*').eq('kode',kode).eq('status','Diambil Driver').limit(1);if(!res2.data||!res2.data.length){alert('Kode tidak sesuai - mungkin sudah diganti customer.');return;}res=res2;}var ord=res.data[0];await window.supabaseClient.from('orders').update({status:'Selesai'}).eq('id',ord.id);var bagi=hitungBagiHasil(parseInt(ord.harga)||0);dompetSaldo+=bagi.driver;document.getElementById('dompetSaldo').innerText='Rp '+dompetSaldo.toLocaleString('id-ID');updateTimeline(4);alert('Order selesai! Dompet +Rp '+bagi.driver.toLocaleString('id-ID')+' (85%)');loadOrderDriver();}
 async function loadOrderDriver(){var el=document.getElementById('listOrderDriver');if(!el)return;var res=await window.supabaseClient.from('orders').select('*').eq('status','Cari Driver').limit(10);if(!res.data||res.data.length===0){el.innerHTML='Belum ada order';return;}el.innerHTML=res.data.map(function(o){return '<div class="order-item"><b>'+o.layanan+'</b> - Rp '+(o.harga||0).toLocaleString('id-ID')+'<br>'+o.nama+' - '+sensorHP(o.hp)+'<br>Dari: '+o.dari+'<br>Ke: '+o.ke+'<br>Kode: ****<br><button onclick="ambilOrderDriver('+o.id+')" class="btn-green">AMBIL ORDER INI</button> <button onclick="tolakOrderDriver('+o.id+')" class="btn-white" style="padding:8px">Tolak</button></div>';}).join('');}
