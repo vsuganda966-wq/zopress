@@ -110,8 +110,8 @@ var mapLive=null, markerDriver=null, markerSaya=null, timerLiveGPS=null, garisRu
 function bukaPetaLive(){document.getElementById('petaLive').style.display='block';if(!mapLive){mapLive=L.map('petaLive').setView([-6.2383,106.9756],14);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(mapLive);}if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(pos){if(markerSaya)mapLive.removeLayer(markerSaya);markerSaya=L.marker([pos.coords.latitude,pos.coords.longitude]).addTo(mapLive).bindPopup('📍 Kamu di sini - '+document.getElementById('dari').value);mapLive.setView([pos.coords.latitude,pos.coords.longitude],15);},null,{enableHighAccuracy:true});}if(timerLiveGPS)clearInterval(timerLiveGPS);timerLiveGPS=setInterval(cekLokasiDriverLive,5000);cekLokasiDriverLive();document.getElementById('teksLiveGPS').innerText='🟢 LIVE GPS AKTIF - Update tiap 5 detik! Customer + Driver dua-dua nya live!';}
 async function cekLokasiDriverLive(){if(!orderAktif||!window.supabaseClient)return;try{var res=await window.supabaseClient.from('driver_locations').select('*').eq('order_id',String(orderAktif.id)).order('created_at',{ascending:false}).limit(5);if(res.data&&res.data.length>0){var driverPos=res.data.find(function(x){return String(x.driver_hp||'').indexOf('CUSTOMER')===-1;});var custPos=res.data.find(function(x){return String(x.driver_hp||'').indexOf('CUSTOMER')!==-1;});if(driverPos){if(markerDriver)mapLive.removeLayer(markerDriver);markerDriver=L.marker([driverPos.lat,driverPos.lng],{icon:L.divIcon({html:'🛵',className:'',iconSize:[35,35]})}).addTo(mapLive).bindPopup('🛵 Driver - '+(driverPos.nama_driver||'')+'<br>Lagi OTW ke kamu!');}if(custPos){if(markerSaya)mapLive.removeLayer(markerSaya);markerSaya=L.marker([custPos.lat,custPos.lng]).addTo(mapLive).bindPopup('📍 Customer LIVE - '+(custPos.nama_driver||''));}if(driverPos && markerSaya){var jarak=mapLive.distance(markerSaya.getLatLng(),L.latLng(driverPos.lat,driverPos.lng))/1000;document.getElementById('teksJarakDriver').innerText='🛵 Driver '+jarak.toFixed(1)+' km lagi sampai! ETA ~'+Math.ceil(jarak*3)+' menit - LIVE 2 ARAH!';if(garisRute)mapLive.removeLayer(garisRute);garisRute=L.polyline([[driverPos.lat,driverPos.lng],[markerSaya.getLatLng().lat,markerSaya.getLatLng().lng]],{color:'#00AA13',weight:4,dashArray:'10,10'}).addTo(mapLive);mapLive.fitBounds(garisRute.getBounds(),{padding:[30,30]});}}else{document.getElementById('teksJarakDriver').innerText='⏳ Menunggu driver + customer pencet Share Live GPS...';}}catch(e){}}
 var timerLiveCustomer=null;
-function mulaiLiveGPSCustomer(){if(!navigator.geolocation){alert('HP ini ga support GPS');return;}if(timerLiveCustomer){clearInterval(timerLiveCustomer);timerLiveCustomer=null;document.getElementById('statusLiveCustomer').innerText='🔴 GPS Live Customer MATI';alert('GPS Live Customer dimatikan!');return;}document.getElementById('statusLiveCustomer').innerText='🟢 GPS LIVE Customer AKTIF! Posisi kamu dikirim tiap 5 detik ke Driver!';alert('GPS LIVE Customer AKTIF!');kirimLokasiCustomerLive();timerLiveCustomer=setInterval(kirimLokasiCustomerLive,5000);}
-function kirimLokasiCustomerLive(){if(!orderAktif) return;navigator.geolocation.getCurrentPosition(async function(pos){if(mapLive && markerSaya){mapLive.removeLayer(markerSaya);markerSaya=L.marker([pos.coords.latitude,pos.coords.longitude]).addTo(mapLive).bindPopup('📍 Kamu di sini - LIVE!');}if(window.supabaseClient && orderAktif){try{await window.supabaseClient.from('driver_locations').insert([{order_id:String(orderAktif.id),driver_hp:'CUSTOMER-'+userSekarang.hp,nama_driver:'CUSTOMER: '+userSekarang.nama,lat:pos.coords.latitude,lng:pos.coords.longitude}]);}catch(e){}}document.getElementById('statusLiveCustomer').innerText='🟢 LIVE: '+pos.coords.latitude.toFixed(5)+','+pos.coords.longitude.toFixed(5)+' - '+new Date().toLocaleTimeString('id-ID');}, null, {enableHighAccuracy:true, maximumAge:0});}
+function mulaiLiveGPSCustomer(){if(!navigator.geolocation){alert('HP ini ga support GPS');return;}if(timerLiveCustomer){clearInterval(timerLiveCustomer);timerLiveCustomer=null;document.getElementById('statusLiveCustomer').innerText='🔴 GPS Live Customer MATI';alert('GPS Live Customer dimatikan!');return;}document.getElementById('statusLiveCustomer').innerText='🟢 GPS LIVE Customer AKTIF!';alert('GPS LIVE Customer AKTIF!');kirimLokasiCustomerLive();timerLiveCustomer=setInterval(kirimLokasiCustomerLive,5000);}
+function kirimLokasiCustomerLive(){if(!orderAktif) return;navigator.geolocation.getCurrentPosition(async function(pos){if(mapLive && markerSaya){mapLive.removeLayer(markerSaya);markerSaya=L.marker([pos.coords.latitude,pos.coords.longitude]).addTo(mapLive).bindPopup('📍 Kamu di sini - LIVE!');}if(window.supabaseClient && orderAktif){try{await window.supabaseClient.from('driver_locations').insert([{order_id:String(orderAktif.id),driver_hp:'CUSTOMER-'+userSekarang.hp,nama_driver:'CUSTOMER: '+userSekarang.nama,lat:pos.coords.latitude,lng:pos.coords.longitude}]);}catch(e){}}document.getElementById('statusLiveCustomer').innerText='🟢 LIVE: '+pos.coords.latitude.toFixed(5)+','+pos.coords.longitude.toFixed(5);}, null, {enableHighAccuracy:true, maximumAge:0});}
 function mulaiKirimLokasiDriver(){if(!driverLogin||!navigator.geolocation)return;setInterval(function(){navigator.geolocation.getCurrentPosition(async function(pos){if(!window.supabaseClient)return;var res=await window.supabaseClient.from('orders').select('*').eq('driver_hp',driverLogin.hp).eq('status','Diambil Driver').limit(1);if(res.data&&res.data.length>0){await window.supabaseClient.from('driver_locations').insert([{order_id:String(res.data[0].id),driver_hp:driverLogin.hp,nama_driver:driverLogin.nama,lat:pos.coords.latitude,lng:pos.coords.longitude}]);}});},5000);}
 function shareLokasiDriver(){if(!driverLogin){alert('Login driver dulu');return;}document.getElementById('statusLiveGPSDriver').innerText='✅ Live GPS AKTIF!';mulaiKirimLokasiDriver();alert('Live GPS AKTIF!');}
 function autoAssignDriver(){alert('🤖 Auto-Assign: Driver Budi (0.8 km) - Otomatis di-assign!');if(orderAktif){document.getElementById('teksLacak').innerText='✅ Auto-Assign: Driver Budi (0.8 km) OTW ke kamu!';updateTimeline(2);}}
@@ -128,8 +128,8 @@ function kirimPushNotif(judul,isi){try{bunyiOrder();}catch(e){}try{navigator.vib
 async function cekOrderBaruPush(){if(ROLE_SAYA!=='admin'&&ROLE_SAYA!=='pusat')return;if(!window.supabaseClient)return;try{var res=await window.supabaseClient.from('orders').select('*').order('id',{ascending:false}).limit(1);if(res.data&&res.data.length>0){var o=res.data[0];if(lastPushOrderId!==""&&String(o.id)!==String(lastPushOrderId)){kirimPushNotif('🔔 ZOPRESS - Order Baru!',o.layanan+' - Rp '+(o.harga||0).toLocaleString('id-ID')+' - Dari '+o.dari);}lastPushOrderId=String(o.id);}}catch(e){}}
 setInterval(cekOrderBaruPush,10000);
 async function buatLaporanHarian(){if(!window.supabaseClient)return null;var res=await window.supabaseClient.from('orders').select('*').order('id',{ascending:false}).limit(100);var data=res.data||[];var today=new Date().toDateString();var hariIni=data.filter(function(o){return new Date(o.created_at||Date.now()).toDateString()===today;});var selesai=hariIni.filter(function(o){return o.status==='Selesai';});var batal=hariIni.filter(function(o){return o.status==='Batal';});var omset=selesai.reduce(function(a,b){return a+(parseInt(b.harga)||0);},0);var tip=selesai.reduce(function(a,b){return a+(parseInt(b.tip)||0);},0);var bagi=hitungBagiHasil(omset);return{total:hariIni.length,selesai:selesai.length,batal:batal.length,omset:omset,tip:tip,buatPusat:bagi.pusat,buatDriver:bagi.driver,list:selesai};}
-async function kirimLaporanHarianKePusat(){var lap=await buatLaporanHarian();if(!lap){alert('Belum ada data');return;}var teks='📊 LAPORAN ZOPRESS - '+new Date().toLocaleDateString('id-ID')+'\n\nTotal Order: '+lap.total+' order\nSelesai: '+lap.selesai+' order\nBatal: '+lap.batal+' order\nOmset: Rp '+lap.omset.toLocaleString('id-ID')+'\nPUSAT (15%): Rp '+lap.buatPusat.toLocaleString('id-ID')+'\nDriver (85%): Rp '+lap.buatDriver.toLocaleString('id-ID')+'\nTotal Tip: Rp '+lap.tip.toLocaleString('id-ID');window.open('https://wa.me/'+CONFIG.waPusat+'?text='+encodeURIComponent(teks),'_blank');alert('Laporan harian terkirim!');}
-function cekDriverNakal(driverHP,ratingBaru,tolakKe){if(ratingBaru&&ratingBaru<3){var sampe=Date.now()+(3*24*60*60*1000);try{localStorage.setItem('SUSPEND_DRIVER_'+driverHP,String(sampe));}catch(e){}alert('⚠️ Driver '+driverHP+' OTOMATIS KE SUSPEND 3 HARI!');if(window.supabaseClient)window.supabaseClient.from('drivers').update({status:'SUSPEND - Rating Rendah'}).eq('hp',driverHP);return true;}if(tolakKe&&tolakKe>=5){var sampe2=Date.now()+(1*24*60*60*1000);try{localStorage.setItem('SUSPEND_DRIVER_'+driverHP,String(sampe2));}catch(e){}alert('⚠️ Driver '+driverHP+' KE SUSPEND 1 HARI!');if(window.supabaseClient)window.supabaseClient.from('drivers').update({status:'SUSPEND - Sering Tolak'}).eq('hp',driverHP);return true;}return false;}
+async function kirimLaporanHarianKePusat(){var lap=await buatLaporanHarian();if(!lap){alert('Belum ada data');return;}var teks='📊 LAPORAN ZOPRESS - '+new Date().toLocaleDateString('id-ID')+'\n\nTotal Order: '+lap.total+' order\nSelesai: '+lap.selesai+' order\nBatal: '+lap.batal+' order\nOmset: Rp '+lap.omset.toLocaleString('id-ID');window.open('https://wa.me/'+CONFIG.waPusat+'?text='+encodeURIComponent(teks),'_blank');alert('Laporan harian terkirim!');}
+function cekDriverNakal(driverHP,ratingBaru,tolakKe){if(ratingBaru&&ratingBaru<3){var sampe=Date.now()+(3*24*60*60*1000);try{localStorage.setItem('SUSPEND_DRIVER_'+driverHP,String(sampe));}catch(e){}alert('⚠️ Driver '+driverHP+' KE SUSPEND 3 HARI!');if(window.supabaseClient)window.supabaseClient.from('drivers').update({status:'SUSPEND - Rating Rendah'}).eq('hp',driverHP);return true;}if(tolakKe&&tolakKe>=5){var sampe2=Date.now()+(1*24*60*60*1000);try{localStorage.setItem('SUSPEND_DRIVER_'+driverHP,String(sampe2));}catch(e){}alert('⚠️ Driver '+driverHP+' KE SUSPEND 1 HARI!');if(window.supabaseClient)window.supabaseClient.from('drivers').update({status:'SUSPEND - Sering Tolak'}).eq('hp',driverHP);return true;}return false;}
 function cekApakahDriverDiSuspend(hp){try{var sampe=parseInt(localStorage.getItem('SUSPEND_DRIVER_'+hp)||'0');if(sampe>Date.now()){return 'KE SUSPEND '+Math.ceil((sampe-Date.now())/(24*60*60*1000))+' hari lagi!';}}catch(e){}return null;}
 function bukaSuspendDriver(hp){if(!confirm('Buka suspend driver '+hp+'?'))return;try{localStorage.removeItem('SUSPEND_DRIVER_'+hp);}catch(e){}if(window.supabaseClient)window.supabaseClient.from('drivers').update({status:'DISETUJUI'}).eq('hp',hp);alert('Suspend dibuka!');renderPusat();}
 function cekJamSibuk(){var now=new Date();var jam=now.getHours()+now.getMinutes()/60;var hari=now.getDay();var isWeekend=(hari===0||hari===6);if(isWeekend&&jam>=10&&jam<19)return{aktif:true,pengali:1.1,nama:'WEEKEND SIBUK 1,1x'};if(jam>=6&&jam<9)return{aktif:true,pengali:1.1,nama:'JAM SIBUK PAGI 1,1x'};if(jam>=17&&jam<20)return{aktif:true,pengali:1.1,nama:'JAM SIBUK SORE 1,1x'};return{aktif:false,pengali:1,nama:'JAM NORMAL'};}
@@ -209,32 +209,32 @@ function hitungJarakKm(lat1,lon1,lat2,lon2){var R=6371;var dLat=(lat2-lat1)*Math
 async function cariKoordinat(teks){var key=teks.toLowerCase().trim();if(cacheKoordinat[key])return cacheKoordinat[key];var q=teks;if(q.toLowerCase().indexOf('bekasi')===-1)q=q+', Bekasi, Indonesia';else q=q+', Indonesia';try{var r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q));var d=await r.json();if(d&&d.length>0){var hasil={lat:parseFloat(d[0].lat),lng:parseFloat(d[0].lon)};cacheKoordinat[key]=hasil;return hasil;}}catch(e){}return null;}
 function tarifSekarang(){if(layananAktif==='ZoSend'){var jenis=document.getElementById('jenisSend').value||'';if(jenis.indexOf('Pickup')!==-1)return 5500;if(jenis.indexOf('Mobil')!==-1)return 4000;return 2400;}return CONFIG.tarif[layananAktif]||4000;}
 function tampilkanHarga(jarak,labelJarak){jarakTerakhir=jarak;var totalNormal=Math.max(10000,Math.round(jarak*tarifSekarang()));if(layananAktif==='ZoJastip'){totalNormal+=parseInt(document.getElementById('budgetJastip').value||0);}var total=totalNormal;var sibuk=cekJamSibuk();var keterangan='';if(sibuk.aktif){total=Math.round(total*sibuk.pengali);keterangan='🔥 '+sibuk.nama+' '+sibuk.pengali+'x';}if(MODE_HUJAN_MACET){total=Math.round(total*1.2);keterangan+=(keterangan?' + ':'')+'🌧️ Hujan & Macet 1,2x';}hargaTerakhir=total;document.getElementById('jarak').innerText='Jarak: ~'+jarak.toFixed(1)+' km '+(labelJarak||'');if(keterangan){document.getElementById('harga').innerHTML='Harga: <b>Rp '+total.toLocaleString('id-ID')+'</b> <span style="font-size:11px;color:#DC2626">('+keterangan+')</span>';}else{document.getElementById('harga').innerText='Harga: Rp '+total.toLocaleString('id-ID');}if(promoDipakai)potongPromo();tampilBannerJamSibuk();}
-// === CARA 3 - FOTO ASLI UNSPLASH, BUKAN EMOJI ===
+// === FOTO BUNGKUSAN ASLI - SEMUA SUDAH DIPERBAIKI ===
 var BARANG_PER_TOKO={
 "Apotek Roxy Galaxy":[
-{foto:"https://images.unsplash.com/photo-1556228720-195a672e8a03?w=300",nama:"Wardah Skincare",merek:"Wardah",harga:45000},
-{foto:"https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=300",nama:"Scarlett Whitening",merek:"Scarlett",harga:65000},
-{foto:"https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=300",nama:"Paracetamol 500mg",merek:"Kimia Farma",harga:8000},
+{foto:"https://cdn.shopify.com/s/files/1/0966/2542/6800/files/lg_67d9257cbea8b.png?v=1761570757",nama:"Wardah Skincare",merek:"Wardah",harga:45000},
+{foto:"https://cf.shopee.co.id/file/d63130b8f84f8a8f59a91f3caecea100",nama:"Scarlett Whitening",merek:"Scarlett",harga:65000},
+{foto:"https://sreeramamedical.in/images/paracetamol.jpg",nama:"Paracetamol 500mg",merek:"Kimia Farma",harga:8000},
 ],
 "Apotek Kimia Farma Summarecon":[
-{foto:"https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=300",nama:"Vitamin C 1000mg",merek:"Blackmores",harga:120000},
-{foto:"https://images.unsplash.com/photo-1556228720-195a672e8a03?w=300",nama:"Sunscreen Azarine",merek:"Azarine",harga:55000},
+{foto:"https://images.contentstack.io/v3/assets/blt948bd74310fc0ad0/blt24fd14e9eade8870/68bfb9578ad3e2bd03ef1200/9300807324172-1.webp?format=pjpg&auto=webp&width=1024&quality=75&branch=main",nama:"Vitamin C 1000mg",merek:"Blackmores",harga:120000},
+{foto:"https://cdn.shopify.com/s/files/1/0966/2542/6800/files/lg_67d9257cbea8b.png?v=1761570757",nama:"Sunscreen Azarine",merek:"Azarine",harga:55000},
 ],
 "Indomaret Summarecon":[
-{foto:"https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=300",nama:"Indomie Goreng",merek:"Indomie",harga:3500},
-{foto:"https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=300",nama:"Aqua 600ml",merek:"Aqua",harga:4000},
-{foto:"https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=300",nama:"Silverqueen",merek:"Silverqueen",harga:18000},
+{foto:"https://asiasunshinemarket.com/cdn/shop/files/Indo-Mie-Mi-Goreng-edited_2.png?v=1729333831&width=1946",nama:"Indomie Goreng",merek:"Indomie",harga:3500},
+{foto:"https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/102/MTA-153803837/br-m036969-07728_aqua-air-mineral-minuman-kemasan-botol-satuan-600-ml_full02-a9b00eeb.jpg",nama:"Aqua 600ml",merek:"Aqua",harga:4000},
+{foto:"https://assets.dianisa.com/media/2023/03/Sejarah-SilverQueen.webp",nama:"Silverqueen",merek:"Silverqueen",harga:18000},
 ],
 "Alfamart Galaxy":[
-{foto:"https://images.unsplash.com/photo-1550583724-b2692b85b150?w=300",nama:"Ultra Milk",merek:"Ultra",harga:12000},
-{foto:"https://images.unsplash.com/photo-1582056111222-6c3c1a7d1a5e?w=300",nama:"Oreo",merek:"Oreo",harga:9500},
+{foto:"https://down-id.img.susercontent.com/file/id-11134207-81ztq-mrfehy1kwx6s29@resize_w1920_nl.webp",nama:"Ultra Milk",merek:"Ultra",harga:12000},
+{foto:"https://www.ipqwery.com/ipowner/en/ip/tmca/image/199307500",nama:"Oreo",merek:"Oreo",harga:9500},
 ],
 "Meteor Pet Shop":[
-{foto:"https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=300",nama:"Makanan Kucing",merek:"Whiskas",harga:25000},
-{foto:"https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=300",nama:"Makanan Anjing",merek:"Pedigree",harga:30000},
+{foto:"https://www.onestop.co.uk/wp-content/uploads/0b45f662-ee4b-4865-88b6-d00e85a9c462-768x768.png",nama:"Makanan Kucing",merek:"Whiskas",harga:25000},
+{foto:"https://m.media-amazon.com/images/I/71+8r+Q8JhL._AC_UF1000,1000_QL80_.jpg",nama:"Makanan Anjing",merek:"Pedigree",harga:30000},
 ],
 "Total Buah Segar Waru":[
-{foto:"https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=300",nama:"Apel",merek:"Total Buah",harga:15000},
+{foto:"https://media.bebaspedia.com/wp-content/uploads/2020/04/Apel.jpg",nama:"Apel",merek:"Total Buah",harga:15000},
 {foto:"https://images.unsplash.com/photo-1547514701-42782101795e?w=300",nama:"Jeruk",merek:"Total Buah",harga:12000},
 ],
 };
@@ -246,37 +246,38 @@ if(!list){
   var n=namaToko.toLowerCase();
   if(n.includes('apotek')||n.includes('kimia')||n.includes('k24')||n.includes('roxy')||n.includes('farma')){
     list=[
-      {foto:"https://images.unsplash.com/photo-1556228720-195a672e8a03?w=300",nama:"Skincare Wardah",merek:"Wardah",harga:45000},
-      {foto:"https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=300",nama:"Scarlett Whitening",merek:"Scarlett",harga:65000},
-      {foto:"https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=300",nama:"Paracetamol 500mg",merek:"Kimia Farma",harga:8000},
-      {foto:"https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=300",nama:"Vitamin C 1000mg",merek:"Blackmores",harga:120000},
-      {foto:"https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=300",nama:"Masker Wajah",merek:"Emina",harga:15000},
+      {foto:"https://cdn.shopify.com/s/files/1/0966/2542/6800/files/lg_67d9257cbea8b.png?v=1761570757",nama:"Skincare Wardah",merek:"Wardah",harga:45000},
+      {foto:"https://cf.shopee.co.id/file/d63130b8f84f8a8f59a91f3caecea100",nama:"Scarlett Whitening",merek:"Scarlett",harga:65000},
+      {foto:"https://sreeramamedical.in/images/paracetamol.jpg",nama:"Paracetamol 500mg",merek:"Kimia Farma",harga:8000},
+      {foto:"https://images.contentstack.io/v3/assets/blt948bd74310fc0ad0/blt24fd14e9eade8870/68bfb9578ad3e2bd03ef1200/9300807324172-1.webp?format=pjpg&auto=webp&width=1024&quality=75&branch=main",nama:"Vitamin C 1000mg",merek:"Blackmores",harga:120000},
     ];
   }else if(n.includes('kopi')||n.includes('martabak')||n.includes('sate')||n.includes('upnormal')||n.includes('tuku')||n.includes('nasi')||n.includes('padang')){
     list=[
-      {foto:"https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=300",nama:"Kopi Susu",merek:"Tuku",harga:18000},
-      {foto:"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=300",nama:"Nasi Goreng",merek:"Warung",harga:20000},
-      {foto:"https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=300",nama:"Ayam Goreng",merek:"Warung",harga:15000},
-      {foto:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=300",nama:"Es Teh Manis",merek:"Warung",harga:5000},
+      {foto:"https://i0.wp.com/i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/d88df2e9-f3b3-4d91-8c71-311ee76e701a_Go-Biz_20210721_023653.jpeg",nama:"Kopi Susu",merek:"Tuku",harga:18000},
+      {foto:"https://www.finedininglovers.com/sites/default/files/recipe_content_images/nasi%20goreng%C2%A9iStock.jpg",nama:"Nasi Goreng",merek:"Warung",harga:20000},
+      {foto:"https://cstoredecisions.com/wp-content/uploads/2026/08/fried-chicken-unsplash-edit.jpg",nama:"Ayam Goreng",merek:"Warung",harga:15000},
+      {foto:"https://static.desty.app/desty-store/chickenkatsuna/product/ab07b385d2414c408e4fb5f11953b787?x-oss-process=style/img-webp",nama:"Es Teh Manis",merek:"Warung",harga:5000},
     ];
   }else if(n.includes('buah')||n.includes('total')){
     list=[
-      {foto:"https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=300",nama:"Apel",merek:"Total Buah",harga:15000},
+      {foto:"https://media.bebaspedia.com/wp-content/uploads/2020/04/Apel.jpg",nama:"Apel",merek:"Total Buah",harga:15000},
       {foto:"https://images.unsplash.com/photo-1547514701-42782101795e?w=300",nama:"Jeruk",merek:"Total Buah",harga:12000},
     ];
   }else if(n.includes('pet')||n.includes('meteor')||n.includes('kucing')||n.includes('anjing')){
+    // FIX PET SHOP - Kucing = Whiskas + Kucing, Anjing = Pedigree + Anjing, ga ketuker lagi!
     list=[
-      {foto:"https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=300",nama:"Makanan Kucing",merek:"Whiskas",harga:25000},
-      {foto:"https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=300",nama:"Makanan Anjing",merek:"Pedigree",harga:30000},
+      {foto:"https://www.onestop.co.uk/wp-content/uploads/0b45f662-ee4b-4865-88b6-d00e85a9c462-768x768.png",nama:"Makanan Kucing",merek:"Whiskas",harga:25000},
+      {foto:"https://m.media-amazon.com/images/I/71+8r+Q8JhL._AC_UF1000,1000_QL80_.jpg",nama:"Makanan Anjing",merek:"Pedigree",harga:30000},
     ];
   }else{
+    // FOTO BUNGKUSAN ASLI - Family Mart / Indomaret / Alfamart
     list=[
-      {foto:"https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=300",nama:"Indomie Goreng",merek:"Indomie",harga:3500},
-      {foto:"https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=300",nama:"Aqua 600ml",merek:"Aqua",harga:4000},
-      {foto:"https://images.unsplash.com/photo-1550583724-b2692b85b150?w=300",nama:"Ultra Milk",merek:"Ultra",harga:12000},
-      {foto:"https://images.unsplash.com/photo-1582056111222-6c3c1a7d1a5e?w=300",nama:"Oreo",merek:"Oreo",harga:9500},
-      {foto:"https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=300",nama:"Silverqueen",merek:"Silverqueen",harga:18000},
-      {foto:"https://images.unsplash.com/photo-1556228720-195a672e8a03?w=300",nama:"Skincare Wardah",merek:"Wardah",harga:45000},
+      {foto:"https://asiasunshinemarket.com/cdn/shop/files/Indo-Mie-Mi-Goreng-edited_2.png?v=1729333831&width=1946",nama:"Indomie Goreng",merek:"Indomie",harga:3500},
+      {foto:"https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/102/MTA-153803837/br-m036969-07728_aqua-air-mineral-minuman-kemasan-botol-satuan-600-ml_full02-a9b00eeb.jpg",nama:"Aqua 600ml",merek:"Aqua",harga:4000},
+      {foto:"https://down-id.img.susercontent.com/file/id-11134207-81ztq-mrfehy1kwx6s29@resize_w1920_nl.webp",nama:"Ultra Milk",merek:"Ultra",harga:12000},
+      {foto:"https://www.ipqwery.com/ipowner/en/ip/tmca/image/199307500",nama:"Oreo",merek:"Oreo",harga:9500},
+      {foto:"https://assets.dianisa.com/media/2023/03/Sejarah-SilverQueen.webp",nama:"Silverqueen",merek:"Silverqueen",harga:18000},
+      {foto:"https://cdn.shopify.com/s/files/1/0966/2542/6800/files/lg_67d9257cbea8b.png?v=1761570757",nama:"Skincare Wardah",merek:"Wardah",harga:45000},
     ];
   }
 }
@@ -314,9 +315,9 @@ function filterKategoriToko(kat){katTokoAktif=kat;renderTokoDekat();}
 function filterToko(){renderTokoDekat();}
 function pilihTokoJastip(nama){document.getElementById('tokoJastip').value=nama;alert('Toko dipilih: '+nama);}
 var DATA_BARANG_JASTIP=[
-{nama:"Skincare Wardah",merek:"Wardah",kat:"Skincare",foto:"https://images.unsplash.com/photo-1556228720-195a672e8a03?w=300",harga:"Rp 45.000",toko:"Apotek Roxy Galaxy"},
-{nama:"Indomie Goreng",merek:"Indomie",kat:"Makanan",foto:"https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=300",harga:"Rp 3.500",toko:"Indomaret Summarecon"},
-{nama:"Aqua 600ml",merek:"Aqua",kat:"Minuman",foto:"https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=300",harga:"Rp 4.000",toko:"Alfamart Galaxy"},
+{nama:"Skincare Wardah",merek:"Wardah",kat:"Skincare",foto:"https://cdn.shopify.com/s/files/1/0966/2542/6800/files/lg_67d9257cbea8b.png?v=1761570757",harga:"Rp 45.000",toko:"Apotek Roxy Galaxy"},
+{nama:"Indomie Goreng",merek:"Indomie",kat:"Makanan",foto:"https://asiasunshinemarket.com/cdn/shop/files/Indo-Mie-Mi-Goreng-edited_2.png?v=1729333831&width=1946",harga:"Rp 3.500",toko:"Indomaret Summarecon"},
+{nama:"Aqua 600ml",merek:"Aqua",kat:"Minuman",foto:"https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/102/MTA-153803837/br-m036969-07728_aqua-air-mineral-minuman-kemasan-botol-satuan-600-ml_full02-a9b00eeb.jpg",harga:"Rp 4.000",toko:"Alfamart Galaxy"},
 ];
 function renderBarangJastip(){var q=(document.getElementById('cariToko')?.value||'').toLowerCase();var el=document.getElementById('listBarangJastip'); if(!el) return;if(!q){el.innerHTML='';return;}var list=DATA_BARANG_JASTIP.filter(b=>b.nama.toLowerCase().includes(q)||b.merek.toLowerCase().includes(q));if(!list.length){el.innerHTML='<p style="font-size:12px;color:#999">Ga ketemu barang.</p>';return;}el.innerHTML=list.map(b=>`<div onclick="pilihBarangJastip('${b.nama}','${b.toko}')" style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #F3F4F6;cursor:pointer"><img src="${b.foto}" style="width:50px;height:50px;object-fit:cover;border-radius:12px"><div><b>${b.nama}</b><br><span style="font-size:11px;color:#00AA13">${b.harga} • ${b.merek}</span><br><span style="font-size:11px;color:#6B7280">Di: ${b.toko}</span></div></div>`).join('');}
 function pilihBarangJastip(nama,toko){document.getElementById('barangJastip').value=nama;document.getElementById('tokoJastip').value=toko;alert('Dipilih: '+nama+'\nDi: '+toko);}
@@ -341,6 +342,7 @@ function pesanFood(){window.open('https://wa.me/'+getNomorAdmin()+'?text='+encod
 function daftarWarung(){var nama=document.getElementById('wNama').value;if(!nama){alert('Isi Nama Warung');return;}document.getElementById('hasilWarung').innerText='Warung '+nama+' terkirim ke PUSAT.';if(window.supabaseClient)window.supabaseClient.from('warung').insert([{nama:nama,pemilik:document.getElementById('wPemilik').value,hp:document.getElementById('wHP').value,menu:document.getElementById('wMenu').value,harga:document.getElementById('wHarga').value,alamat:document.getElementById('wAlamat').value}]);}
 function loadWarung(){var el=document.getElementById('listWarung');if(!el)return;if(!window.supabaseClient){el.innerHTML='Belum ada warung.';return;}window.supabaseClient.from('warung').select('*').then(function(res){if(res.data&&res.data.length>0){el.innerHTML=res.data.map(function(w){return '<div class="order-item"><b>'+w.nama+'</b><br>'+(w.menu||'')+' - Rp '+(w.harga||'')+'</div>';}).join('');}else{el.innerHTML='Belum ada warung.';}});}
 function daftarDriver(){var nama=document.getElementById('dNama').value.trim();if(!nama){alert('Isi Nama Lengkap');return;}var hp=document.getElementById('dHP').value.trim();if(!hp){alert('Isi HP');return;}document.getElementById('hasilDaftar').innerText='Pendaftaran '+nama+' terkirim. Menunggu verifikasi PUSAT.';if(window.supabaseClient)window.supabaseClient.from('drivers').insert([{nama:nama,hp:hp,plat:document.getElementById('dPlat').value,alamat:document.getElementById('dAlamat').value,layanan:document.getElementById('dLayanan').value,ktp:document.getElementById('dKTP').value,sim:document.getElementById('dSIM').value,pin:document.getElementById('dPIN').value,status:'MENUNGGU'}]);}
+async function loginDriver(){var hp=document.getElementById('driverHPLogin').value.trim();var pin=document.getElementById('driverPINLogin```js
 async function loginDriver(){var hp=document.getElementById('driverHPLogin').value.trim();var pin=document.getElementById('driverPINLogin').value.trim();if(!hp||!pin){document.getElementById('driverLoginMsg').innerText='Isi HP dan PIN';return;}var res=await window.supabaseClient.from('drivers').select('*').eq('hp',hp).eq('pin',pin).limit(1);if(!res.data||res.data.length===0){document.getElementById('driverLoginMsg').innerText='HP / PIN salah.';return;}var drv=res.data[0];if(drv.status==='MENUNGGU'){document.getElementById('driverLoginMsg').innerText='Menunggu ACC PUSAT.';return;}document.getElementById('driverDashboard').classList.remove('hidden');document.getElementById('driverNamaTampil').innerText='Driver - '+drv.nama;driverLogin={hp:hp,nama:drv.nama,id:drv.id};loadOrderDriver();}
 function toggleOnline(){driverOnline=!driverOnline;document.getElementById('driverStatus').innerText=driverOnline?'ONLINE':'OFFLINE';}
 async function verifikasiKodeDriver(){var kode=document.getElementById('inputKodeDriver').value.trim();if(!kode){alert('Isi kode 4 digit');return;}var res=await window.supabaseClient.from('orders').select('*').eq('kode',kode).eq('status','Cari Driver').limit(1);if(!res.data||res.data.length===0){var res2=await window.supabaseClient.from('orders').select('*').eq('kode',kode).eq('status','Diambil Driver').limit(1);if(!res2.data||!res2.data.length){alert('Kode tidak sesuai.');return;}res=res2;}var ord=res.data[0];await window.supabaseClient.from('orders').update({status:'Selesai'}).eq('id',ord.id);var bagi=hitungBagiHasil(parseInt(ord.harga)||0);dompetSaldo+=bagi.driver;document.getElementById('dompetSaldo').innerText='Rp '+dompetSaldo.toLocaleString('id-ID');updateTimeline(4);alert('Order selesai! Dompet +Rp '+bagi.driver.toLocaleString('id-ID'));loadOrderDriver();}
