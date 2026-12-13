@@ -29,6 +29,8 @@ td,th{padding:8px;border-bottom:1px solid #334155;text-align:left}
 </head>
 <body>
 <div class="center">
+
+<!-- LOGIN -->
 <div id="page-login">
 <h1>ZOPRESS</h1>
 <p class="small">Sistem Order & Driver - V6.6</p>
@@ -56,17 +58,22 @@ td,th{padding:8px;border-bottom:1px solid #334155;text-align:left}
 <div id="order-msg"></div>
 </div>
 </div>
+
+<!-- DASHBOARD -->
 <div id="page-dash" class="hidden">
 <div class="top"><b>ZOPRESS - <span id="dash-role"></span></b><button class="sec" style="width:auto;padding:8px 14px" onclick="logout()">Keluar</button></div>
-<div class="card">
+
+<div class="card" id="card-pusat">
 <h2>📊 Panel PUSAT</h2>
 <div class="row"><button onclick="loadOrders()">Refresh Pesanan</button><button class="sec" onclick="loadDrivers()">Refresh Driver</button></div>
 <div id="stat"></div>
 </div>
+
 <div class="card">
 <h2>📦 Daftar Pesanan</h2>
 <div id="list-orders">Belum ada data. Pencet Refresh.</div>
 </div>
+
 <div class="card">
 <h2>🚗 Daftar Driver</h2>
 <div id="list-drivers">Belum ada data.</div>
@@ -77,6 +84,7 @@ td,th{padding:8px;border-bottom:1px solid #334155;text-align:left}
 <button onclick="tambahDriver()">TAMBAH DRIVER</button>
 <div id="driver-msg"></div>
 </div>
+
 <div class="card">
 <h2>⚙️ Pengaturan</h2>
 <input id="set-wa1" placeholder="WA Admin 1">
@@ -86,20 +94,28 @@ td,th{padding:8px;border-bottom:1px solid #334155;text-align:left}
 <p class="small">PIN cadangan ada di kode, jadi login tetap jalan walau Supabase 401.</p>
 </div>
 </div>
+
 </div>
+
 <script>
 var SUPABASE_URL="https://cgbmeqosbbpfigboirgm.supabase.co";
 var SUPABASE_KEY="sb_publishable_HNTCFqm0xjAVgWwb1rELBg_eTzV7cd0";
+
+// PIN CADANGAN - kalau Supabase 401 / offline, login tetap jalan
 var CADANGAN={PUSAT:"8198",ADMIN:"1234"};
-function headers(){return {"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=representation"};}
+
+function headers(){
+  return {"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=representation"};
+}
 async function sb(table,method,body){
   try{
-    var r=await fetch(SUPABASE_URL+"/rest/v1/"+table,{method:method||"GET",headers:headers(),body:body?JSON.stringify(body):undefined});
+    var r=await fetch(SUPABASE_URL+"/rest/v1/"+table, {method:method||"GET", headers:headers(), body: body?JSON.stringify(body):undefined});
     var t=await r.text();
     try{return JSON.parse(t)}catch(e){return []}
   }catch(e){return []}
 }
 async function ambilPIN(role){
+  // coba dari Supabase dulu
   var d=await sb("pin_rahasia?select=*&role=eq."+role);
   if(d && d[0] && d[0].pin) return String(d[0].pin);
   var s=await sb("settings?select=*&limit=1");
@@ -114,18 +130,21 @@ async function doLogin(){
   var user=document.getElementById("login-user").value.trim();
   var pin=document.getElementById("login-pin").value.trim();
   var msg=document.getElementById("login-msg");
-  msg.innerHTML="Memeriksa...";msg.className="";
+  msg.innerHTML="Memeriksa..."; msg.className="";
   if(role==="DRIVER"){
     var dr=await sb("drivers?select=*&id=eq."+encodeURIComponent(user));
-    if(dr && dr[0] && String(dr[0].pin)===pin){masuk(role,user);return;}
+    if(dr && dr[0] && String(dr[0].pin)===pin){
+      masuk(role,user); return;
+    }
+    // fallback: cari di list driver
     var all=await sb("drivers?select=*");
     var f=(all||[]).find(function(x){return String(x.id)===user || String(x.nama)===user});
     if(f && String(f.pin)===pin){masuk(role,user);return;}
-    msg.innerHTML="PIN Driver salah / ID tidak ketemu";msg.className="err";return;
+    msg.innerHTML="PIN Driver salah / ID tidak ketemu"; msg.className="err"; return;
   }
   var benar=await ambilPIN(role);
-  if(pin===benar){masuk(role,role);}
-  else{msg.innerHTML="PIN salah / PIN belum diatur. Coba PIN cadangan: "+CADANGAN[role];msg.className="err";}
+  if(pin===benar){ masuk(role,role); }
+  else{ msg.innerHTML="PIN salah / PIN belum diatur di Supabase. Coba PIN cadangan: "+CADANGAN[role]; msg.className="err"; }
 }
 function masuk(role,user){
   localStorage.setItem("zopress_role",role);
@@ -133,7 +152,7 @@ function masuk(role,user){
   document.getElementById("page-login").classList.add("hidden");
   document.getElementById("page-dash").classList.remove("hidden");
   document.getElementById("dash-role").innerText=role+" ("+user+")";
-  loadOrders();loadDrivers();loadSettings();
+  loadOrders(); loadDrivers(); loadSettings();
 }
 function logout(){
   localStorage.clear();
@@ -148,10 +167,10 @@ async function buatOrder(){
   var harga=document.getElementById("o-harga").value;
   var m=document.getElementById("order-msg");
   if(!nama||!alamat){m.innerHTML="Isi Nama & Alamat dulu";m.className="err";return;}
-  var body={nama:nama,wa:wa,alamat:alamat,tujuan:tujuan,harga:harga||0,status:"baru",created_at:new Date().toISOString()};
+  var body={nama:nama, wa:wa, alamat:alamat, tujuan:tujuan, harga:harga||0, status:"baru", created_at:new Date().toISOString()};
   var r=await sb("orders","POST",body);
   if(r && (r[0]||r.id)){m.innerHTML="✅ Pesanan masuk!";m.className="ok";}
-  else{m.innerHTML="Tersimpan lokal (Supabase 401 - cek RLS).";m.className="err";}
+  else{m.innerHTML="Tersimpan lokal (Supabase 401 - cek RLS di SQL Editor). Coba lagi setelah RLS dibuka.";m.className="err";}
   document.getElementById("o-nama").value="";document.getElementById("o-alamat").value="";
 }
 async function loadOrders(){
@@ -189,10 +208,12 @@ async function simpanSettings(){
   var wa1=document.getElementById("set-wa1").value.trim();
   var wa2=document.getElementById("set-wa2").value.trim();
   var s=await sb("settings?select=*&limit=1");
-  if(s && s[0]){await fetch(SUPABASE_URL+"/rest/v1/settings?id=eq."+s[0].id,{method:"PATCH",headers:headers(),body:JSON.stringify({wa_admin1:wa1,wa_admin2:wa2})});}
-  else{await sb("settings","POST",{wa_admin1:wa1,wa_admin2:wa2,pin_pusat:"8198",pin_admin:"1234"});}
+  var r;
+  if(s && s[0]){ r=await fetch(SUPABASE_URL+"/rest/v1/settings?id=eq."+s[0].id,{method:"PATCH",headers:headers(),body:JSON.stringify({wa_admin1:wa1,wa_admin2:wa2})}); }
+  else{ r=await sb("settings","POST",{wa_admin1:wa1,wa_admin2:wa2,pin_pusat:"8198",pin_admin:"1234"}); }
   document.getElementById("set-msg").innerHTML="✅ Tersimpan";document.getElementById("set-msg").className="ok";
 }
+// auto-login kalau sudah login
 (function(){
   var role=localStorage.getItem("zopress_role");
   if(role){document.getElementById("page-login").classList.add("hidden");document.getElementById("page-dash").classList.remove("hidden");document.getElementById("dash-role").innerText=role;loadOrders();loadDrivers();loadSettings();}
