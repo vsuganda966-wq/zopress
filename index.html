@@ -10,21 +10,20 @@
 .t{font-size:15px;font-weight:800;margin:0 0 4px}.d{font-size:12px;color:#777;margin:0 0 10px;line-height:1.5}.item{border:1px solid #EEE;padding:12px;border-radius:12px;margin:8px 0;font-size:12px;background:#FAFAFB;line-height:1.6}.hidden{display:none!important}
 .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;display:flex;border-top:1px solid #EEE;padding:8px;z-index:90}.nav div{flex:1;text-align:center;font-size:10px;cursor:pointer;color:#666}.nav span{display:block;font-size:20px}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.card{background:#fff;border:2px solid #EEE;border-radius:12px;padding:10px;text-align:center;cursor:pointer}.card.on{background:#6A00FF;color:#fff}.kode{font-size:30px;font-weight:900;letter-spacing:8px;text-align:center;background:#F5F3FF;padding:10px;border-radius:10px}
-/* SPLASH ANIMASI - MOTOR JALAN MAJU + ASAP */
+/* SPLASH - MOTOR JALAN MAJU, ASAP DI BELAKANG MOTOR, IKUT JALAN */
 #splash{position:fixed;inset:0;background:linear-gradient(180deg,#6A00FF,#00AA13);z-index:9999;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;pointer-events:none;overflow:hidden}
 .jalan{position:absolute;bottom:28%;left:0;width:100%;height:4px;background:rgba(255,255,255,.4)}
-.motor-wrap{position:relative;width:100%;height:120px;overflow:hidden}
-.motor{position:absolute;left:-120px;top:0;font-size:80px;animation:jalanMaju 1.8s ease-in forwards}
-.asap{position:absolute;left:0;top:20px;font-size:40px;opacity:0;animation:asapKeluar 1.8s ease-in forwards}
-.asap2{position:absolute;left:0;top:40px;font-size:30px;opacity:0;animation:asapKeluar 1.8s .3s ease-in forwards}
-.asap3{position:absolute;left:0;top:10px;font-size:26px;opacity:0;animation:asapKeluar 1.8s .6s ease-in forwards}
-@keyframes jalanMaju{0%{left:-120px;transform:translateX(0)}100%{left:calc(100% - 120px);transform:translateX(0)}}
-@keyframes asapKeluar{0%{left:0;opacity:0;transform:scale(.5)}30%{opacity:.9}100%{left:40px;opacity:0;transform:scale(1.8)}}
+.motor-grup{position:relative;width:200px;height:120px;animation:jalanMaju 1.8s ease-in forwards}
+.motor{position:absolute;right:0;top:0;font-size:80px;z-index:2}
+.asap-belakang{position:absolute;left:0;top:25px;font-size:42px;z-index:1;animation:asapNgebul .5s ease-in-out infinite alternate}
+.asap-belakang2{position:absolute;left:20px;top:45px;font-size:28px;z-index:1;opacity:.8;animation:asapNgebul .6s .15s ease-in-out infinite alternate}
+@keyframes jalanMaju{0%{transform:translateX(-120vw)}100%{transform:translateX(60vw)}}
+@keyframes asapNgebul{from{transform:scale(.8) translateX(0);opacity:.6}to{transform:scale(1.2) translateX(-6px);opacity:1}}
 .teks-splash{animation:muncul .6s ease forwards}
 @keyframes muncul{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 </style></head><body>
 <div id="splash">
-<div class="motor-wrap"><div class="motor">🛵</div><div class="asap">💨</div><div class="asap2">💨</div><div class="asap3">💨</div></div>
+<div style="width:100%;display:flex;justify-content:center"><div class="motor-grup"><div class="asap-belakang">💨</div><div class="asap-belakang2">💨</div><div class="motor">🛵</div></div></div>
 <div class="jalan"></div>
 <div class="teks-splash" style="text-align:center;margin-top:10px"><h1 style="margin:5px;font-size:36px">ZOPRESS</h1><p style="margin:0">CEPAT • AMAN • TERPERCAYA</p><p style="font-size:12px;opacity:.8">Motor jalan maju...</p></div>
 </div>
