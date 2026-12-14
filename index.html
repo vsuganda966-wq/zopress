@@ -17,7 +17,7 @@ button{width:100%;padding:13px;margin:7px 0;border:none;border-radius:14px;backg
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.card{background:#EDE9FF;border:2px solid #D9CCFF;border-radius:18px;padding:14px 6px;text-align:center;cursor:pointer}.card b{font-size:12px}.card.on{background:linear-gradient(135deg,#6A00FF,#00AA13);color:#EDE9FF;border-color:#6A00FF}
 .kode{font-size:32px;font-weight:900;letter-spacing:10px;text-align:center;background:linear-gradient(90deg,#EDE9FF,#D9FFDE);padding:12px;border-radius:14px;border:2px dashed #6A00FF}
 .pill{display:inline-block;background:#D9FFDE;color:#00AA13;font-size:11px;font-weight:800;padding:5px 10px;border-radius:20px}.pill-ungu{background:#D9CCFF;color:#4A1D8A}
-/* SPLASH FINAL - PAKAI GAMBAR, BUKAN EMOJI */
+/* SCREEN LOADING ZOPRESS - MOTOR EMOTIKON AJA */
 #splash{position:fixed;inset:0;background:linear-gradient(180deg,#4A1D8A 0%,#6A00FF 38%,#2E9E5B 72%,#00AA13 100%);z-index:9999;display:flex;flex-direction:column;align-items:center;color:#EDE9FF;pointer-events:none;overflow:hidden;padding:0 18px}
 .matahari{position:absolute;top:22px;left:26px;width:56px;height:56px;background:#7CFF9E;border-radius:50%;box-shadow:0 0 0 8px rgba(124,255,158,.22);z-index:1}
 .awan{position:absolute;background:#A78BFA;border-radius:50px;opacity:.95;z-index:1}
@@ -30,10 +30,13 @@ button{width:100%;padding:13px;margin:7px 0;border:none;border-radius:14px;backg
 .kartu p{margin:6px 0 0;color:#B7FFC8;font-size:12px;letter-spacing:2px;font-weight:800}
 .pill-row{margin-top:12px;display:flex;gap:8px;justify-content:center}
 .pill-row span{background:#00AA13;color:#EDE9FF;font-size:11px;font-weight:800;padding:8px 8px;border-radius:12px;min-width:76px;line-height:1.3;text-align:center}
-/* GAMBAR MOTOR - ORANG NAIK MOTOR, ASEP SUDAH NEMPEL DI KNALPOT DI GAMBAR */
-.gambar-motor-wrap{width:100%;max-width:380px;margin-top:auto;z-index:5;position:relative}
-.gambar-motor{width:100%;height:auto;display:block;border-radius:18px;animation:jalanMaju 2.2s ease-in forwards}
-@keyframes jalanMaju{0%{transform:translateX(-110vw)}100%{transform:translateX(0)}}
+/* MOTOR EMOTIKON + ASEP DALAM 1 GRUP */
+.motor-wrap{width:100%;max-width:380px;margin-top:auto;z-index:5;position:relative;height:150px;display:flex;justify-content:center;align-items:flex-end}
+.motor-grup{position:relative;width:170px;height:110px;animation:jalanMaju 2.2s ease-in forwards}
+.motor{position:absolute;left:20px;bottom:0;font-size:88px;line-height:1;display:block;filter:drop-shadow(0 5px 3px rgba(0,0,0,.3)) hue-rotate(250deg) saturate(2)}
+.asep{position:absolute;left:6px;bottom:6px;font-size:24px;z-index:1;animation:asepBelakang .9s ease-out infinite;filter:grayscale(1) opacity(.8)}
+@keyframes jalanMaju{0%{transform:translateX(-120vw)}100%{transform:translateX(0)}}
+@keyframes asepBelakang{0%{transform:translateX(0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translateX(-30px) scale(1.4);opacity:0}}
 .jalan{width:100vw;height:34px;background:#2A0A5A;overflow:hidden;position:relative;flex-shrink:0;z-index:2}
 .garis{position:absolute;top:14px;left:0;width:200%;height:4px;background-image:repeating-linear-gradient(90deg,#7CFF9E 0,#7CFF9E 36px,transparent 36px,transparent 74px);animation:garisJalan .5s linear infinite}
 @keyframes garisJalan{from{transform:translateX(0)}to{transform:translateX(-74px)}}
@@ -48,7 +51,7 @@ button{width:100%;padding:13px;margin:7px 0;border:none;border-radius:14px;backg
 <div id="splash">
 <div class="matahari"></div><div class="awan awan1"></div><div class="awan awan2"></div>
 <div class="kartu"><h1>ZO<span>PRESS</span></h1><p>CEPAT • AMAN • TERPERCAYA</p><div class="pill-row"><span>5 Menit<br>Sampai</span><span>Mulai<br>2.500</span><span style="font-size:15px;line-height:2">4.9</span></div></div>
-<div class="gambar-motor-wrap"><img src="zopress-motor.png" class="gambar-motor" alt="ZOPRESS Motor"></div>
+<div class="motor-wrap"><div class="motor-grup"><div class="motor">🛵</div><div class="asep">💨</div></div></div>
 <div class="jalan"><div class="garis"></div></div><div class="rumput"></div>
 <div class="bawah"><div class="loading-wrap"><div class="loading-bar"></div></div><div class="teks-loading">Menyiapkan driver ZOPRESS terbaik untukmu...</div></div>
 </div>
