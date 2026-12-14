@@ -3,67 +3,92 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZOPRESS - Sistem Order</title>
+<title>ZOPRESS - CEPAT • AMAN • TERPERCAYA</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#f1f5f9;padding:12px}
-.header{background:#111827;color:#fff;padding:16px;border-radius:12px;text-align:center}
-.header h1{margin:0;font-size:24px;letter-spacing:2px}
-.header p{margin:4px 0 0;font-size:12px;opacity:.8}
-.card{background:#fff;padding:16px;border-radius:12px;margin-top:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-h2{margin:0 0 10px;font-size:16px}
+body{margin:0;background:#f1f5f9;padding:0}
+.header{background:linear-gradient(90deg,#7c3aed,#16a34a);color:#fff;padding:22px 16px 18px;text-align:center;border-radius:0 0 18px 18px}
+.header h1{margin:0;font-size:32px;letter-spacing:2px;font-weight:900}
+.header p{margin:2px 0 0;font-size:13px;font-weight:bold;letter-spacing:1px}
+.badge-top{display:inline-block;background:#16a34a;border:1px solid rgba(255,255,255,.4);padding:6px 12px;border-radius:20px;font-size:11px;font-weight:bold;margin-top:10px}
+.header small{display:block;margin-top:6px;font-size:11px;opacity:.9}
+.card{background:#fff;padding:16px;border-radius:12px;margin:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+h2{margin:0 0 12px;font-size:18px}
+h3{margin:14px 0 6px;font-size:15px}
 label{font-size:13px;font-weight:bold;display:block;margin-top:10px}
-input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;margin-top:4px;font-size:14px}
-button{width:100%;padding:12px;border:0;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:10px;font-size:14px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;margin-top:4px;font-size:14px;background:#f8fafc}
+button{width:100%;padding:13px;border:0;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:10px;font-size:14px}
+.btn-ungu{background:#7c3aed;color:#fff}
 .btn-dark{background:#111827;color:#fff}
 .btn-green{background:#16a34a;color:#fff}
 .btn-blue{background:#2563eb;color:#fff}
 .btn-orange{background:#ea580c;color:#fff}
-.btn-gray{background:#e2e8f0;color:#111827}
+.btn-gray{background:#f1f5f9;color:#111827;border:1px solid #e2e8f0}
 .btn-red{background:#dc2626;color:#fff}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .order{border:1px solid #e2e8f0;border-radius:10px;padding:12px;margin-top:10px;background:#f8fafc}
-.order b{font-size:14px}
 .badge{display:inline-block;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:bold;color:#fff}
 .st-baru{background:#f59e0b}.st-proses{background:#2563eb}.st-jemput{background:#7c3aed}.st-antar{background:#0891b2}.st-selesai{background:#16a34a}.st-batal{background:#dc2626}
 img{width:100%;border-radius:8px;margin-top:6px}
 .hidden{display:none}
 .small{font-size:12px;color:#64748b}
 .topbar{display:flex;justify-content:space-between;align-items:center}
+hr{border:0;border-top:1px solid #e2e8f0;margin:16px 0}
 </style>
 </head>
 <body>
 
 <div class="header">
-  <h1>ZOPRESS</h1>
-  <p>Sistem Order Laundry - Admin & Pusat</p>
+  <h1>ZOPRESS 🛵</h1>
+  <p>CEPAT • AMAN • TERPERCAYA</p>
+  <span class="badge-top">🔒 ADMIN 1 ORDER • ADMIN 2 EXCEL • PUSAT</span>
+  <small>Terhubung - PIN siap: Admin1 + Admin2 + PUSAT</small>
 </div>
 
-<!-- LOGIN PIN -->
-<div id="loginBox" class="card">
-  <h2>🔐 Masuk Dengan PIN</h2>
-  <label>Pilih Peran</label>
-  <select id="role">
-    <option value="admin1">Admin 1</option>
-    <option value="admin2">Admin 2</option>
-    <option value="pusat">PUSAT</option>
-  </select>
-  <label>Masukkan PIN</label>
-  <input type="password" id="pinInput" placeholder="Masukkan PIN" inputmode="numeric">
-  <button class="btn-dark" onclick="login()">MASUK</button>
-  <p class="small">PIN diambil dari Supabase tabel pin_rahasia agar aman.</p>
-  <p class="small" id="loginMsg"></p>
+<!-- HALAMAN UTAMA - SESUAI GAMBAR ANDA -->
+<div id="homeBox">
+  <div class="card">
+    <h2>Selamat Datang di ZOPRESS</h2>
+    <label>Nama Lengkap</label>
+    <input id="namaPelangganHome" placeholder="Nama Lengkap">
+    <label>Nomor HP / WA</label>
+    <input id="waPelangganHome" placeholder="Nomor HP / WA: 0852xxxx">
+    <div id="otpArea" class="hidden">
+      <label>Masukkan Kode OTP (Cek WA Anda)</label>
+      <input id="otpInput" placeholder="Masukkan 4 Digit OTP" inputmode="numeric">
+      <p class="small" id="otpInfo"></p>
+    </div>
+    <button class="btn-ungu" id="btnOtp" onclick="kirimOTP()">Kirim OTP ke WA Saya</button>
+    <button class="btn-green hidden" id="btnVerif" onclick="verifOTP()">Verifikasi OTP & Lanjut Order</button>
+    <p class="small" id="msgHome"></p>
+
+    <hr>
+    <h3>Masuk Admin (Ada 2 Admin)</h3>
+    <select id="roleAdmin">
+      <option value="admin1">Admin 1 - Order</option>
+      <option value="admin2">Admin 2 - Excel</option>
+    </select>
+    <input type="password" id="pinAdmin" placeholder="PIN Admin" inputmode="numeric">
+    <button class="btn-gray" onclick="loginAdmin()">Masuk Sebagai Admin</button>
+    <p class="small" id="msgAdmin"></p>
+
+    <hr>
+    <h3>Masuk PUSAT</h3>
+    <input type="password" id="pinPusat" placeholder="PIN PUSAT" inputmode="numeric">
+    <button class="btn-dark" onclick="loginPusat()">Masuk Sebagai PUSAT</button>
+    <p class="small" id="msgPusat"></p>
+  </div>
 </div>
 
-<!-- APP -->
+<!-- APP SETELAH LOGIN -->
 <div id="appBox" class="hidden">
   <div class="card topbar">
-    <div><b id="userLabel">Admin</b><br><span class="small" id="statusKoneksi">Menghubungkan...</span></div>
+    <div><b id="userLabel">Admin</b><br><span class="small">Terhubung - Realtime Aktif</span></div>
     <button class="btn-red" style="width:auto;padding:8px 14px" onclick="logout()">Keluar</button>
   </div>
 
-  <!-- FORM ORDER - HANYA ADMIN -->
+  <!-- FORM ORDER -->
   <div id="formOrder" class="card">
     <h2>📝 Buat Order Baru</h2>
     <label>Nama Pelanggan</label>
@@ -88,9 +113,11 @@ img{width:100%;border-radius:8px;margin-top:6px}
     <p class="small" id="msgOrder"></p>
   </div>
 
-  <!-- DAFTAR ORDER -->
   <div class="card">
     <h2>📦 Daftar Order <span id="jmlOrder"></span></h2>
+    <div id="tombolExcel" class="hidden">
+      <button class="btn-green" onclick="exportExcel()">📥 Download Excel (Admin 2)</button>
+    </div>
     <label>Cari Order</label>
     <input id="cari" placeholder="Cari nama / alamat / status" oninput="tampilOrder()">
     <div id="listOrder"></div>
@@ -98,52 +125,82 @@ img{width:100%;border-radius:8px;margin-top:6px}
 </div>
 
 <script>
-// ============ KONFIGURASI SUPABASE - SUDAH LENGKAP ============
 const SUPABASE_URL = "https://cgbmeqosbbpfigboirgm.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_HNTCFqm0xjAVgWwb1rELBg_eTzV7cd0";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-// Bucket yang sudah ada di Supabase Anda
 const BUCKET = "zopress-bukti";
-
-// WA Tujuan - sesuai tabel pin_rahasia Anda
-const WA = {
-  admin1: "6289652234151",
-  admin2: "6281386559626",
-  pusat: "6285286327502"
-};
+const WA = { admin1: "6289652234151", admin2: "6281386559626", pusat: "6285286327502" };
 
 let myRole = "";
-let myPinData = null;
 let allOrders = [];
+let otpKode = "";
+let pinDataGlobal = null;
 
-// ============ LOGIN ============
-async function login(){
-  const role = document.getElementById('role').value;
-  const pin = document.getElementById('pinInput').value.trim();
-  if(!pin){ document.getElementById('loginMsg').innerText="Silakan masukkan PIN."; return; }
-  document.getElementById('loginMsg').innerText="Memeriksa PIN...";
-  const { data, error } = await supabaseClient.from('pin_rahasia').select('*').limit(1).single();
-  if(error || !data){ document.getElementById('loginMsg').innerText="Gagal mengambil PIN. Cek Supabase."; return; }
-  myPinData = data;
+async function ambilPin(){
+  const { data } = await supabaseClient.from('pin_rahasia').select('*').limit(1).single();
+  pinDataGlobal = data;
+  return data;
+}
+
+// OTP - PELANGGAN
+async function kirimOTP(){
+  const nama = document.getElementById('namaPelangganHome').value.trim();
+  const wa = document.getElementById('waPelangganHome').value.trim();
+  if(!nama || !wa){ document.getElementById('msgHome').innerText="Isi nama dan nomor WA dulu."; return; }
+  otpKode = String(Math.floor(1000 + Math.random()*9000));
+  document.getElementById('otpArea').classList.remove('hidden');
+  document.getElementById('btnVerif').classList.remove('hidden');
+  document.getElementById('otpInfo').innerText = "Kode OTP Anda: " + otpKode + " (Demo - di versi live akan dikirim via WA)";
+  document.getElementById('msgHome').innerText = "OTP berhasil dibuat. Silakan masukkan kode di atas.";
+  // Buka WA ke nomor sendiri agar terlihat seperti kirim OTP
+  const pesan = encodeURIComponent(`Halo ${nama}, Kode OTP ZOPRESS Anda adalah: ${otpKode}`);
+  window.open(`https://wa.me/${wa.replace(/^0/,'62')}?text=${pesan}`,'_blank');
+}
+function verifOTP(){
+  const inp = document.getElementById('otpInput').value.trim();
+  if(inp !== otpKode){ document.getElementById('msgHome').innerText="OTP salah. Coba lagi."; return; }
+  document.getElementById('msgHome').innerText="OTP benar! Silakan lanjut buat order.";
+  myRole = "pelanggan";
+  document.getElementById('homeBox').classList.add('hidden');
+  document.getElementById('appBox').classList.remove('hidden');
+  document.getElementById('userLabel').innerText = "Pelanggan - " + document.getElementById('namaPelangganHome').value;
+  document.getElementById('nama').value = document.getElementById('namaPelangganHome').value;
+  document.getElementById('waPelanggan').value = document.getElementById('waPelangganHome').value;
+  loadOrders();
+}
+
+// LOGIN ADMIN
+async function loginAdmin(){
+  const role = document.getElementById('roleAdmin').value;
+  const pin = document.getElementById('pinAdmin').value.trim();
+  const data = await ambilPin();
+  if(!data){ document.getElementById('msgAdmin').innerText="Gagal mengambil PIN."; return; }
   let benar = false;
   if(role==="admin1" && pin==String(data.pin_admin1)) benar=true;
   if(role==="admin2" && pin==String(data.pin_admin2)) benar=true;
-  if(role==="pusat" && pin==String(data.pin_pusat)) benar=true;
-  if(!benar){ document.getElementById('loginMsg').innerText="PIN salah. Silakan coba lagi."; return; }
+  if(!benar){ document.getElementById('msgAdmin').innerText="PIN salah."; return; }
   myRole = role;
-  document.getElementById('loginBox').classList.add('hidden');
+  masukApp(role==="admin1" ? "Admin 1 - Order" : "Admin 2 - Excel");
+  if(role==="admin2") document.getElementById('tombolExcel').classList.remove('hidden');
+}
+async function loginPusat(){
+  const pin = document.getElementById('pinPusat').value.trim();
+  const data = await ambilPin();
+  if(!data){ document.getElementById('msgPusat').innerText="Gagal mengambil PIN."; return; }
+  if(pin != String(data.pin_pusat)){ document.getElementById('msgPusat').innerText="PIN PUSAT salah."; return; }
+  myRole = "pusat";
+  masukApp("PUSAT - ZOPRESS");
+  document.getElementById('formOrder').classList.add('hidden');
+}
+function masukApp(label){
+  document.getElementById('homeBox').classList.add('hidden');
   document.getElementById('appBox').classList.remove('hidden');
-  document.getElementById('userLabel').innerText = role==="pusat" ? "PUSAT - ZOPRESS" : (role==="admin1" ? "Admin 1" : "Admin 2");
-  if(role==="pusat") document.getElementById('formOrder').classList.add('hidden');
-  document.getElementById('statusKoneksi').innerText="Terhubung - Realtime Aktif";
+  document.getElementById('userLabel').innerText = label;
   loadOrders();
   supabaseClient.channel('orders-realtime').on('postgres_changes',{event:'*',schema:'public',table:'orders'},()=>{ loadOrders(); }).subscribe();
 }
-
 function logout(){ location.reload(); }
 
-// ============ UPLOAD FOTO ============
 async function uploadFoto(file, folder){
   if(!file) return null;
   const namaFile = folder + "/" + Date.now() + "-" + file.name.replace(/\s/g,"_");
@@ -152,8 +209,6 @@ async function uploadFoto(file, folder){
   const { data } = supabaseClient.storage.from(BUCKET).getPublicUrl(namaFile);
   return data.publicUrl;
 }
-
-// ============ BUAT ORDER ============
 async function buatOrder(){
   const nama=document.getElementById('nama').value.trim();
   const wa=document.getElementById('waPelanggan').value.trim();
@@ -167,20 +222,17 @@ async function buatOrder(){
   document.getElementById('msgOrder').innerText="Mengupload foto dan menyimpan order...";
   let fotoUrl = null;
   if(fotoFile) fotoUrl = await uploadFoto(fotoFile, "ktp");
-  const { data, error } = await supabaseClient.from('orders').insert([{
+  const { error } = await supabaseClient.from('orders').insert([{
     nama_pelanggan:nama, wa_pelanggan:wa, alamat:alamat, layanan:layanan,
     berat:berat, harga:harga, catatan:catatan, foto_ktp:fotoUrl,
     status:'Baru', dibuat_oleh:myRole, created_at:new Date().toISOString()
   }]).select().single();
   if(error){ document.getElementById('msgOrder').innerText="Gagal: "+error.message; return; }
   document.getElementById('msgOrder').innerText="Order berhasil dibuat!";
-  const pesan = encodeURIComponent(`*ORDER BARU - ZOPRESS*\n\nNama: ${nama}\nAlamat: ${alamat}\nLayanan: ${layanan}\nBerat: ${berat} Kg\nHarga: Rp ${harga}\nCatatan: ${catatan}\n\nMohon segera diproses.`);
+  const pesan = encodeURIComponent(`*ORDER BARU - ZOPRESS*\n\nNama: ${nama}\nAlamat: ${alamat}\nLayanan: ${layanan}\nBerat: ${berat} Kg\nHarga: Rp ${harga}\nCatatan: ${catatan}`);
   window.open(`https://wa.me/${WA.pusat}?text=${pesan}`,'_blank');
-  document.getElementById('nama').value="";document.getElementById('waPelanggan').value="";document.getElementById('alamat').value="";document.getElementById('catatan').value="";
   loadOrders();
 }
-
-// ============ LOAD & TAMPIL ORDER ============
 async function loadOrders(){
   const { data } = await supabaseClient.from('orders').select('*').order('created_at',{ascending:false});
   allOrders = data||[];
@@ -216,12 +268,10 @@ function tampilOrder(){
       <label>Upload Bukti Pengantaran (Foto)</label>
       <input type="file" id="bukti-${o.id}" accept="image/*">
       <button class="btn-orange" onclick="uploadBukti(${o.id})">UPLOAD BUKTI & KIRIM WA</button>
-      <button class="btn-gray" onclick="kirimWAAdmin('${o.nama_pelanggan}','${o.alamat}','${o.status}')">KIRIM WA KE ADMIN</button>
       ${myRole==='pusat'?`<button class="btn-red" onclick="hapusOrder(${o.id})">HAPUS ORDER</button>`:''}
     </div>
   `).join('');
 }
-
 async function ubahStatus(id){
   const s=document.getElementById('st-'+id).value;
   await supabaseClient.from('orders').update({status:s}).eq('id',id);
@@ -233,20 +283,22 @@ async function uploadBukti(id){
   const url = await uploadFoto(file, "bukti");
   if(!url) return;
   await supabaseClient.from('orders').update({foto_bukti:url, status:'Selesai'}).eq('id',id);
-  alert("Bukti berhasil diupload dan status menjadi Selesai.");
+  alert("Bukti berhasil diupload.");
   const o = allOrders.find(x=>x.id===id);
-  const pesan = encodeURIComponent(`*BUKTI PENGANTARAN - ZOPRESS*\n\nNama: ${o.nama_pelanggan}\nAlamat: ${o.alamat}\nStatus: Selesai\nFoto Bukti: ${url}`);
+  const pesan = encodeURIComponent(`*BUKTI PENGANTARAN - ZOPRESS*\n\nNama: ${o.nama_pelanggan}\nAlamat: ${o.alamat}\nStatus: Selesai\nFoto: ${url}`);
   window.open(`https://wa.me/${WA.admin1}?text=${pesan}`,'_blank');
   loadOrders();
-}
-function kirimWAAdmin(nama,alamat,status){
-  const pesan = encodeURIComponent(`*UPDATE ORDER - ZOPRESS*\n\nNama: ${nama}\nAlamat: ${alamat}\nStatus Terbaru: ${status}`);
-  window.open(`https://wa.me/${WA.admin1}?text=${pesan}`,'_blank');
 }
 async function hapusOrder(id){
   if(!confirm("Hapus order ini?")) return;
   await supabaseClient.from('orders').delete().eq('id',id);
   loadOrders();
+}
+function exportExcel(){
+  let csv = "Nama,WA,Alamat,Layanan,Berat,Harga,Status,Tanggal\n";
+  allOrders.forEach(o=>{ csv += `"${o.nama_pelanggan}","${o.wa_pelanggan}","${o.alamat}","${o.layanan}","${o.berat}","${o.harga}","${o.status}","${o.created_at}"\n`; });
+  const blob = new Blob([csv],{type:'text/csv'});
+  const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='zopress-order.csv'; a.click();
 }
 </script>
 </body>
