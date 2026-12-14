@@ -17,47 +17,8 @@ button{width:100%;padding:13px;margin:7px 0;border:none;border-radius:14px;backg
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.card{background:#EDE9FF;border:2px solid #D9CCFF;border-radius:18px;padding:14px 6px;text-align:center;cursor:pointer}.card b{font-size:12px}.card.on{background:linear-gradient(135deg,#6A00FF,#00AA13);color:#EDE9FF;border-color:#6A00FF}
 .kode{font-size:32px;font-weight:900;letter-spacing:10px;text-align:center;background:linear-gradient(90deg,#EDE9FF,#D9FFDE);padding:12px;border-radius:14px;border:2px dashed #6A00FF}
 .pill{display:inline-block;background:#D9FFDE;color:#00AA13;font-size:11px;font-weight:800;padding:5px 10px;border-radius:20px}.pill-ungu{background:#D9CCFF;color:#4A1D8A}
-/* LOADING SCREEN ZOPRESS - MOTOR EMOTIKON, TANPA FILE GAMBAR */
-#splash{position:fixed;inset:0;background:linear-gradient(180deg,#4A1D8A 0%,#6A00FF 38%,#2E9E5B 72%,#00AA13 100%);z-index:9999;display:flex;flex-direction:column;align-items:center;color:#EDE9FF;pointer-events:none;overflow:hidden;padding:0 18px}
-.matahari{position:absolute;top:22px;left:26px;width:56px;height:56px;background:#7CFF9E;border-radius:50%;box-shadow:0 0 0 8px rgba(124,255,158,.22);z-index:1}
-.awan{position:absolute;background:#A78BFA;border-radius:50px;opacity:.95;z-index:1}
-.awan:before,.awan:after{content:"";position:absolute;background:#A78BFA;border-radius:50%}
-.awan1{top:28px;right:14px;width:92px;height:24px}.awan1:before{width:34px;height:34px;top:-15px;left:14px}.awan1:after{width:24px;height:24px;top:-10px;left:48px}
-.awan2{top:78px;right:110px;width:120px;height:22px}.awan2:before{width:30px;height:30px;top:-13px;left:24px}.awan2:after{width:22px;height:22px;top:-8px;left:62px}
-.kartu{width:100%;max-width:340px;background:linear-gradient(180deg,#3B0A7A,#6A00FF);border:2px solid #00C853;border-radius:22px;padding:20px 16px 16px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.3);z-index:10;margin-top:60px}
-.kartu h1{margin:0;font-size:48px;line-height:1;letter-spacing:1px;color:#7CFF9E;font-weight:900}
-.kartu h1 span{color:#EDE9FF}
-.kartu p{margin:6px 0 0;color:#B7FFC8;font-size:12px;letter-spacing:2px;font-weight:800}
-.pill-row{margin-top:12px;display:flex;gap:8px;justify-content:center}
-.pill-row span{background:#00AA13;color:#EDE9FF;font-size:11px;font-weight:800;padding:8px 8px;border-radius:12px;min-width:76px;line-height:1.3;text-align:center}
-.pohon{position:absolute;bottom:148px;font-size:40px;z-index:4;line-height:1}
-.pohon-kiri{left:12px}.pohon-kanan{right:12px}
-.motor-wrap{width:100%;max-width:380px;margin-top:auto;z-index:5;position:relative;height:150px;display:flex;justify-content:center;align-items:flex-end}
-.motor-grup{position:relative;width:170px;height:110px;animation:jalanMaju 2.2s ease-in forwards}
-.motor{position:absolute;left:20px;bottom:0;font-size:88px;line-height:1;display:block;filter:drop-shadow(0 5px 3px rgba(0,0,0,.3)) hue-rotate(250deg) saturate(2)}
-.asep{position:absolute;left:6px;bottom:6px;font-size:24px;z-index:1;animation:asepBelakang .9s ease-out infinite;filter:grayscale(1) opacity(.8)}
-@keyframes jalanMaju{0%{transform:translateX(-120vw)}100%{transform:translateX(0)}}
-@keyframes asepBelakang{0%{transform:translateX(0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translateX(-30px) scale(1.4);opacity:0}}
-.jalan{width:100vw;height:34px;background:#2A0A5A;overflow:hidden;position:relative;flex-shrink:0;z-index:2}
-.garis{position:absolute;top:14px;left:0;width:200%;height:4px;background-image:repeating-linear-gradient(90deg,#7CFF9E 0,#7CFF9E 36px,transparent 36px,transparent 74px);animation:garisJalan .5s linear infinite}
-@keyframes garisJalan{from{transform:translateX(0)}to{transform:translateX(-74px)}}
-.rumput{width:100vw;height:28px;background:#00AA13;flex-shrink:0;z-index:1}
-.bawah{width:100%;max-width:340px;text-align:center;z-index:10;margin:10px 0 14px}
-.loading-wrap{width:100%;height:9px;background:rgba(124,255,158,.28);border-radius:20px;overflow:hidden}
-.loading-bar{height:100%;width:0;background:#7CFF9E;border-radius:20px;animation:loading 1.9s ease forwards}
-@keyframes loading{from{width:0}to{width:100%}}
-.teks-loading{margin-top:8px;font-size:11px;color:#D9FFDE}
 .harga-box{background:linear-gradient(90deg,#EDE9FF,#D9FFDE);border:1.5px dashed #6A00FF;padding:12px;border-radius:14px;text-align:center;margin:8px 0}
 </style></head><body>
-<div id="splash">
-<div class="matahari"></div><div class="awan awan1"></div><div class="awan awan2"></div>
-<div class="kartu"><h1>ZO<span>PRESS</span></h1><p>CEPAT • AMAN • TERPERCAYA</p><div class="pill-row"><span>5 Menit<br>Sampai</span><span>Mulai<br>2.500</span><span style="font-size:15px;line-height:2">4.9</span></div></div>
-<div class="pohon pohon-kiri">🌳</div><div class="pohon pohon-kanan">🌳</div>
-<div class="motor-wrap"><div class="motor-grup"><div class="motor">🛵</div><div class="asep">💨</div></div></div>
-<div class="jalan"><div class="garis"></div></div><div class="rumput"></div>
-<div class="bawah"><div class="loading-wrap"><div class="loading-bar"></div></div><div class="teks-loading">Menyiapkan driver ZOPRESS terbaik untukmu...</div></div>
-</div>
-<script>setTimeout(function(){var s=document.getElementById('splash');if(s)s.style.display='none';},2200)</script>
 <div class="wrap"><div class="header"><h1>ZOPRESS 🛵</h1><p>CEPAT • AMAN • TERPERCAYA</p></div>
 <div id="lockScreen" class="box"><p class="t">👋 Selamat Datang di ZOPRESS</p><p class="d">Ojek online Bekasi, cepat sampai, harga jujur. Versi ZOPRESS ungu hijau.</p>
 <input id="loginNama" placeholder="👤 Nama Lengkap"><input id="loginHP" placeholder="📱 Nomor HP / WA: 0852xxxx"><input id="loginLahir" type="date">
@@ -163,5 +124,5 @@ function renderPusat(){var drivers=ambil('zopress_drivers',[]),orders=ambil('zop
 function setujuiDriver(hp){var l=ambil('zopress_drivers',[]).map(function(d){if(d.hp===hp)d.status='DISETUJUI';return d});simpan('zopress_drivers',l);if(supabaseClient)supabaseClient.from('drivers').update({status:'DISETUJUI'}).eq('hp',hp).then(function(){});renderPusat();}
 function tolakDriver(hp){var l=ambil('zopress_drivers',[]).map(function(d){if(d.hp===hp)d.status='DITOLAK';return d});simpan('zopress_drivers',l);if(supabaseClient)supabaseClient.from('drivers').update({status:'DITOLAK'}).eq('hp',hp).then(function(){});renderPusat();}
 function blokirDriver(hp){var l=ambil('zopress_drivers',[]).map(function(d){if(d.hp===hp)d.status='DIBLOKIR';return d});simpan('zopress_drivers',l);if(supabaseClient)supabaseClient.from('drivers').update({status:'DIBLOKIR'}).eq('hp',hp).then(function(){});renderPusat();}
-window.addEventListener('load',function(){var u=ambil('zopress_user',null);if(u){userSaya=u;$id('lockScreen').classList.add('hidden');$id('mainApp').classList.remove('hidden');$id('bottomNav').style.display='flex';$id('namaSayaTampil').innerText=u.nama;showTab('customer');}var voc=ambil('zopress_vocer',null);if(voc)vocerStatus=voc;syncVocer();var nib=ambil('zopress_nib','');if(nib)$id('statusNIB').innerText=nib+' - Terdaftar';renderAdminOrder();loadOrderDariSupabase();loadDriverDariSupabase();setInterval(loadOrderDariSupabase,5000);setInterval(loadDriverDariSupabase,8000);setTimeout(function(){var s=$id('splash');if(s)s.style.display='none';},2200);});
+window.addEventListener('load',function(){var u=ambil('zopress_user',null);if(u){userSaya=u;$id('lockScreen').classList.add('hidden');$id('mainApp').classList.remove('hidden');$id('bottomNav').style.display='flex';$id('namaSayaTampil').innerText=u.nama;showTab('customer');}var voc=ambil('zopress_vocer',null);if(voc)vocerStatus=voc;syncVocer();var nib=ambil('zopress_nib','');if(nib)$id('statusNIB').innerText=nib+' - Terdaftar';renderAdminOrder();loadOrderDariSupabase();loadDriverDariSupabase();setInterval(loadOrderDariSupabase,5000);setInterval(loadDriverDariSupabase,8000);});
 </script></body></html>
