@@ -8,19 +8,17 @@
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#f1f5f9;padding:0}
-/* ===== LOADING SCREEN JALAN ===== */
+/* LOADING SCREEN - MOTOR MAJU */
 #loadingScreen{position:fixed;inset:0;background:linear-gradient(90deg,#7c3aed,#16a34a);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;transition:opacity .5s}
 #loadingScreen.hide{opacity:0;pointer-events:none}
 #loadingScreen h1{font-size:38px;letter-spacing:3px;margin:0;font-weight:900}
 #loadingScreen p{margin:4px 0 0;font-size:12px;font-weight:bold;letter-spacing:1px}
 .jalan-wrap{width:90%;max-width:360px;height:70px;margin:22px 0 8px;position:relative;overflow:hidden;border-bottom:3px dashed rgba(255,255,255,.6)}
-.motor{position:absolute;bottom:8px;left:0;font-size:42px;animation:jalan 2.2s linear infinite}
-@keyframes jalan{0%{left:-10%}100%{left:105%}}
-.roda{position:absolute;bottom:0;width:100%;text-align:center;font-size:10px;letter-spacing:4px;opacity:.8}
+.motor{position:absolute;bottom:8px;left:0;font-size:42px;animation:jalan 2.2s linear infinite;transform:scaleX(-1)}
+@keyframes jalan{0%{left:-15%}100%{left:105%}}
 .bar{width:80%;max-width:300px;height:10px;background:rgba(255,255,255,.3);border-radius:20px;overflow:hidden;margin-top:12px}
 .bar-fill{height:100%;width:0%;background:#fff;border-radius:20px;animation:isi 2.2s forwards}
 @keyframes isi{to{width:100%}}
-/* ===== HEADER UTAMA ===== */
 .header{background:linear-gradient(90deg,#7c3aed,#16a34a);color:#fff;padding:22px 16px 18px;text-align:center;border-radius:0 0 18px 18px}
 .header h1{margin:0;font-size:32px;letter-spacing:2px;font-weight:900}
 .header p{margin:2px 0 0;font-size:13px;font-weight:bold;letter-spacing:1px}
@@ -52,13 +50,12 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:16px 0}
 </head>
 <body>
 
-<!-- LOADING SCREEN YANG JALAN -->
+<!-- LOADING SCREEN - MOTOR JALAN MAJU -->
 <div id="loadingScreen">
   <h1>ZOPRESS 🛵</h1>
   <p>CEPAT • AMAN • TERPERCAYA</p>
   <div class="jalan-wrap">
-    <div class="motor">🛵💨</div>
-    <div class="roda">- - - - - - - - - - - -</div>
+    <div class="motor">💨🛵</div>
   </div>
   <div class="bar"><div class="bar-fill"></div></div>
   <p style="margin-top:10px;font-weight:normal">Memuat ZOPRESS...</p>
@@ -83,7 +80,7 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:16px 0}
       <input id="otpInput" placeholder="Masukkan 4 Digit OTP" inputmode="numeric">
       <p class="small" id="otpInfo"></p>
     </div>
-    <button class="btn-ungu" id="btnOtp" onclick="kirimOTP()">Kirim OTP ke WA Saya</button>
+    <button class="btn-ungu" onclick="kirimOTP()">Kirim OTP ke WA Saya</button>
     <button class="btn-green hidden" id="btnVerif" onclick="verifOTP()">Verifikasi OTP & Lanjut Order</button>
     <p class="small" id="msgHome"></p>
     <hr>
@@ -143,13 +140,9 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:16px 0}
 </div>
 
 <script>
-// Loading screen jalan - hilang setelah 2.5 detik
 window.addEventListener('load', function(){
-  setTimeout(function(){
-    document.getElementById('loadingScreen').classList.add('hide');
-  }, 2500);
+  setTimeout(function(){ document.getElementById('loadingScreen').classList.add('hide'); }, 2500);
 });
-
 const SUPABASE_URL = "https://cgbmeqosbbpfigboirgm.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_HNTCFqm0xjAVgWwb1rELBg_eTzV7cd0";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
