@@ -46,7 +46,7 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:16px 0}
   <small>Terhubung - PIN siap: Admin1 + Admin2 + PUSAT</small>
 </div>
 
-<!-- HALAMAN UTAMA - SESUAI GAMBAR ANDA -->
+<!-- HALAMAN UTAMA - SESUAI ATURAN ANDA -->
 <div id="homeBox">
   <div class="card">
     <h2>Selamat Datang di ZOPRESS</h2>
@@ -88,7 +88,6 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:16px 0}
     <button class="btn-red" style="width:auto;padding:8px 14px" onclick="logout()">Keluar</button>
   </div>
 
-  <!-- FORM ORDER -->
   <div id="formOrder" class="card">
     <h2>📝 Buat Order Baru</h2>
     <label>Nama Pelanggan</label>
@@ -134,15 +133,13 @@ const WA = { admin1: "6289652234151", admin2: "6281386559626", pusat: "628528632
 let myRole = "";
 let allOrders = [];
 let otpKode = "";
-let pinDataGlobal = null;
 
 async function ambilPin(){
-  const { data } = await supabaseClient.from('pin_rahasia').select('*').limit(1).single();
-  pinDataGlobal = data;
+  const { data, error } = await supabaseClient.from('pin_rahasia').select('*').limit(1).single();
+  if(error) return null;
   return data;
 }
 
-// OTP - PELANGGAN
 async function kirimOTP(){
   const nama = document.getElementById('namaPelangganHome').value.trim();
   const wa = document.getElementById('waPelangganHome').value.trim();
@@ -152,7 +149,6 @@ async function kirimOTP(){
   document.getElementById('btnVerif').classList.remove('hidden');
   document.getElementById('otpInfo').innerText = "Kode OTP Anda: " + otpKode + " (Demo - di versi live akan dikirim via WA)";
   document.getElementById('msgHome').innerText = "OTP berhasil dibuat. Silakan masukkan kode di atas.";
-  // Buka WA ke nomor sendiri agar terlihat seperti kirim OTP
   const pesan = encodeURIComponent(`Halo ${nama}, Kode OTP ZOPRESS Anda adalah: ${otpKode}`);
   window.open(`https://wa.me/${wa.replace(/^0/,'62')}?text=${pesan}`,'_blank');
 }
@@ -169,12 +165,12 @@ function verifOTP(){
   loadOrders();
 }
 
-// LOGIN ADMIN
 async function loginAdmin(){
   const role = document.getElementById('roleAdmin').value;
   const pin = document.getElementById('pinAdmin').value.trim();
+  document.getElementById('msgAdmin').innerText="Memeriksa PIN...";
   const data = await ambilPin();
-  if(!data){ document.getElementById('msgAdmin').innerText="Gagal mengambil PIN."; return; }
+  if(!data){ document.getElementById('msgAdmin').innerText="Gagal mengambil PIN. Jalankan SQL di Supabase."; return; }
   let benar = false;
   if(role==="admin1" && pin==String(data.pin_admin1)) benar=true;
   if(role==="admin2" && pin==String(data.pin_admin2)) benar=true;
@@ -185,8 +181,9 @@ async function loginAdmin(){
 }
 async function loginPusat(){
   const pin = document.getElementById('pinPusat').value.trim();
+  document.getElementById('msgPusat').innerText="Memeriksa PIN...";
   const data = await ambilPin();
-  if(!data){ document.getElementById('msgPusat').innerText="Gagal mengambil PIN."; return; }
+  if(!data){ document.getElementById('msgPusat').innerText="Gagal mengambil PIN. Jalankan SQL di Supabase."; return; }
   if(pin != String(data.pin_pusat)){ document.getElementById('msgPusat').innerText="PIN PUSAT salah."; return; }
   myRole = "pusat";
   masukApp("PUSAT - ZOPRESS");
