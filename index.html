@@ -6,79 +6,64 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#EDE9FF;padding-bottom:130px;color:#1A1A1A}.wrap{max-width:480px;margin:0 auto}
 .header{background:linear-gradient(135deg,#6A00FF 0%,#8B00FF 45%,#00AA13 100%);color:#EDE9FF;padding:24px 16px 28px;text-align:center;border-radius:0 0 28px 28px;box-shadow:0 10px 25px rgba(106,0,255,.3);position:relative;overflow:hidden}
-.header:before{content:"🛵";position:absolute;right:-10px;top:-10px;font-size:90px;opacity:.15;transform:rotate(10deg)}
-.header:after{content:"✨";position:absolute;left:18px;top:12px;font-size:22px}
-.header h1{margin:0;font-size:34px;letter-spacing:2px;text-shadow:0 3px 0 rgba(0,0,0,.2)}
+.header h1{margin:0;font-size:34px;letter-spacing:2px}
 .header p{margin:4px 0 0;font-size:12px;letter-spacing:2px;opacity:.9;font-weight:700}
 .box{background:#EDE9FF;padding:16px;border-radius:20px;margin:14px 12px;box-shadow:0 4px 18px rgba(106,0,255,.08);border:1px solid #D9CCFF}
-input,select{width:100%;padding:13px 14px;margin:7px 0;border:1.5px solid #D9CCFF;border-radius:14px;background:#F5F3FF;font-size:14px;outline:none;transition:.2s}input:focus,select:focus{border-color:#6A00FF;background:#EDE9FF;box-shadow:0 0 0 3px rgba(106,0,255,.12)}
-button{width:100%;padding:13px;margin:7px 0;border:none;border-radius:14px;background:linear-gradient(90deg,#6A00FF,#8B00FF);color:#EDE9FF;font-weight:800;font-size:14px;cursor:pointer;position:relative;z-index:2;box-shadow:0 5px 12px rgba(106,0,255,.25);transition:.15s}button:active{transform:scale(.97)}
-.btn-green{background:linear-gradient(90deg,#00AA13,#00C853);box-shadow:0 5px 12px rgba(0,170,19,.25)}.btn-red{background:linear-gradient(90deg,#DC2626,#FF3B30);box-shadow:0 5px 12px rgba(220,38,38,.25)}.btn-black{background:linear-gradient(90deg,#2A0A5A,#3B0A7A);box-shadow:0 5px 12px rgba(0,0,0,.2)}.btn-white{background:#D9FFDE;color:#0A5A1A;border:1.5px solid #00AA13;box-shadow:none}.btn-small{width:auto;padding:9px 16px;font-size:12px;border-radius:20px}
+input,select{width:100%;padding:13px 14px;margin:7px 0;border:1.5px solid #D9CCFF;border-radius:14px;background:#F5F3FF;font-size:14px;outline:none}input:focus,select:focus{border-color:#6A00FF;background:#EDE9FF}
+button{width:100%;padding:13px;margin:7px 0;border:none;border-radius:14px;background:linear-gradient(90deg,#6A00FF,#8B00FF);color:#EDE9FF;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 5px 12px rgba(106,0,255,.25)}button:active{transform:scale(.97)}
+.btn-green{background:linear-gradient(90deg,#00AA13,#00C853)}.btn-red{background:linear-gradient(90deg,#DC2626,#FF3B30)}.btn-black{background:linear-gradient(90deg,#2A0A5A,#3B0A7A)}.btn-white{background:#D9FFDE;color:#0A5A1A;border:1.5px solid #00AA13;box-shadow:none}.btn-small{width:auto;padding:9px 16px;font-size:12px;border-radius:20px}
 .t{font-size:16px;font-weight:900;margin:0 0 4px}.d{font-size:12px;color:#5B4A8A;margin:0 0 10px;line-height:1.6}.item{border:1px solid #D9CCFF;padding:13px;border-radius:16px;margin:9px 0;font-size:12px;background:#F5F3FF;line-height:1.7}.hidden{display:none!important}
-.nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:calc(100% - 20px);max-width:460px;background:#4A1D8A;display:flex;border-radius:22px;padding:8px 4px;z-index:90;box-shadow:0 10px 25px rgba(0,0,0,.25);border:1px solid #6A00FF}.nav div{flex:1;text-align:center;font-size:10px;cursor:pointer;color:#C4B5FD;font-weight:700;padding:6px 0;border-radius:14px}.nav div:active{background:#6A00FF;color:#EDE9FF}.nav span{display:block;font-size:22px;margin-bottom:2px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.card{background:#EDE9FF;border:2px solid #D9CCFF;border-radius:18px;padding:14px 6px;text-align:center;cursor:pointer;transition:.2s;box-shadow:0 2px 8px rgba(0,0,0,.04)}.card b{font-size:12px}.card.on{background:linear-gradient(135deg,#6A00FF,#00AA13);color:#EDE9FF;border-color:#6A00FF;transform:scale(1.05);box-shadow:0 8px 18px rgba(106,0,255,.35)}
+.nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:calc(100% - 20px);max-width:460px;background:#4A1D8A;display:flex;border-radius:22px;padding:8px 4px;z-index:90;box-shadow:0 10px 25px rgba(0,0,0,.25)}.nav div{flex:1;text-align:center;font-size:10px;cursor:pointer;color:#C4B5FD;font-weight:700;padding:6px 0;border-radius:14px}.nav div:active{background:#6A00FF;color:#EDE9FF}.nav span{display:block;font-size:22px;margin-bottom:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.card{background:#EDE9FF;border:2px solid #D9CCFF;border-radius:18px;padding:14px 6px;text-align:center;cursor:pointer}.card b{font-size:12px}.card.on{background:linear-gradient(135deg,#6A00FF,#00AA13);color:#EDE9FF;border-color:#6A00FF}
 .kode{font-size:32px;font-weight:900;letter-spacing:10px;text-align:center;background:linear-gradient(90deg,#EDE9FF,#D9FFDE);padding:12px;border-radius:14px;border:2px dashed #6A00FF}
 .pill{display:inline-block;background:#D9FFDE;color:#00AA13;font-size:11px;font-weight:800;padding:5px 10px;border-radius:20px}.pill-ungu{background:#D9CCFF;color:#4A1D8A}
-/* SPLASH FIX MADEP SAJA - JALAN TETAP, MOTOR DIBALIK JADI MADEP KIRI */
-#splash{position:fixed;inset:0;background:linear-gradient(180deg,#4A1D8A 0%,#6A00FF 28%,#8B5CF6 45%,#2E9E5B 68%,#00AA13 100%);z-index:9999;display:flex;flex-direction:column;align-items:center;color:#EDE9FF;pointer-events:none;overflow:hidden;padding:0 18px}
-.matahari-splash{position:absolute;top:18px;left:28px;width:68px;height:68px;background:#7CFF9E;border-radius:50%;box-shadow:0 0 0 8px rgba(124,255,158,.25)}
-.matahari-splash:before{content:"";position:absolute;inset:-16px;border:3px dashed rgba(124,255,158,.8);border-radius:50%;animation:putarMatahari 10s linear infinite}
-@keyframes putarMatahari{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-.awan-splash{position:absolute;background:#A78BFA;border-radius:50px;opacity:.95}
-.awan-splash:before,.awan-splash:after{content:"";position:absolute;background:#A78BFA;border-radius:50%}
-.a1{top:22px;right:8px;width:110px;height:28px;animation:awanJalan 11s linear infinite}
-.a1:before{width:42px;height:42px;top:-18px;left:18px}.a1:after{width:30px;height:30px;top:-12px;left:58px}
-.a2{top:78px;right:90px;width:150px;height:26px;animation:awanJalan 14s 2s linear infinite}
-.a2:before{width:38px;height:38px;top:-16px;left:30px}.a2:after{width:28px;height:28px;top:-10px;left:78px}
-.a3{top:88px;left:-18px;width:110px;height:26px;animation:awanJalan 12s 1s linear infinite}
-.a3:before{width:36px;height:36px;top:-15px;left:22px}.a3:after{width:26px;height:26px;top:-9px;left:60px}
-@keyframes awanJalan{from{transform:translateX(20vw)}to{transform:translateX(-130vw)}}
-.kota-splash{position:absolute;top:150px;left:0;width:100%;height:110px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 6px;opacity:.9}
-.kota-splash i{display:block;background:#3B0A7A;border-radius:4px 4px 0 0}
-.pohon-splash{position:absolute;top:165px;font-size:38px;z-index:2;filter:hue-rotate(90deg) saturate(2)}
-.pohon1{left:12px}.pohon2{right:115px;font-size:46px}
-.kartu-splash{margin-top:268px;width:100%;max-width:360px;background:linear-gradient(180deg,#3B0A7A,#6A00FF);border:2px solid #00C853;border-radius:22px;padding:22px 18px 18px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.35);z-index:10;animation:muncul .6s ease forwards}
-.kartu-splash h1{margin:0;font-size:52px;line-height:1;letter-spacing:1px;color:#7CFF9E;text-shadow:0 3px 0 rgba(0,0,0,.25);font-weight:900}
-.kartu-splash h1 span{color:#EDE9FF}
-.kartu-splash p{margin:6px 0 0;color:#B7FFC8;font-size:13px;letter-spacing:2px;font-weight:800}
-.pill-splash{margin-top:14px;display:flex;gap:8px;justify-content:center}
-.pill-splash span{background:#00AA13;color:#EDE9FF;font-size:12px;font-weight:800;padding:8px 10px;border-radius:12px;box-shadow:0 3px 8px rgba(0,0,0,.25);line-height:1.2;text-align:center;min-width:78px}
-.jalan-wrap-splash{position:relative;width:100vw;height:150px;margin-top:28px;display:flex;justify-content:center;align-items:flex-end}
-/* MOTOR: JALAN KANAN KE KIRI = MAJU, MADEP KIRI */
-.motor-grup-splash{position:relative;width:210px;height:110px;z-index:3;margin-bottom:18px;animation:jalanKiriMotor 2.2s ease-in forwards}
-.motor-flip{position:absolute;left:0;bottom:0;width:110px;height:95px;transform:scaleX(-1);transform-origin:center;z-index:2}
-.motor-vespa{font-size:88px;line-height:1;filter:drop-shadow(0 6px 4px rgba(0,0,0,.35)) hue-rotate(250deg) saturate(2);display:block}
-.pengendara{position:absolute;top:-8px;left:58px;font-size:18px;z-index:2}
-/* ASEP DI BELAKANG KANAN KARENA MOTOR MADEP KIRI */
-.asap-splash{position:absolute;right:-8px;bottom:2px;font-size:28px;z-index:1;animation:asepKanan 0.9s ease-out infinite;filter:grayscale(1) opacity(.8)}
-.asap-splash2{position:absolute;right:0px;bottom:6px;font-size:18px;z-index:1;opacity:.7;animation:asepKanan 0.9s .25s ease-out infinite;filter:grayscale(1) opacity(.7)}
-.asap-splash3{position:absolute;right:8px;bottom:4px;font-size:12px;z-index:1;opacity:.6;animation:asepKanan 0.9s .5s ease-out infinite;filter:grayscale(1) opacity(.6)}
-@keyframes jalanKiriMotor{0%{transform:translateX(120vw)}100%{transform:translateX(-60vw)}}
-@keyframes asepKanan{0%{transform:translateX(0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translateX(55px) scale(1.5);opacity:0}}
-@keyframes muncul{from{opacity:0;transform:translateY(12px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
-.jalan-aspal-splash{position:absolute;bottom:18px;left:0;width:100%;height:34px;background:#2A0A5A;overflow:hidden;z-index:2}
-.garis-jalan-splash{position:absolute;top:14px;left:0;width:200%;height:5px;background-image:repeating-linear-gradient(90deg,#7CFF9E 0,#7CFF9E 38px,transparent 38px,transparent 78px);animation:garisJalan .5s linear infinite}
-@keyframes garisJalan{from{transform:translateX(0)}to{transform:translateX(-78px)}}
-.rumput-splash{position:absolute;bottom:0;left:0;width:100%;height:18px;background:#00AA13;z-index:1}
-.bawah-splash{width:100%;max-width:360px;text-align:center;z-index:10;margin-top:6px}
-.loading-wrap-splash{width:100%;height:10px;background:rgba(124,255,158,.25);border-radius:20px;overflow:hidden}
-.loading-bar-splash{height:100%;width:0;background:#7CFF9E;border-radius:20px;animation:loading 1.9s ease forwards}
+/* SPLASH RAPI - UNGU HIJAU SAJA */
+#splash{position:fixed;inset:0;background:linear-gradient(180deg,#4A1D8A 0%,#6A00FF 42%,#2E9E5B 72%,#00AA13 100%);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#EDE9FF;pointer-events:none;overflow:hidden;padding:20px 18px}
+.matahari{position:absolute;top:22px;left:26px;width:56px;height:56px;background:#7CFF9E;border-radius:50%;box-shadow:0 0 0 8px rgba(124,255,158,.22)}
+.awan{position:absolute;background:#A78BFA;border-radius:50px;opacity:.95}
+.awan:before,.awan:after{content:"";position:absolute;background:#A78BFA;border-radius:50%}
+.awan1{top:28px;right:14px;width:92px;height:24px}.awan1:before{width:34px;height:34px;top:-15px;left:14px}.awan1:after{width:24px;height:24px;top:-10px;left:48px}
+.awan2{top:78px;right:110px;width:120px;height:22px}.awan2:before{width:30px;height:30px;top:-13px;left:24px}.awan2:after{width:22px;height:22px;top:-8px;left:62px}
+.gedung{position:absolute;top:158px;left:0;width:100%;height:90px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 8px;opacity:.85}
+.gedung i{display:block;background:#3B0A7A;border-radius:4px 4px 0 0}
+.kartu{width:100%;max-width:340px;background:linear-gradient(180deg,#3B0A7A,#6A00FF);border:2px solid #00C853;border-radius:22px;padding:20px 16px 16px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.3);z-index:10;margin-top:40px}
+.kartu h1{margin:0;font-size:48px;line-height:1;letter-spacing:1px;color:#7CFF9E;font-weight:900}
+.kartu h1 span{color:#EDE9FF}
+.kartu p{margin:6px 0 0;color:#B7FFC8;font-size:12px;letter-spacing:2px;font-weight:800}
+.pill-row{margin-top:12px;display:flex;gap:8px;justify-content:center}
+.pill-row span{background:#00AA13;color:#EDE9FF;font-size:11px;font-weight:800;padding:8px 8px;border-radius:12px;min-width:76px;line-height:1.3;text-align:center}
+.jalan-wrap{position:relative;width:100vw;height:150px;margin-top:22px;display:flex;justify-content:center;align-items:flex-end}
+.pohon{position:absolute;bottom:50px;font-size:40px;z-index:4;line-height:1}
+.pohon-kiri{left:10px}.pohon-kanan{right:10px}
+.motor-grup{position:relative;width:150px;height:100px;z-index:3;margin-bottom:14px;animation:jalanKiri 2.2s ease-in forwards}
+.motor-flip{position:absolute;left:10px;bottom:0;width:95px;height:80px;transform:scaleX(-1);z-index:2}
+.motor{font-size:74px;line-height:1;display:block;filter:drop-shadow(0 5px 3px rgba(0,0,0,.3)) hue-rotate(250deg) saturate(2)}
+.pengendara{position:absolute;left:38px;top:0;z-index:5;text-align:center;line-height:1;transform:scaleX(-1)}
+.pengendara .helm{font-size:20px;display:block}
+.pengendara .badan{font-size:24px;display:block;margin-top:-3px}
+.asep{position:absolute;right:6px;bottom:4px;font-size:22px;z-index:1;animation:asepKanan .9s ease-out infinite;filter:grayscale(1) opacity(.75)}
+@keyframes jalanKiri{0%{transform:translateX(120vw)}100%{transform:translateX(-60vw)}}
+@keyframes asepKanan{0%{transform:translateX(0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translateX(45px) scale(1.4);opacity:0}}
+.jalan{position:absolute;bottom:18px;left:0;width:100%;height:32px;background:#2A0A5A;overflow:hidden;z-index:2}
+.garis{position:absolute;top:13px;left:0;width:200%;height:4px;background-image:repeating-linear-gradient(90deg,#7CFF9E 0,#7CFF9E 36px,transparent 36px,transparent 74px);animation:garisJalan .5s linear infinite}
+@keyframes garisJalan{from{transform:translateX(0)}to{transform:translateX(-74px)}}
+.rumput{position:absolute;bottom:0;left:0;width:100%;height:18px;background:#00AA13;z-index:1}
+.loading-wrap{width:100%;max-width:340px;height:9px;background:rgba(124,255,158,.25);border-radius:20px;overflow:hidden;margin-top:10px;z-index:10}
+.loading-bar{height:100%;width:0;background:#7CFF9E;border-radius:20px;animation:loading 1.9s ease forwards}
 @keyframes loading{from{width:0}to{width:100%}}
-.teks-loading-splash{margin-top:10px;font-size:12px;opacity:.95;color:#D9FFDE}
+.teks-loading{margin-top:8px;font-size:11px;color:#D9FFDE}
 .harga-box{background:linear-gradient(90deg,#EDE9FF,#D9FFDE);border:1.5px dashed #6A00FF;padding:12px;border-radius:14px;text-align:center;margin:8px 0}
 </style></head><body>
 <div id="splash">
-<div class="matahari-splash"></div>
-<div class="awan-splash a1"></div><div class="awan-splash a2"></div><div class="awan-splash a3"></div>
-<div class="kota-splash"><i style="width:38px;height:78px"></i><i style="width:32px;height:52px"></i><i style="width:42px;height:92px"></i><i style="width:30px;height:62px"></i><i style="width:44px;height:88px"></i><i style="width:34px;height:55px"></i><i style="width:40px;height:80px"></i><i style="width:36px;height:60px"></i></div>
-<div class="pohon-splash pohon1">🌳</div><div class="pohon-splash pohon2">🌳</div>
-<div class="kartu-splash"><h1>ZO<span>PRESS</span></h1><p>CEPAT • AMAN • TERPERCAYA</p><div class="pill-splash"><span>5 Menit<br>Sampai</span><span>Mulai<br>2.500</span><span style="font-size:16px;line-height:2">4.9</span></div></div>
-<div class="jalan-wrap-splash">
-<div class="motor-grup-splash"><div class="pengendara">🟢</div><div class="motor-flip"><div class="motor-vespa">🛵</div></div><div class="asap-splash">💨</div><div class="asap-splash2">💨</div><div class="asap-splash3">💨</div></div>
-<div class="jalan-aspal-splash"><div class="garis-jalan-splash"></div></div>
-<div class="rumput-splash"></div>
+<div class="matahari"></div><div class="awan awan1"></div><div class="awan awan2"></div>
+<div class="gedung"><i style="width:34px;height:66px"></i><i style="width:30px;height:46px"></i><i style="width:38px;height:78px"></i><i style="width:28px;height:52px"></i><i style="width:38px;height:76px"></i><i style="width:30px;height:48px"></i><i style="width:34px;height:68px"></i></div>
+<div class="kartu"><h1>ZO<span>PRESS</span></h1><p>CEPAT • AMAN • TERPERCAYA</p><div class="pill-row"><span>5 Menit<br>Sampai</span><span>Mulai<br>2.500</span><span style="font-size:15px;line-height:2">4.9</span></div></div>
+<div class="jalan-wrap">
+<div class="pohon pohon-kiri">🌳</div><div class="pohon pohon-kanan">🌳</div>
+<div class="motor-grup"><div class="pengendara"><span class="helm">🪖</span><span class="badan">🧑</span></div><div class="motor-flip"><div class="motor">🛵</div></div><div class="asep">💨</div></div>
+<div class="jalan"><div class="garis"></div></div><div class="rumput"></div>
 </div>
-<div class="bawah-splash"><div class="loading-wrap-splash"><div class="loading-bar-splash"></div></div><div class="teks-loading-splash">Menyiapkan driver ZOPRESS terbaik untukmu...</div></div>
+<div class="loading-wrap"><div class="loading-bar"></div></div><div class="teks-loading">Menyiapkan driver ZOPRESS terbaik untukmu...</div>
 </div>
 <script>setTimeout(function(){var s=document.getElementById('splash');if(s)s.style.display='none';},2200)</script>
 <div class="wrap"><div class="header"><h1>ZOPRESS 🛵</h1><p>CEPAT • AMAN • TERPERCAYA</p></div>
