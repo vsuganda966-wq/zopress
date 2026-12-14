@@ -8,6 +8,19 @@
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#f1f5f9;padding:0}
+/* ===== LOADING SCREEN JALAN ===== */
+#loadingScreen{position:fixed;inset:0;background:linear-gradient(90deg,#7c3aed,#16a34a);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;transition:opacity .5s}
+#loadingScreen.hide{opacity:0;pointer-events:none}
+#loadingScreen h1{font-size:38px;letter-spacing:3px;margin:0;font-weight:900}
+#loadingScreen p{margin:4px 0 0;font-size:12px;font-weight:bold;letter-spacing:1px}
+.jalan-wrap{width:90%;max-width:360px;height:70px;margin:22px 0 8px;position:relative;overflow:hidden;border-bottom:3px dashed rgba(255,255,255,.6)}
+.motor{position:absolute;bottom:8px;left:0;font-size:42px;animation:jalan 2.2s linear infinite}
+@keyframes jalan{0%{left:-10%}100%{left:105%}}
+.roda{position:absolute;bottom:0;width:100%;text-align:center;font-size:10px;letter-spacing:4px;opacity:.8}
+.bar{width:80%;max-width:300px;height:10px;background:rgba(255,255,255,.3);border-radius:20px;overflow:hidden;margin-top:12px}
+.bar-fill{height:100%;width:0%;background:#fff;border-radius:20px;animation:isi 2.2s forwards}
+@keyframes isi{to{width:100%}}
+/* ===== HEADER UTAMA ===== */
 .header{background:linear-gradient(90deg,#7c3aed,#16a34a);color:#fff;padding:22px 16px 18px;text-align:center;border-radius:0 0 18px 18px}
 .header h1{margin:0;font-size:32px;letter-spacing:2px;font-weight:900}
 .header p{margin:2px 0 0;font-size:13px;font-weight:bold;letter-spacing:1px}
@@ -39,6 +52,18 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:16px 0}
 </head>
 <body>
 
+<!-- LOADING SCREEN YANG JALAN -->
+<div id="loadingScreen">
+  <h1>ZOPRESS 🛵</h1>
+  <p>CEPAT • AMAN • TERPERCAYA</p>
+  <div class="jalan-wrap">
+    <div class="motor">🛵💨</div>
+    <div class="roda">- - - - - - - - - - - -</div>
+  </div>
+  <div class="bar"><div class="bar-fill"></div></div>
+  <p style="margin-top:10px;font-weight:normal">Memuat ZOPRESS...</p>
+</div>
+
 <div class="header">
   <h1>ZOPRESS 🛵</h1>
   <p>CEPAT • AMAN • TERPERCAYA</p>
@@ -46,7 +71,6 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:16px 0}
   <small>Terhubung - PIN siap: Admin1 + Admin2 + PUSAT</small>
 </div>
 
-<!-- HALAMAN UTAMA - SESUAI ATURAN ANDA -->
 <div id="homeBox">
   <div class="card">
     <h2>Selamat Datang di ZOPRESS</h2>
@@ -62,7 +86,6 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:16px 0}
     <button class="btn-ungu" id="btnOtp" onclick="kirimOTP()">Kirim OTP ke WA Saya</button>
     <button class="btn-green hidden" id="btnVerif" onclick="verifOTP()">Verifikasi OTP & Lanjut Order</button>
     <p class="small" id="msgHome"></p>
-
     <hr>
     <h3>Masuk Admin (Ada 2 Admin)</h3>
     <select id="roleAdmin">
@@ -72,7 +95,6 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:16px 0}
     <input type="password" id="pinAdmin" placeholder="PIN Admin" inputmode="numeric">
     <button class="btn-gray" onclick="loginAdmin()">Masuk Sebagai Admin</button>
     <p class="small" id="msgAdmin"></p>
-
     <hr>
     <h3>Masuk PUSAT</h3>
     <input type="password" id="pinPusat" placeholder="PIN PUSAT" inputmode="numeric">
@@ -81,13 +103,11 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:16px 0}
   </div>
 </div>
 
-<!-- APP SETELAH LOGIN -->
 <div id="appBox" class="hidden">
   <div class="card topbar">
     <div><b id="userLabel">Admin</b><br><span class="small">Terhubung - Realtime Aktif</span></div>
     <button class="btn-red" style="width:auto;padding:8px 14px" onclick="logout()">Keluar</button>
   </div>
-
   <div id="formOrder" class="card">
     <h2>📝 Buat Order Baru</h2>
     <label>Nama Pelanggan</label>
@@ -111,7 +131,6 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:16px 0}
     <button class="btn-green" onclick="buatOrder()">BUAT ORDER & KIRIM KE PUSAT</button>
     <p class="small" id="msgOrder"></p>
   </div>
-
   <div class="card">
     <h2>📦 Daftar Order <span id="jmlOrder"></span></h2>
     <div id="tombolExcel" class="hidden">
@@ -124,22 +143,26 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:16px 0}
 </div>
 
 <script>
+// Loading screen jalan - hilang setelah 2.5 detik
+window.addEventListener('load', function(){
+  setTimeout(function(){
+    document.getElementById('loadingScreen').classList.add('hide');
+  }, 2500);
+});
+
 const SUPABASE_URL = "https://cgbmeqosbbpfigboirgm.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_HNTCFqm0xjAVgWwb1rELBg_eTzV7cd0";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const BUCKET = "zopress-bukti";
 const WA = { admin1: "6289652234151", admin2: "6281386559626", pusat: "6285286327502" };
-
 let myRole = "";
 let allOrders = [];
 let otpKode = "";
-
 async function ambilPin(){
   const { data, error } = await supabaseClient.from('pin_rahasia').select('*').limit(1).single();
   if(error) return null;
   return data;
 }
-
 async function kirimOTP(){
   const nama = document.getElementById('namaPelangganHome').value.trim();
   const wa = document.getElementById('waPelangganHome').value.trim();
@@ -147,15 +170,14 @@ async function kirimOTP(){
   otpKode = String(Math.floor(1000 + Math.random()*9000));
   document.getElementById('otpArea').classList.remove('hidden');
   document.getElementById('btnVerif').classList.remove('hidden');
-  document.getElementById('otpInfo').innerText = "Kode OTP Anda: " + otpKode + " (Demo - di versi live akan dikirim via WA)";
-  document.getElementById('msgHome').innerText = "OTP berhasil dibuat. Silakan masukkan kode di atas.";
+  document.getElementById('otpInfo').innerText = "Kode OTP Anda: " + otpKode;
+  document.getElementById('msgHome').innerText = "OTP berhasil dibuat.";
   const pesan = encodeURIComponent(`Halo ${nama}, Kode OTP ZOPRESS Anda adalah: ${otpKode}`);
   window.open(`https://wa.me/${wa.replace(/^0/,'62')}?text=${pesan}`,'_blank');
 }
 function verifOTP(){
   const inp = document.getElementById('otpInput').value.trim();
-  if(inp !== otpKode){ document.getElementById('msgHome').innerText="OTP salah. Coba lagi."; return; }
-  document.getElementById('msgHome').innerText="OTP benar! Silakan lanjut buat order.";
+  if(inp !== otpKode){ document.getElementById('msgHome').innerText="OTP salah."; return; }
   myRole = "pelanggan";
   document.getElementById('homeBox').classList.add('hidden');
   document.getElementById('appBox').classList.remove('hidden');
@@ -164,7 +186,6 @@ function verifOTP(){
   document.getElementById('waPelanggan').value = document.getElementById('waPelangganHome').value;
   loadOrders();
 }
-
 async function loginAdmin(){
   const role = document.getElementById('roleAdmin').value;
   const pin = document.getElementById('pinAdmin').value.trim();
@@ -197,7 +218,6 @@ function masukApp(label){
   supabaseClient.channel('orders-realtime').on('postgres_changes',{event:'*',schema:'public',table:'orders'},()=>{ loadOrders(); }).subscribe();
 }
 function logout(){ location.reload(); }
-
 async function uploadFoto(file, folder){
   if(!file) return null;
   const namaFile = folder + "/" + Date.now() + "-" + file.name.replace(/\s/g,"_");
