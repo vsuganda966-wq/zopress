@@ -1,316 +1,258 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZOPRESS - CEPAT • AMAN • TERPERCAYA</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZOPRESS - Ojek & Delivery Bekasi</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#f1f5f9;padding:0}
-#loadingScreen{position:fixed;inset:0;background:linear-gradient(90deg,#7c3aed,#16a34a);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;transition:opacity .5s}
-#loadingScreen.hide{opacity:0;pointer-events:none}
-#loadingScreen h1{font-size:38px;letter-spacing:3px;margin:0;font-weight:900}
-#loadingScreen p{margin:4px 0 0;font-size:12px;font-weight:bold;letter-spacing:1px}
-.jalan-wrap{width:90%;max-width:360px;height:70px;margin:22px 0 8px;position:relative;overflow:hidden;border-bottom:3px dashed rgba(255,255,255,.6)}
-.motor{position:absolute;bottom:8px;left:0;font-size:42px;animation:jalan 2.2s linear infinite;white-space:nowrap}
-.vespa{display:inline-block;transform:scaleX(-1)}
-.asap{display:inline-block}
-@keyframes jalan{0%{left:-20%}100%{left:105%}}
-.bar{width:80%;max-width:300px;height:10px;background:rgba(255,255,255,.3);border-radius:20px;overflow:hidden;margin-top:12px}
-.bar-fill{height:100%;width:0%;background:#fff;border-radius:20px;animation:isi 2.2s forwards}
-@keyframes isi{to{width:100%}}
-.header{background:linear-gradient(90deg,#7c3aed,#16a34a);color:#fff;padding:22px 16px 18px;text-align:center;border-radius:0 0 18px 18px}
-.header h1{margin:0;font-size:32px;letter-spacing:2px;font-weight:900}
-.header p{margin:2px 0 0;font-size:13px;font-weight:bold;letter-spacing:1px}
-.badge-top{display:inline-block;background:#16a34a;border:1px solid rgba(255,255,255,.4);padding:6px 12px;border-radius:20px;font-size:11px;font-weight:bold;margin-top:10px}
-.header small{display:block;margin-top:6px;font-size:11px;opacity:.9}
-.card{background:#fff;padding:16px;border-radius:12px;margin:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-h2{margin:0 0 12px;font-size:18px}
-h3{margin:14px 0 6px;font-size:15px}
-label{font-size:13px;font-weight:bold;display:block;margin-top:10px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;margin-top:4px;font-size:14px;background:#f8fafc}
-button{width:100%;padding:13px;border:0;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:10px;font-size:14px}
-.btn-ungu{background:#7c3aed;color:#fff}
-.btn-dark{background:#111827;color:#fff}
-.btn-green{background:#16a34a;color:#fff}
-.btn-blue{background:#2563eb;color:#fff}
-.btn-orange{background:#ea580c;color:#fff}
-.btn-gray{background:#f1f5f9;color:#111827;border:1px solid #e2e8f0}
-.btn-red{background:#dc2626;color:#fff}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.order{border:1px solid #e2e8f0;border-radius:10px;padding:12px;margin-top:10px;background:#f8fafc}
-.badge{display:inline-block;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:bold;color:#fff}
-.st-baru{background:#f59e0b}.st-proses{background:#2563eb}.st-jemput{background:#7c3aed}.st-antar{background:#0891b2}.st-selesai{background:#16a34a}.st-batal{background:#dc2626}
-img{width:100%;border-radius:8px;margin-top:6px}
-.hidden{display:none}
-.small{font-size:12px;color:#64748b}
-.topbar{display:flex;justify-content:space-between;align-items:center}
-hr{border:0;border-top:1px solid #e2e8f0;margin:16px 0}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f1f5f9;color:#111}
+header{background:#7c3aed;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:22px}header p{margin:2px;font-size:12px}
+.wrap{max-width:520px;margin:auto;padding:12px;padding-bottom:90px}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h2{margin:0 0 10px;font-size:18px}label{font-size:13px;font-weight:bold;display:block;margin-top:10px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;margin-top:4px;font-size:14px}
+button{width:100%;padding:12px;border:0;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:8px;font-size:14px}
+.btn-purple{background:#7c3aed;color:#fff}.btn-green{background:#16a34a;color:#fff}.btn-blue{background:#2563eb;color:#fff}
+.btn-orange{background:#ea580c;color:#fff}.btn-red{background:#dc2626;color:#fff}.btn-dark{background:#111;color:#fff}
+.btn-gray{background:#f1f5f9;color:#111}.btn-yellow{background:#eab308;color:#111}
+.hidden{display:none}.small{font-size:12px;color:#666}.order{border:1px solid #eee;border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+.order img{width:100%;border-radius:10px;margin-top:6px}
+.layanan-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.layanan-grid button{padding:14px}.aktif{outline:3px solid #7c3aed}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;max-width:520px;margin:auto}
+.nav button{background:none;color:#333;border-radius:0}
+.badge{display:inline-block;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:bold}
+.st-Menunggu{background:#fef9c3}.st-Dijemput{background:#dbeafe}.st-Selesai{background:#dcfce7}.st-Batal{background:#fee2e2}
 </style>
 </head>
 <body>
+<header><h1>🛵 ZOPRESS</h1><p>Bekasi - Ojek • Mobil • Makanan • Jastip • Kirim Barang</p></header>
+<div class="wrap">
 
-<!-- LOADING SCREEN - MOTOR MAJU, ASAP DI BELAKANG -->
-<div id="loadingScreen">
-  <h1>ZOPRESS 🛵</h1>
-  <p>CEPAT • AMAN • TERPERCAYA</p>
-  <div class="jalan-wrap">
-    <div class="motor"><span class="asap">💨</span><span class="vespa">🛵</span></div>
-  </div>
-  <div class="bar"><div class="bar-fill"></div></div>
-  <p style="margin-top:10px;font-weight:normal">Memuat ZOPRESS...</p>
+<!-- LOGIN / ROLE -->
+<div class="card" id="cardLogin">
+<h2>👋 Selamat Datang di ZOPRESS</h2>
+<p class="small">Pilih peran Anda. Pelanggan bisa langsung pesan tanpa login.</p>
+<button class="btn-purple" onclick="pilihRole('pelanggan')">🙋 SAYA PELANGGAN - PESAN SEKARANG</button>
+<button class="btn-blue" onclick="pilihRole('driver')">🛵 SAYA DRIVER</button>
+<button class="btn-dark" onclick="pilihRole('pusat')">👑 PUSAT / ADMIN</button>
+<p class="small" id="roleAktif">Peran: Pelanggan</p>
 </div>
 
-<div class="header">
-  <h1>ZOPRESS 🛵</h1>
-  <p>CEPAT • AMAN • TERPERCAYA</p>
-  <span class="badge-top">🔒 ADMIN 1 ORDER • ADMIN 2 EXCEL • PUSAT</span>
-  <small>Terhubung - PIN siap: Admin1 + Admin2 + PUSAT</small>
+<!-- FORM ORDER -->
+<div class="card" id="pageOrder">
+<h2>📝 Buat Order Baru</h2>
+<label>Pilih Layanan</label>
+<div class="layanan-grid">
+<button type="button" class="btn-gray" onclick="pilihLayanan('ZoRide',this)">🛵 ZoRide<br><span class="small">Motor</span></button>
+<button type="button" class="btn-gray" onclick="pilihLayanan('ZoCar',this)">🚗 ZoCar<br><span class="small">Mobil</span></button>
+<button type="button" class="btn-gray" onclick="pilihLayanan('ZoFood',this)">🍔 ZoFood<br><span class="small">Makanan</span></button>
+<button type="button" class="btn-gray" onclick="pilihLayanan('ZoJastip',this)">🛍️ ZoJastip<br><span class="small">Titip Beli</span></button>
+<button type="button" class="btn-gray" onclick="pilihLayanan('ZoSend',this)">📦 ZoSend<br><span class="small">Kirim Barang</span></button>
+</div>
+<p>Layanan dipilih: <b id="layananDipilih">ZoRide</b></p>
+
+<div id="extraZoCar" class="hidden"><label>Tipe Mobil</label>
+<select id="tipeMobil" onchange="hitungHarga()"><option>Mobil Kecil - Avanza/Xenia</option><option>Mobil Besar - Innova</option><option>Mobil Mewah - Alphard/Fortuner</option></select></div>
+<div id="extraZoFood" class="hidden"><label>Nama Warung / Resto</label><input id="warung" placeholder="Nama warung"><label>Pesanan Makanan</label><input id="makanan" placeholder="Nasi Goreng 2, Es Teh 1"><label>Harga Makanan (Rp)</label><input id="hargaMakanan" type="number" value="0" oninput="hitungHarga()"></div>
+<div id="extraZoJastip" class="hidden"><label>Titip Beli Apa?</label><input id="jastipBarang" placeholder="Sepatu, Obat, dll"><label>Toko Mana?</label><input id="jastipToko" placeholder="Nama toko / mall"><label>Harga Barang (Rp)</label><input id="hargaJastip" type="number" value="0" oninput="hitungHarga()"></div>
+<div id="extraZoSend" class="hidden"><label>Barang Apa?</label><input id="sendBarang" placeholder="Dokumen, Paket, dll"><label>Berat / Ukuran</label><input id="sendBerat" placeholder="1 Kg"></div>
+
+<label>Nama Pelanggan</label><input id="nama" placeholder="Nama lengkap">
+<label>No WA Pelanggan</label><input id="wa" placeholder="0812xxxx">
+<label>Alamat Jemput / Dari</label><textarea id="alamat" rows="2" placeholder="Alamat lengkap jemput"></textarea>
+<label>Alamat Tujuan / Ke</label><textarea id="tujuan" rows="2" placeholder="Alamat tujuan"></textarea>
+<label>Jarak (Km) - Untuk Hitung Harga Otomatis</label><input id="jarakKm" type="number" value="1" oninput="hitungHarga()">
+<p class="small" id="infoHarga">Harga otomatis akan muncul.</p>
+<label>Harga (Rp) - Bisa Diubah Admin</label><input id="harga" type="number" placeholder="Harga">
+
+<label>Kode Promo (Opsional)</label>
+<div style="display:flex;gap:6px"><input id="kodePromo" placeholder="ZOPRESS10" style="flex:1"><button type="button" class="btn-green" style="width:auto;padding:10px" onclick="cekPromo()">CEK PROMO</button></div>
+<p class="small" id="infoPromo">Coba: ZOPRESS10 / HEMAT5000 / GRATISONGKIR</p>
+
+<label>Metode Pembayaran - Fitur 1</label>
+<select id="bayar"><option>Tunai</option><option>Transfer Bank</option><option>QRIS</option></select>
+<label>Status Bayar</label><select id="statusBayar"><option>Belum Bayar</option><option>Sudah Bayar</option></select>
+<label>Foto Bukti Transfer (Opsional)</label><input type="file" id="fotoBukti" accept="image/*">
+<label>Catatan Tambahan</label><input id="catatan" placeholder="Contoh: Tolong cepat, dll">
+<button class="btn-purple" onclick="kirimOrder()">🚀 KIRIM ORDER SEKARANG</button>
+<p class="small" id="msgOrder"></p>
 </div>
 
-<div id="homeBox">
-  <div class="card">
-    <h2>Selamat Datang di ZOPRESS</h2>
-    <label>Nama Lengkap</label>
-    <input id="namaPelangganHome" placeholder="Nama Lengkap">
-    <label>Nomor HP / WA</label>
-    <input id="waPelangganHome" placeholder="Nomor HP / WA: 0852xxxx">
-    <div id="otpArea" class="hidden">
-      <label>Masukkan Kode OTP (Cek WA Anda)</label>
-      <input id="otpInput" placeholder="Masukkan 4 Digit OTP" inputmode="numeric">
-      <p class="small" id="otpInfo"></p>
-    </div>
-    <button class="btn-ungu" onclick="kirimOTP()">Kirim OTP ke WA Saya</button>
-    <button class="btn-green hidden" id="btnVerif" onclick="verifOTP()">Verifikasi OTP & Lanjut Order</button>
-    <p class="small" id="msgHome"></p>
-    <hr>
-    <h3>Masuk Admin (Ada 2 Admin)</h3>
-    <select id="roleAdmin">
-      <option value="admin1">Admin 1 - Order</option>
-      <option value="admin2">Admin 2 - Excel</option>
-    </select>
-    <input type="password" id="pinAdmin" placeholder="PIN Admin" inputmode="numeric">
-    <button class="btn-gray" onclick="loginAdmin()">Masuk Sebagai Admin</button>
-    <p class="small" id="msgAdmin"></p>
-    <hr>
-    <h3>Masuk PUSAT</h3>
-    <input type="password" id="pinPusat" placeholder="PIN PUSAT" inputmode="numeric">
-    <button class="btn-dark" onclick="loginPusat()">Masuk Sebagai PUSAT</button>
-    <p class="small" id="msgPusat"></p>
-  </div>
+<!-- DAFTAR ORDER + FILTER + LAPORAN -->
+<div class="card" id="pageDaftar">
+<h2>📋 Daftar Order - Fitur 5</h2>
+<label>Filter Riwayat</label>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
+<button class="btn-gray" style="width:auto;padding:8px 10px" onclick="setFilter('Semua',this)">Semua</button>
+<button class="btn-gray" style="width:auto;padding:8px 10px" onclick="setFilter('Hari Ini',this)">Hari Ini</button>
+<button class="btn-gray" style="width:auto;padding:8px 10px" onclick="setFilter('Selesai',this)">Selesai</button>
+<button class="btn-gray" style="width:auto;padding:8px 10px" onclick="setFilter('Batal',this)">Batal</button>
+<button class="btn-gray" style="width:auto;padding:8px 10px" onclick="setFilter('Belum Bayar',this)">Belum Bayar</button>
+<button class="btn-gray" style="width:auto;padding:8px 10px" onclick="setFilter('ZoRide',this)">ZoRide</button>
+<button class="btn-gray" style="width:auto;padding:8px 10px" onclick="setFilter('ZoCar',this)">ZoCar</button>
+<button class="btn-gray" style="width:auto;padding:8px 10px" onclick="setFilter('ZoFood',this)">ZoFood</button>
+<button class="btn-gray" style="width:auto;padding:8px 10px" onclick="setFilter('ZoJastip',this)">ZoJastip</button>
+<button class="btn-gray" style="width:auto;padding:8px 10px" onclick="setFilter('ZoSend',this)">ZoSend</button>
+</div>
+<p class="small">Filter aktif: <b id="filterAktif">Semua</b></p>
+<label>Cari Order</label><input id="cari" placeholder="Cari nama / alamat / layanan / status" oninput="tampilOrder()">
+<div id="listOrder" style="margin-top:10px"></div>
 </div>
 
-<div id="appBox" class="hidden">
-  <div class="card topbar">
-    <div><b id="userLabel">Admin</b><br><span class="small">Terhubung - Realtime Aktif</span></div>
-    <button class="btn-red" style="width:auto;padding:8px 14px" onclick="logout()">Keluar</button>
-  </div>
-  <div id="formOrder" class="card">
-    <h2>📝 Buat Order Baru</h2>
-    <label>Nama Pelanggan</label>
-    <input id="nama" placeholder="Nama pelanggan">
-    <label>No. WhatsApp Pelanggan</label>
-    <input id="waPelanggan" placeholder="62812xxxx">
-    <label>Alamat Jemput</label>
-    <textarea id="alamat" rows="2" placeholder="Alamat lengkap"></textarea>
-    <div class="grid2">
-      <div><label>Jenis Layanan</label>
-        <select id="layanan"><option>Cuci Setrika</option><option>Cuci Kering</option><option>Setrika Saja</option><option>Express</option></select>
-      </div>
-      <div><label>Berat (Kg)</label><input id="berat" type="number" placeholder="0"></div>
-    </div>
-    <label>Harga (Rp)</label>
-    <input id="harga" type="number" placeholder="0">
-    <label>Foto KTP / SIM Pelanggan</label>
-    <input type="file" id="fotoKtp" accept="image/*">
-    <label>Catatan</label>
-    <input id="catatan" placeholder="Catatan tambahan">
-    <button class="btn-green" onclick="buatOrder()">BUAT ORDER & KIRIM KE PUSAT</button>
-    <p class="small" id="msgOrder"></p>
-  </div>
-  <div class="card">
-    <h2>📦 Daftar Order <span id="jmlOrder"></span></h2>
-    <div id="tombolExcel" class="hidden">
-      <button class="btn-green" onclick="exportExcel()">📥 Download Excel (Admin 2)</button>
-    </div>
-    <label>Cari Order</label>
-    <input id="cari" placeholder="Cari nama / alamat / status" oninput="tampilOrder()">
-    <div id="listOrder"></div>
-  </div>
+<!-- DRIVER -->
+<div class="card" id="pageDriver">
+<h2>🛵 Daftar Jadi Driver - Fitur 8</h2>
+<label>Nama Driver</label><input id="driverNama" placeholder="Nama lengkap">
+<label>No WA Driver</label><input id="driverWa" placeholder="0812xxxx">
+<label>Kendaraan</label><select id="driverKendaraan"><option>Motor</option><option>Mobil Kecil</option><option>Mobil Besar</option><option>Mobil Mewah</option></select>
+<label>Plat Nomor</label><input id="driverPlat" placeholder="B 1234 XYZ">
+<label>Foto Wajah Driver</label><input type="file" id="driverFotoWajah" accept="image/*">
+<label>Foto KTP Driver</label><input type="file" id="driverFotoKtp" accept="image/*">
+<label>Foto STNK / SIM Driver</label><input type="file" id="driverFotoStnk" accept="image/*">
+<button class="btn-blue" onclick="daftarDriver()">DAFTAR JADI DRIVER</button>
+<p class="small" id="msgDriver"></p>
+</div>
+
+<!-- PUSAT -->
+<div id="pagePusat" class="hidden">
+<div class="card" style="background:#fef9c3;border:1px solid #facc15">
+<h2>📊 Laporan Harian PUSAT - Fitur 7</h2>
+<p class="small" id="tglLaporan">Hari ini</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div style="background:#fff;padding:10px;border-radius:10px;text-align:center"><b id="lapTotalOrder">0</b><br><span class="small">Total Order Hari Ini</span></div>
+<div style="background:#fff;padding:10px;border-radius:10px;text-align:center"><b id="lapTotalUang">Rp 0</b><br><span class="small">Total Uang Hari Ini</span></div>
+<div style="background:#fff;padding:10px;border-radius:10px;text-align:center"><b id="lapSelesai">0</b><br><span class="small">Selesai</span></div>
+<div style="background:#fff;padding:10px;border-radius:10px;text-align:center"><b id="lapBelum">0</b><br><span class="small">Belum Selesai</span></div>
+</div>
+<p style="margin-top:10px"><b>Per Layanan:</b><br><span id="lapLayanan">-</span></p>
+<p><b>Belum Bayar:</b> <span id="lapBelumBayar">0</span> | <b>Sudah Bayar:</b> <span id="lapSudahBayar">0</span></p>
+<p><b>Rating Tertinggi:</b> <span id="lapRating">Belum ada</span></p>
+<button class="btn-dark" onclick="downloadLaporan()">📥 Download Laporan Hari Ini</button>
+</div>
+<div class="card" style="background:#dcfce7;border:1px solid #16a34a">
+<h3>🔔 Notifikasi Order Baru - Fitur 9</h3>
+<p class="small" id="notifStatus">Notifikasi belum aktif.</p>
+<button class="btn-green" onclick="aktifkanNotifikasi()">AKTIFKAN NOTIFIKASI + BUNYI</button>
+<button class="btn-gray" onclick="tesBunyi()">TES BUNYI</button>
+</div>
+<div class="card"><h2>👑 Persetujuan Driver Baru</h2><div id="listDriverPusat"></div></div>
+</div>
+
+</div>
+<div class="nav">
+<button onclick="showPage('pageOrder')">📝 Pesan</button>
+<button onclick="showPage('pageDaftar')">📋 Daftar</button>
+<button onclick="showPage('pageDriver')">🛵 Driver</button>
+<button onclick="showPage('pagePusat')">👑 PUSAT</button>
 </div>
 
 <script>
-window.addEventListener('load', function(){
-  setTimeout(function(){ document.getElementById('loadingScreen').classList.add('hide'); }, 2500);
-});
-const SUPABASE_URL = "https://cgbmeqosbbpfigboirgm.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNnYm1lcW9zYmJwZmlnYm9pcmdtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MjU2NzIsImV4cCI6MjExMjIwMTY3Mn0.ie0evnI4xFM8J2rD9IamS4A78CPg3dWMLytqGLifWPY";
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-const BUCKET = "zopress-bukti";
-const WA = { admin1: "6289652234151", admin2: "6281386559626", pusat: "6285286327502" };
-let myRole = "";
-let allOrders = [];
-let otpKode = "";
-async function ambilPin(){
-  const { data, error } = await supabaseClient.from('pin_rahasia').select('*').limit(1).single();
-  if(error) return null;
-  return data;
+const SUPABASE_URL="https://GANTI_URL_ANDA.supabase.co";
+const SUPABASE_KEY="GANTI_ANON_KEY_ANDA";
+const supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let myRole="pelanggan", allOrders=[], layananAktif="ZoRide", filterAktif="Semua", diskonAktif=0, namaPromoAktif="", jumlahOrderTerakhir=0, notifAktif=false;
+
+function pilihRole(r){myRole=r;document.getElementById('roleAktif').innerText="Peran: "+r; if(r==='pusat'){document.getElementById('pagePusat').classList.remove('hidden');} alert("Peran jadi: "+r);}
+function showPage(id){['pageOrder','pageDaftar','pageDriver','pagePusat'].forEach(p=>document.getElementById(p).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); if(id==='pageDaftar') loadOrders(); if(id==='pagePusat') loadDriver();}
+function pilihLayanan(l,el){layananAktif=l;document.getElementById('layananDipilih').innerText=l;document.querySelectorAll('.layanan-grid button').forEach(b=>b.classList.remove('aktif')); if(el) el.classList.add('aktif');
+document.getElementById('extraZoCar').classList.toggle('hidden',l!=='ZoCar');
+document.getElementById('extraZoFood').classList.toggle('hidden',l!=='ZoFood');
+document.getElementById('extraZoJastip').classList.toggle('hidden',l!=='ZoJastip');
+document.getElementById('extraZoSend').classList.toggle('hidden',l!=='ZoSend'); hitungHarga();}
+
+// FITUR 6 - HARGA OTOMATIS
+function hitungHarga(){let jarak=Number(document.getElementById('jarakKm').value||1);let total=0;
+if(layananAktif==="ZoRide") total=3000+(jarak*2000);
+if(layananAktif==="ZoCar"){let t=document.getElementById('tipeMobil').value; if(t.includes('Kecil')) total=10000+(jarak*4000); else if(t.includes('Besar')) total=15000+(jarak*5000); else total=25000+(jarak*8000);}
+if(layananAktif==="ZoFood") total=Number(document.getElementById('hargaMakanan').value||0)+8000;
+if(layananAktif==="ZoJastip") total=Number(document.getElementById('hargaJastip').value||0)+10000;
+if(layananAktif==="ZoSend") total=8000+(jarak*3000);
+document.getElementById('harga').value=total; document.getElementById('infoHarga').innerText=layananAktif+" - "+jarak+" Km - Total: Rp "+total.toLocaleString('id-ID');}
+
+// FITUR 10 - PROMO
+function cekPromo(){let kode=document.getElementById('kodePromo').value.trim().toUpperCase();let hargaAwal=Number(document.getElementById('harga').value||0); if(!kode){alert("Isi kode promo dulu.");return;}
+if(kode==="ZOPRESS10"){diskonAktif=Math.floor(hargaAwal*0.10);namaPromoAktif="ZOPRESS10 - Diskon 10%";}
+else if(kode==="HEMAT5000"){diskonAktif=5000;namaPromoAktif="HEMAT5000 - Potong Rp 5.000";}
+else if(kode==="GRATISONGKIR"){if(layananAktif==="ZoRide") diskonAktif=3000; else if(layananAktif==="ZoFood"||layananAktif==="ZoSend") diskonAktif=8000; else diskonAktif=10000; namaPromoAktif="GRATISONGKIR - Ongkir Gratis";}
+else{alert("Kode promo tidak valid.");diskonAktif=0;namaPromoAktif="";return;}
+let akhir=hargaAwal-diskonAktif; if(akhir<0) akhir=0; document.getElementById('harga').value=akhir; document.getElementById('infoPromo').innerText="Promo Berhasil! "+namaPromoAktif+" - Harga Jadi Rp "+akhir.toLocaleString('id-ID'); alert("Promo Berhasil! Harga jadi Rp "+akhir.toLocaleString('id-ID'));}
+
+async function uploadFoto(file, prefix){
+if(!file) return ""; try{let name=prefix+"-"+Date.now()+"-"+file.name; let {data,error}=await supabaseClient.storage.from('bukti').upload(name,file); if(error) return ""; let {data:u}=supabaseClient.storage.from('bukti').getPublicUrl(name); return u.publicUrl;}catch(e){return "";}
 }
-async function kirimOTP(){
-  const nama = document.getElementById('namaPelangganHome').value.trim();
-  const wa = document.getElementById('waPelangganHome').value.trim();
-  if(!nama || !wa){ document.getElementById('msgHome').innerText="Isi nama dan nomor WA dulu."; return; }
-  otpKode = String(Math.floor(1000 + Math.random()*9000));
-  document.getElementById('otpArea').classList.remove('hidden');
-  document.getElementById('btnVerif').classList.remove('hidden');
-  document.getElementById('otpInfo').innerText = "Kode OTP Anda: " + otpKode;
-  document.getElementById('msgHome').innerText = "OTP berhasil dibuat.";
-  const pesan = encodeURIComponent(`Halo ${nama}, Kode OTP ZOPRESS Anda adalah: ${otpKode}`);
-  window.open(`https://wa.me/${wa.replace(/^0/,'62')}?text=${pesan}`,'_blank');
+
+async function kirimOrder(){
+let nama=document.getElementById('nama').value.trim(), wa=document.getElementById('wa').value.trim(), alamat=document.getElementById('alamat').value.trim(), tujuan=document.getElementById('tujuan').value.trim(), harga=document.getElementById('harga').value, catatan=document.getElementById('catatan').value||"";
+if(!nama||!wa||!alamat){alert("Isi Nama, WA, dan Alamat Jemput.");return;}
+document.getElementById('msgOrder').innerText="Mengirim order...";
+let bayar=document.getElementById('bayar').value, sb=document.getElementById('statusBayar').value;
+let bukti=await uploadFoto(document.getElementById('fotoBukti').files[0],"bukti");
+let detail=""; if(layananAktif==="ZoCar") detail="Tipe: "+document.getElementById('tipeMobil').value;
+if(layananAktif==="ZoFood") detail="Warung: "+document.getElementById('warung').value+" | Pesanan: "+document.getElementById('makanan').value;
+if(layananAktif==="ZoJastip") detail="Barang: "+document.getElementById('jastipBarang').value+" | Toko: "+document.getElementById('jastipToko').value;
+if(layananAktif==="ZoSend") detail="Barang: "+document.getElementById('sendBarang').value+" | Berat: "+document.getElementById('sendBerat').value;
+let catatanFull="Pembayaran: "+bayar+" | "+sb+" | "+detail+" | "+catatan+(namaPromoAktif?" | Promo: "+namaPromoAktif+" - Hemat Rp "+diskonAktif:"")+(bukti?" | Bukti: "+bukti:"");
+const o={nama_pelanggan:nama,wa_pelanggan:wa,alamat:alamat,tujuan:tujuan,layanan:layananAktif,harga:Number(harga||0),status:'Menunggu',dibuat_oleh:myRole,catatan:catatanFull,created_at:new Date().toISOString()};
+let {error}=await supabaseClient.from('orders').insert([o]); if(error){alert("Gagal: "+error.message);return;}
+alert("Order Berhasil! "+layananAktif+" - Rp "+Number(harga).toLocaleString('id-ID')); document.getElementById('msgOrder').innerText="Order berhasil dikirim."; loadOrders();
 }
-function verifOTP(){
-  const inp = document.getElementById('otpInput').value.trim();
-  if(inp !== otpKode){ document.getElementById('msgHome').innerText="OTP salah."; return; }
-  myRole = "pelanggan";
-  document.getElementById('homeBox').classList.add('hidden');
-  document.getElementById('appBox').classList.remove('hidden');
-  document.getElementById('userLabel').innerText = "Pelanggan - " + document.getElementById('namaPelangganHome').value;
-  document.getElementById('nama').value = document.getElementById('namaPelangganHome').value;
-  document.getElementById('waPelanggan').value = document.getElementById('waPelangganHome').value;
-  loadOrders();
-}
-async function loginAdmin(){
-  const role = document.getElementById('roleAdmin').value;
-  const pin = document.getElementById('pinAdmin').value.trim();
-  document.getElementById('msgAdmin').innerText="Memeriksa PIN...";
-  const data = await ambilPin();
-  if(!data){ document.getElementById('msgAdmin').innerText="Gagal mengambil PIN. Jalankan SQL di Supabase."; return; }
-  let benar = false;
-  if(role==="admin1" && pin==String(data.pin_admin1)) benar=true;
-  if(role==="admin2" && pin==String(data.pin_admin2)) benar=true;
-  if(!benar){ document.getElementById('msgAdmin').innerText="PIN salah."; return; }
-  myRole = role;
-  masukApp(role==="admin1" ? "Admin 1 - Order" : "Admin 2 - Excel");
-  if(role==="admin2") document.getElementById('tombolExcel').classList.remove('hidden');
-}
-async function loginPusat(){
-  const pin = document.getElementById('pinPusat').value.trim();
-  document.getElementById('msgPusat').innerText="Memeriksa PIN...";
-  const data = await ambilPin();
-  if(!data){ document.getElementById('msgPusat').innerText="Gagal mengambil PIN. Jalankan SQL di Supabase."; return; }
-  if(pin != String(data.pin_pusat)){ document.getElementById('msgPusat').innerText="PIN PUSAT salah."; return; }
-  myRole = "pusat";
-  masukApp("PUSAT - ZOPRESS");
-  document.getElementById('formOrder').classList.add('hidden');
-}
-function masukApp(label){
-  document.getElementById('homeBox').classList.add('hidden');
-  document.getElementById('appBox').classList.remove('hidden');
-  document.getElementById('userLabel').innerText = label;
-  loadOrders();
-  supabaseClient.channel('orders-realtime').on('postgres_changes',{event:'*',schema:'public',table:'orders'},()=>{ loadOrders(); }).subscribe();
-}
-function logout(){ location.reload(); }
-async function uploadFoto(file, folder){
-  if(!file) return null;
-  const namaFile = folder + "/" + Date.now() + "-" + file.name.replace(/\s/g,"_");
-  const { error } = await supabaseClient.storage.from(BUCKET).upload(namaFile, file);
-  if(error){ alert("Gagal upload foto: "+error.message); return null; }
-  const { data } = supabaseClient.storage.from(BUCKET).getPublicUrl(namaFile);
-  return data.publicUrl;
-}
-async function buatOrder(){
-  const nama=document.getElementById('nama').value.trim();
-  const wa=document.getElementById('waPelanggan').value.trim();
-  const alamat=document.getElementById('alamat').value.trim();
-  const layanan=document.getElementById('layanan').value;
-  const berat=document.getElementById('berat').value||0;
-  const harga=document.getElementById('harga').value||0;
-  const catatan=document.getElementById('catatan').value.trim();
-  const fotoFile=document.getElementById('fotoKtp').files[0];
-  if(!nama||!alamat){ alert("Nama dan alamat wajib diisi."); return; }
-  document.getElementById('msgOrder').innerText="Mengupload foto dan menyimpan order...";
-  let fotoUrl = null;
-  if(fotoFile) fotoUrl = await uploadFoto(fotoFile, "ktp");
-  const { error } = await supabaseClient.from('orders').insert([{
-    nama_pelanggan:nama, wa_pelanggan:wa, alamat:alamat, layanan:layanan,
-    berat:berat, harga:harga, catatan:catatan, foto_ktp:fotoUrl,
-    status:'Baru', dibuat_oleh:myRole, created_at:new Date().toISOString()
-  }]).select().single();
-  if(error){ document.getElementById('msgOrder').innerText="Gagal: "+error.message; return; }
-  document.getElementById('msgOrder').innerText="Order berhasil dibuat!";
-  const pesan = encodeURIComponent(`*ORDER BARU - ZOPRESS*\n\nNama: ${nama}\nAlamat: ${alamat}\nLayanan: ${layanan}\nBerat: ${berat} Kg\nHarga: Rp ${harga}\nCatatan: ${catatan}`);
-  window.open(`https://wa.me/${WA.pusat}?text=${pesan}`,'_blank');
-  loadOrders();
-}
-async function loadOrders(){
-  const { data } = await supabaseClient.from('orders').select('*').order('created_at',{ascending:false});
-  allOrders = data||[];
-  tampilOrder();
-}
-function warnaStatus(s){
-  if(s==='Baru')return 'st-baru'; if(s==='Diproses')return 'st-proses'; if(s==='Dijemput')return 'st-jemput';
-  if(s==='Diantar')return 'st-antar'; if(s==='Selesai')return 'st-selesai'; return 'st-batal';
-}
+
+function setFilter(f,el){filterAktif=f;document.getElementById('filterAktif').innerText=f; tampilOrder();}
+
 function tampilOrder(){
-  const q=(document.getElementById('cari').value||"").toLowerCase();
-  const list=document.getElementById('listOrder');
-  const filtered=allOrders.filter(o=> (o.nama_pelanggan+" "+o.alamat+" "+o.status).toLowerCase().includes(q));
-  document.getElementById('jmlOrder').innerText="("+filtered.length+")";
-  if(filtered.length===0){ list.innerHTML="<p class='small'>Belum ada order.</p>"; return; }
-  list.innerHTML = filtered.map(o=>`
-    <div class="order">
-      <div class="topbar"><b>${o.nama_pelanggan}</b><span class="badge ${warnaStatus(o.status)}">${o.status}</span></div>
-      <p class="small">${new Date(o.created_at).toLocaleString('id-ID')} - Oleh: ${o.dibuat_oleh||'-'}</p>
-      <p>📍 ${o.alamat}<br>🧺 ${o.layanan} - ${o.berat} Kg<br>💰 Rp ${Number(o.harga||0).toLocaleString('id-ID')}<br>📞 ${o.wa_pelanggan||'-'}<br>📝 ${o.catatan||'-'}</p>
-      ${o.foto_ktp?`<img src="${o.foto_ktp}">`:''}
-      ${o.foto_bukti?`<p class="small">Bukti Antar:</p><img src="${o.foto_bukti}">`:''}
-      <label>Ubah Status</label>
-      <select id="st-${o.id}">
-        <option ${o.status==='Baru'?'selected':''}>Baru</option>
-        <option ${o.status==='Diproses'?'selected':''}>Diproses</option>
-        <option ${o.status==='Dijemput'?'selected':''}>Dijemput</option>
-        <option ${o.status==='Diantar'?'selected':''}>Diantar</option>
-        <option ${o.status==='Selesai'?'selected':''}>Selesai</option>
-        <option ${o.status==='Batal'?'selected':''}>Batal</option>
-      </select>
-      <button class="btn-blue" onclick="ubahStatus(${o.id})">SIMPAN STATUS</button>
-      <label>Upload Bukti Pengantaran (Foto)</label>
-      <input type="file" id="bukti-${o.id}" accept="image/*">
-      <button class="btn-orange" onclick="uploadBukti(${o.id})">UPLOAD BUKTI & KIRIM WA</button>
-      ${myRole==='pusat'?`<button class="btn-red" onclick="hapusOrder(${o.id})">HAPUS ORDER</button>`:''}
-    </div>
-  `).join('');
+let q=(document.getElementById('cari').value||"").toLowerCase();
+let filtered=allOrders.filter(o=>(o.nama_pelanggan+" "+o.alamat+" "+o.status+" "+o.layanan).toLowerCase().includes(q));
+if(filterAktif==="Hari Ini"){let h=new Date().toISOString().slice(0,10); filtered=filtered.filter(o=>(o.created_at||"").slice(0,10)===h);}
+if(filterAktif==="Selesai"||filterAktif==="Batal") filtered=filtered.filter(o=>o.status===filterAktif);
+if(filterAktif==="Belum Bayar") filtered=filtered.filter(o=>(o.catatan||"").includes("Belum Bayar"));
+if(["ZoRide","ZoCar","ZoFood","ZoJastip","ZoSend"].includes(filterAktif)) filtered=filtered.filter(o=>o.layanan===filterAktif);
+document.getElementById('listOrder').innerHTML=filtered.length?filtered.map(o=>{
+let waDriver=""; let m=(o.catatan||"").match(/WA Driver: (\d+)/); if(m) waDriver=m[1];
+let chatBtn=waDriver?`<a href="https://wa.me/${waDriver}?text=${encodeURIComponent('Halo Driver, saya pelanggan ZOPRESS order '+o.layanan+' - '+o.nama_pelanggan+'. Posisi driver di mana ya?')}" target="_blank" style="text-decoration:none"><button class="btn-green">💬 CHAT WA DRIVER</button></a>`:`<p class="small">Belum ada driver - Belum bisa chat</p>`;
+let ratingBox=o.status==='Selesai'?`<div style="background:#fef9c3;padding:10px;border-radius:10px;margin-top:10px;text-align:center"><b>⭐ Kasih Rating Ke Driver</b><br><span class="small">${o.catatan.includes('Rating:')?o.catatan.split('Rating:')[1].split('|')[0]+' - Terima kasih!':'Belum di-rating'}</span><br><button class="btn-gray" onclick="beriRating(${o.id},1)">⭐ 1</button><button class="btn-gray" onclick="beriRating(${o.id},2)">⭐⭐ 2</button><button class="btn-gray" onclick="beriRating(${o.id},3)">⭐⭐⭐ 3</button><button class="btn-gray" onclick="beriRating(${o.id},4)">⭐⭐⭐⭐ 4</button><button class="btn-green" onclick="beriRating(${o.id},5)">⭐⭐⭐⭐⭐ 5</button></div>`:'';
+return `<div class="order"><b>${o.layanan}</b> - <span class="badge st-${o.status}">${o.status}</span><br><b>${o.nama_pelanggan}</b> - WA: ${o.wa_pelanggan}<br>Dari: ${o.alamat}<br>Ke: ${o.tujuan||'-'}<br>Harga: <b>Rp ${Number(o.harga||0).toLocaleString('id-ID')}</b><br><span class="small">${o.catatan||''}</span><br><span class="small">${o.dibuat_oleh||''}</span><br>
+<button class="btn-orange" onclick="ambilOrder(${o.id})">🛵 AMBIL ORDER INI (Driver)</button>${chatBtn}
+<button class="btn-blue" onclick="ubahStatus(${o.id},'Dijemput')">Dijemput</button>
+<button class="btn-green" onclick="ubahStatus(${o.id},'Selesai')">Selesai</button>
+<button class="btn-red" onclick="ubahStatus(${o.id},'Batal')">Batal</button>
+${ratingBox}
+${myRole==='pusat'?`<button class="btn-red" onclick="hapusOrder(${o.id})">HAPUS ORDER</button>`:''}</div>`}).join(''):"<p class='small'>Belum ada order.</p>";
 }
-async function ubahStatus(id){
-  const s=document.getElementById('st-'+id).value;
-  await supabaseClient.from('orders').update({status:s}).eq('id',id);
-  loadOrders();
-}
-async function uploadBukti(id){
-  const file=document.getElementById('bukti-'+id).files[0];
-  if(!file){ alert("Pilih foto bukti dulu."); return; }
-  const url = await uploadFoto(file, "bukti");
-  if(!url) return;
-  await supabaseClient.from('orders').update({foto_bukti:url, status:'Selesai'}).eq('id',id);
-  alert("Bukti berhasil diupload.");
-  const o = allOrders.find(x=>x.id===id);
-  const pesan = encodeURIComponent(`*BUKTI PENGANTARAN - ZOPRESS*\n\nNama: ${o.nama_pelanggan}\nAlamat: ${o.alamat}\nStatus: Selesai\nFoto: ${url}`);
-  window.open(`https://wa.me/${WA.admin1}?text=${pesan}`,'_blank');
-  loadOrders();
-}
-async function hapusOrder(id){
-  if(!confirm("Hapus order ini?")) return;
-  await supabaseClient.from('orders').delete().eq('id',id);
-  loadOrders();
-}
-function exportExcel(){
-  let csv = "Nama,WA,Alamat,Layanan,Berat,Harga,Status,Tanggal\n";
-  allOrders.forEach(o=>{ csv += `"${o.nama_pelanggan}","${o.wa_pelanggan}","${o.alamat}","${o.layanan}","${o.berat}","${o.harga}","${o.status}","${o.created_at}"\n`; });
-  const blob = new Blob([csv],{type:'text/csv'});
-  const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='zopress-order.csv'; a.click();
-}
+
+// FITUR 2 - DRIVER AMBIL ORDER
+async function ambilOrder(id){let o=allOrders.find(x=>x.id===id); let nama=prompt("Nama Driver:"); if(!nama) return; let plat=prompt("Plat Nomor:"); if(!plat) plat="-"; let waD=prompt("No WA Driver (0812xxxx):"); if(!waD) waD="-"; let waBersih=waD.replace(/^0/,'62').replace(/[^0-9]/g,'');
+await supabaseClient.from('orders').update({status:'Dijemput',dibuat_oleh:myRole+' | Driver: '+nama+' - '+plat,catatan:(o.catatan||"")+" | WA Driver: "+waBersih}).eq('id',id); loadOrders(); alert("Order diambil oleh "+nama);}
+
+async function ubahStatus(id,st){await supabaseClient.from('orders').update({status:st}).eq('id',id); loadOrders();}
+async function hapusOrder(id){if(!confirm("Hapus order ini?"))return; await supabaseClient.from('orders').delete().eq('id',id); loadOrders();}
+async function beriRating(id,b){let o=allOrders.find(x=>x.id===id); if(o.status!=='Selesai'){alert("Rating hanya setelah Selesai.");return;} if(o.catatan.includes('Rating:')){alert("Sudah di-rating.");return;} await supabaseClient.from('orders').update({catatan:(o.catatan||"")+" | Rating: "+"⭐".repeat(b)+" ("+b+"/5)"}).eq('id',id); loadOrders(); alert("Terima kasih! Rating "+b+"/5");}
+
+// FITUR 7 - LAPORAN
+function hitungLaporan(){let h=new Date().toISOString().slice(0,10); let hari=allOrders.filter(o=>(o.created_at||"").slice(0,10)===h); let total=hari.reduce((a,o)=>a+Number(o.harga||0),0); let selesai=hari.filter(o=>o.status==='Selesai').length; let belumBayar=hari.filter(o=>(o.catatan||"").includes("Belum Bayar")).length;
+document.getElementById('tglLaporan').innerText="Tanggal: "+new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+document.getElementById('lapTotalOrder').innerText=hari.length+" order"; document.getElementById('lapTotalUang').innerText="Rp "+total.toLocaleString('id-ID');
+document.getElementById('lapSelesai').innerText=selesai; document.getElementById('lapBelum').innerText=hari.length-selesai;
+document.getElementById('lapLayanan').innerText=`ZoRide: ${hari.filter(o=>o.layanan==='ZoRide').length} | ZoCar: ${hari.filter(o=>o.layanan==='ZoCar').length} | ZoFood: ${hari.filter(o=>o.layanan==='ZoFood').length} | ZoJastip: ${hari.filter(o=>o.layanan==='ZoJastip').length} | ZoSend: ${hari.filter(o=>o.layanan==='ZoSend').length}`;
+document.getElementById('lapBelumBayar').innerText=belumBayar+" order"; document.getElementById('lapSudahBayar').innerText=(hari.length-belumBayar)+" order";
+let rated=hari.filter(o=>(o.catatan||"").includes("Rating:")); if(rated.length){document.getElementById('lapRating').innerText=rated[0].nama_pelanggan+" - "+rated[0].catatan.split('Rating:')[1].split('|')[0];}}
+function downloadLaporan(){let h=new Date().toISOString().slice(0,10); let hari=allOrders.filter(o=>(o.created_at||"").slice(0,10)===h); let total=hari.reduce((a,o)=>a+Number(o.harga||0),0); let csv="LAPORAN ZOPRESS - "+h+"\nTotal Order,"+hari.length+"\nTotal Uang,"+total+"\n\nNama,WA,Layanan,Harga,Status,Catatan\n"; hari.forEach(o=>{csv+=`"${o.nama_pelanggan}","${o.wa_pelanggan}","${o.layanan}","${o.harga}","${o.status}","${o.catatan}"\n`;}); let blob=new Blob([csv],{type:'text/csv'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='laporan-zopress-'+h+'.csv'; a.click();}
+
+// FITUR 8 - DRIVER
+async function daftarDriver(){let nama=document.getElementById('driverNama').value.trim(), wa=document.getElementById('driverWa').value.trim(), kend=document.getElementById('driverKendaraan').value, plat=document.getElementById('driverPlat').value.trim(); if(!nama||!wa){alert("Isi nama dan WA driver.");return;} document.getElementById('msgDriver').innerText="Mengupload foto... tunggu.";
+let w=await uploadFoto(document.getElementById('driverFotoWajah').files[0],"driver-wajah"), k=await uploadFoto(document.getElementById('driverFotoKtp').files[0],"driver-ktp"), s=await uploadFoto(document.getElementById('driverFotoStnk').files[0],"driver-stnk");
+let {error}=await supabaseClient.from('driver').insert([{nama:nama,wa:wa,kendaraan:kend,plat:plat,status:'Menunggu',foto_wajah:w,foto_ktp:k,foto_stnk:s,created_at:new Date().toISOString()}]); if(error){alert(error.message);return;} document.getElementById('msgDriver').innerText="Pendaftaran berhasil! Menunggu persetujuan PUSAT."; loadDriver();}
+async function loadDriver(){let {data}=await supabaseClient.from('driver').select('*').order('created_at',{ascending:false}); let list=(data||[]).filter(d=>d.status==='Menunggu'); document.getElementById('listDriverPusat').innerHTML=list.length?list.map(d=>`<div class="order"><b>${d.nama}</b> - ${d.kendaraan} - ${d.plat}<br>WA: ${d.wa}<br>Status: ${d.status}<br>${d.foto_wajah?`<p class="small">Foto Wajah:</p><img src="${d.foto_wajah}">`:''}${d.foto_ktp?`<p class="small">Foto KTP:</p><img src="${d.foto_ktp}">`:''}${d.foto_stnk?`<p class="small">Foto STNK/SIM:</p><img src="${d.foto_stnk}">`:''}<br><button class="btn-green" onclick="setujuDriver(${d.id},'Disetujui')">Setujui</button><button class="btn-red" onclick="setujuDriver(${d.id},'Ditolak')">Tolak</button></div>`).join(''):"<p class='small'>Belum ada driver menunggu.</p>";}
+async function setujuDriver(id,st){await supabaseClient.from('driver').update({status:st}).eq('id',id); loadDriver();}
+
+// FITUR 9 - NOTIFIKASI
+function aktifkanNotifikasi(){notifAktif=true; document.getElementById('notifStatus').innerText="Notifikasi AKTIF - HP akan bunyi kalau ada order baru."; alert("Notifikasi AKTIF!"); tesBunyi();}
+function tesBunyi(){try{new Audio('https://www.soundjay.com/buttons/sound/beep-07a.wav').play();}catch(e){alert("Ting! - Tes bunyi.");} if(window.Notification && Notification.permission!=='granted') Notification.requestPermission();}
+function cekOrderBaru(d){if(!notifAktif) return; if(d.length>jumlahOrderTerakhir && jumlahOrderTerakhir!==0){let b=d[0]; tesBunyi(); alert("🔔 ORDER BARU MASUK!\n"+b.layanan+" dari "+b.nama_pelanggan+"\nHarga: Rp "+Number(b.harga||0).toLocaleString('id-ID')); if(window.Notification && Notification.permission==='granted') new Notification("ORDER BARU - "+b.layanan,{body:b.nama_pelanggan+" - Rp "+b.harga});} jumlahOrderTerakhir=d.length;}
+
+async function loadOrders(){let {data}=await supabaseClient.from('orders').select('*').order('created_at',{ascending:false}); cekOrderBaru(data||[]); allOrders=data||[]; tampilOrder(); hitungLaporan();}
+hitungHarga(); loadOrders(); setInterval(loadOrders,10000);
 </script>
 </body>
 </html>
