@@ -5,7 +5,7 @@
 <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#EDE9FF;padding-bottom:130px;color:#1A1A1A}.wrap{max-width:480px;margin:0 auto}
-.header{background:linear-gradient(135deg,#6A00FF 0%,#8B00FF 45%,#00AA13 100%);color:#EDE9FF;padding:24px 16px 28px;text-align:center;border-radius:0 0 28px 28px;box-shadow:0 10px 25px rgba(106,0,255,.3);position:relative;overflow:hidden}
+.header{background:linear-gradient(135deg,#6A00FF 0%,#8B00FF 45%,#00AA13 100%);color:#EDE9FF;padding:24px 16px 28px;text-align:center;border-radius:0 0 28px 28px;box-shadow:0 10px 25px rgba(106,0,255,.3)}
 .header h1{margin:0;font-size:34px;letter-spacing:2px}
 .header p{margin:4px 0 0;font-size:12px;letter-spacing:2px;opacity:.9;font-weight:700}
 .box{background:#EDE9FF;padding:16px;border-radius:20px;margin:14px 12px;box-shadow:0 4px 18px rgba(106,0,255,.08);border:1px solid #D9CCFF}
@@ -17,38 +17,29 @@ button{width:100%;padding:13px;margin:7px 0;border:none;border-radius:14px;backg
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.card{background:#EDE9FF;border:2px solid #D9CCFF;border-radius:18px;padding:14px 6px;text-align:center;cursor:pointer}.card b{font-size:12px}.card.on{background:linear-gradient(135deg,#6A00FF,#00AA13);color:#EDE9FF;border-color:#6A00FF}
 .kode{font-size:32px;font-weight:900;letter-spacing:10px;text-align:center;background:linear-gradient(90deg,#EDE9FF,#D9FFDE);padding:12px;border-radius:14px;border:2px dashed #6A00FF}
 .pill{display:inline-block;background:#D9FFDE;color:#00AA13;font-size:11px;font-weight:800;padding:5px 10px;border-radius:20px}.pill-ungu{background:#D9CCFF;color:#4A1D8A}
-/* SPLASH RAPI - UNGU HIJAU SAJA */
-#splash{position:fixed;inset:0;background:linear-gradient(180deg,#4A1D8A 0%,#6A00FF 42%,#2E9E5B 72%,#00AA13 100%);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#EDE9FF;pointer-events:none;overflow:hidden;padding:20px 18px}
-.matahari{position:absolute;top:22px;left:26px;width:56px;height:56px;background:#7CFF9E;border-radius:50%;box-shadow:0 0 0 8px rgba(124,255,158,.22)}
-.awan{position:absolute;background:#A78BFA;border-radius:50px;opacity:.95}
+/* SPLASH FINAL - PAKAI GAMBAR, BUKAN EMOJI */
+#splash{position:fixed;inset:0;background:linear-gradient(180deg,#4A1D8A 0%,#6A00FF 38%,#2E9E5B 72%,#00AA13 100%);z-index:9999;display:flex;flex-direction:column;align-items:center;color:#EDE9FF;pointer-events:none;overflow:hidden;padding:0 18px}
+.matahari{position:absolute;top:22px;left:26px;width:56px;height:56px;background:#7CFF9E;border-radius:50%;box-shadow:0 0 0 8px rgba(124,255,158,.22);z-index:1}
+.awan{position:absolute;background:#A78BFA;border-radius:50px;opacity:.95;z-index:1}
 .awan:before,.awan:after{content:"";position:absolute;background:#A78BFA;border-radius:50%}
 .awan1{top:28px;right:14px;width:92px;height:24px}.awan1:before{width:34px;height:34px;top:-15px;left:14px}.awan1:after{width:24px;height:24px;top:-10px;left:48px}
 .awan2{top:78px;right:110px;width:120px;height:22px}.awan2:before{width:30px;height:30px;top:-13px;left:24px}.awan2:after{width:22px;height:22px;top:-8px;left:62px}
-.gedung{position:absolute;top:158px;left:0;width:100%;height:90px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 8px;opacity:.85}
-.gedung i{display:block;background:#3B0A7A;border-radius:4px 4px 0 0}
-.kartu{width:100%;max-width:340px;background:linear-gradient(180deg,#3B0A7A,#6A00FF);border:2px solid #00C853;border-radius:22px;padding:20px 16px 16px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.3);z-index:10;margin-top:40px}
+.kartu{width:100%;max-width:340px;background:linear-gradient(180deg,#3B0A7A,#6A00FF);border:2px solid #00C853;border-radius:22px;padding:20px 16px 16px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.3);z-index:10;margin-top:60px}
 .kartu h1{margin:0;font-size:48px;line-height:1;letter-spacing:1px;color:#7CFF9E;font-weight:900}
 .kartu h1 span{color:#EDE9FF}
 .kartu p{margin:6px 0 0;color:#B7FFC8;font-size:12px;letter-spacing:2px;font-weight:800}
 .pill-row{margin-top:12px;display:flex;gap:8px;justify-content:center}
 .pill-row span{background:#00AA13;color:#EDE9FF;font-size:11px;font-weight:800;padding:8px 8px;border-radius:12px;min-width:76px;line-height:1.3;text-align:center}
-.jalan-wrap{position:relative;width:100vw;height:150px;margin-top:22px;display:flex;justify-content:center;align-items:flex-end}
-.pohon{position:absolute;bottom:50px;font-size:40px;z-index:4;line-height:1}
-.pohon-kiri{left:10px}.pohon-kanan{right:10px}
-.motor-grup{position:relative;width:150px;height:100px;z-index:3;margin-bottom:14px;animation:jalanKiri 2.2s ease-in forwards}
-.motor-flip{position:absolute;left:10px;bottom:0;width:95px;height:80px;transform:scaleX(-1);z-index:2}
-.motor{font-size:74px;line-height:1;display:block;filter:drop-shadow(0 5px 3px rgba(0,0,0,.3)) hue-rotate(250deg) saturate(2)}
-.pengendara{position:absolute;left:38px;top:0;z-index:5;text-align:center;line-height:1;transform:scaleX(-1)}
-.pengendara .helm{font-size:20px;display:block}
-.pengendara .badan{font-size:24px;display:block;margin-top:-3px}
-.asep{position:absolute;right:6px;bottom:4px;font-size:22px;z-index:1;animation:asepKanan .9s ease-out infinite;filter:grayscale(1) opacity(.75)}
-@keyframes jalanKiri{0%{transform:translateX(120vw)}100%{transform:translateX(-60vw)}}
-@keyframes asepKanan{0%{transform:translateX(0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translateX(45px) scale(1.4);opacity:0}}
-.jalan{position:absolute;bottom:18px;left:0;width:100%;height:32px;background:#2A0A5A;overflow:hidden;z-index:2}
-.garis{position:absolute;top:13px;left:0;width:200%;height:4px;background-image:repeating-linear-gradient(90deg,#7CFF9E 0,#7CFF9E 36px,transparent 36px,transparent 74px);animation:garisJalan .5s linear infinite}
+/* GAMBAR MOTOR - ORANG NAIK MOTOR, ASEP SUDAH NEMPEL DI KNALPOT DI GAMBAR */
+.gambar-motor-wrap{width:100%;max-width:380px;margin-top:auto;z-index:5;position:relative}
+.gambar-motor{width:100%;height:auto;display:block;border-radius:18px;animation:jalanMaju 2.2s ease-in forwards}
+@keyframes jalanMaju{0%{transform:translateX(-110vw)}100%{transform:translateX(0)}}
+.jalan{width:100vw;height:34px;background:#2A0A5A;overflow:hidden;position:relative;flex-shrink:0;z-index:2}
+.garis{position:absolute;top:14px;left:0;width:200%;height:4px;background-image:repeating-linear-gradient(90deg,#7CFF9E 0,#7CFF9E 36px,transparent 36px,transparent 74px);animation:garisJalan .5s linear infinite}
 @keyframes garisJalan{from{transform:translateX(0)}to{transform:translateX(-74px)}}
-.rumput{position:absolute;bottom:0;left:0;width:100%;height:18px;background:#00AA13;z-index:1}
-.loading-wrap{width:100%;max-width:340px;height:9px;background:rgba(124,255,158,.25);border-radius:20px;overflow:hidden;margin-top:10px;z-index:10}
+.rumput{width:100vw;height:28px;background:#00AA13;flex-shrink:0;z-index:1}
+.bawah{width:100%;max-width:340px;text-align:center;z-index:10;margin:10px 0 14px}
+.loading-wrap{width:100%;height:9px;background:rgba(124,255,158,.28);border-radius:20px;overflow:hidden}
 .loading-bar{height:100%;width:0;background:#7CFF9E;border-radius:20px;animation:loading 1.9s ease forwards}
 @keyframes loading{from{width:0}to{width:100%}}
 .teks-loading{margin-top:8px;font-size:11px;color:#D9FFDE}
@@ -56,14 +47,10 @@ button{width:100%;padding:13px;margin:7px 0;border:none;border-radius:14px;backg
 </style></head><body>
 <div id="splash">
 <div class="matahari"></div><div class="awan awan1"></div><div class="awan awan2"></div>
-<div class="gedung"><i style="width:34px;height:66px"></i><i style="width:30px;height:46px"></i><i style="width:38px;height:78px"></i><i style="width:28px;height:52px"></i><i style="width:38px;height:76px"></i><i style="width:30px;height:48px"></i><i style="width:34px;height:68px"></i></div>
 <div class="kartu"><h1>ZO<span>PRESS</span></h1><p>CEPAT • AMAN • TERPERCAYA</p><div class="pill-row"><span>5 Menit<br>Sampai</span><span>Mulai<br>2.500</span><span style="font-size:15px;line-height:2">4.9</span></div></div>
-<div class="jalan-wrap">
-<div class="pohon pohon-kiri">🌳</div><div class="pohon pohon-kanan">🌳</div>
-<div class="motor-grup"><div class="pengendara"><span class="helm">🪖</span><span class="badan">🧑</span></div><div class="motor-flip"><div class="motor">🛵</div></div><div class="asep">💨</div></div>
+<div class="gambar-motor-wrap"><img src="zopress-motor.png" class="gambar-motor" alt="ZOPRESS Motor"></div>
 <div class="jalan"><div class="garis"></div></div><div class="rumput"></div>
-</div>
-<div class="loading-wrap"><div class="loading-bar"></div></div><div class="teks-loading">Menyiapkan driver ZOPRESS terbaik untukmu...</div>
+<div class="bawah"><div class="loading-wrap"><div class="loading-bar"></div></div><div class="teks-loading">Menyiapkan driver ZOPRESS terbaik untukmu...</div></div>
 </div>
 <script>setTimeout(function(){var s=document.getElementById('splash');if(s)s.style.display='none';},2200)</script>
 <div class="wrap"><div class="header"><h1>ZOPRESS 🛵</h1><p>CEPAT • AMAN • TERPERCAYA</p></div>
