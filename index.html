@@ -8,14 +8,15 @@
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#f1f5f9;padding:0}
-/* LOADING SCREEN - MOTOR MAJU */
 #loadingScreen{position:fixed;inset:0;background:linear-gradient(90deg,#7c3aed,#16a34a);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;transition:opacity .5s}
 #loadingScreen.hide{opacity:0;pointer-events:none}
 #loadingScreen h1{font-size:38px;letter-spacing:3px;margin:0;font-weight:900}
 #loadingScreen p{margin:4px 0 0;font-size:12px;font-weight:bold;letter-spacing:1px}
 .jalan-wrap{width:90%;max-width:360px;height:70px;margin:22px 0 8px;position:relative;overflow:hidden;border-bottom:3px dashed rgba(255,255,255,.6)}
-.motor{position:absolute;bottom:8px;left:0;font-size:42px;animation:jalan 2.2s linear infinite;transform:scaleX(-1)}
-@keyframes jalan{0%{left:-15%}100%{left:105%}}
+.motor{position:absolute;bottom:8px;left:0;font-size:42px;animation:jalan 2.2s linear infinite;white-space:nowrap}
+.vespa{display:inline-block;transform:scaleX(-1)}
+.asap{display:inline-block}
+@keyframes jalan{0%{left:-20%}100%{left:105%}}
 .bar{width:80%;max-width:300px;height:10px;background:rgba(255,255,255,.3);border-radius:20px;overflow:hidden;margin-top:12px}
 .bar-fill{height:100%;width:0%;background:#fff;border-radius:20px;animation:isi 2.2s forwards}
 @keyframes isi{to{width:100%}}
@@ -50,12 +51,12 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:16px 0}
 </head>
 <body>
 
-<!-- LOADING SCREEN - MOTOR JALAN MAJU -->
+<!-- LOADING SCREEN - MOTOR MAJU, ASAP DI BELAKANG -->
 <div id="loadingScreen">
   <h1>ZOPRESS 🛵</h1>
   <p>CEPAT • AMAN • TERPERCAYA</p>
   <div class="jalan-wrap">
-    <div class="motor">💨🛵</div>
+    <div class="motor"><span class="asap">💨</span><span class="vespa">🛵</span></div>
   </div>
   <div class="bar"><div class="bar-fill"></div></div>
   <p style="margin-top:10px;font-weight:normal">Memuat ZOPRESS...</p>
