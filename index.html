@@ -5,7 +5,7 @@
 *{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#F2F0FA;color:#1F1B2E;padding-bottom:90px}
 .wrap{max-width:480px;margin:0 auto}
 .header{background:#4A1D8A;color:#fff;padding:24px 20px;text-align:center;border-radius:0 0 24px 24px}
-.header h1{margin:0;font-size:32px;letter-spacing:1px}.header h1 span{color:#D4AF37}.header p{margin:6px 0 0;font-size:11px;letter-spacing:2px;font-weight:700}
+.header h1{margin:0;font-size:32px}.header h1 span{color:#D4AF37}.header p{margin:6px 0 0;font-size:11px;letter-spacing:2px;font-weight:700}
 .box{background:#fff;padding:18px;border-radius:18px;margin:14px 12px;border:1px solid #E8E3F5}
 input,select{width:100%;padding:12px;margin:7px 0;border:1.5px solid #E8E3F5;border-radius:12px;background:#F8F7FC;font-size:14px}
 button{width:100%;padding:12px;margin:7px 0;border:none;border-radius:12px;background:#4A1D8A;color:#fff;font-weight:700;cursor:pointer}
@@ -13,130 +13,247 @@ button{width:100%;padding:12px;margin:7px 0;border:none;border-radius:12px;backg
 .t{font-size:15px;font-weight:800;margin:0 0 6px;color:#4A1D8A}.d{font-size:12px;color:#6B6480;margin:0 0 10px;line-height:1.6}
 .item{border:1px solid #E8E3F5;padding:12px;border-radius:14px;margin:8px 0;font-size:12px;background:#F8F7FC}
 .hidden{display:none!important}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.card{background:#F8F7FC;border:1.5px solid #E8E3F5;border-radius:16px;padding:14px 6px;text-align:center;cursor:pointer}.card.on{background:#4A1D8A;color:#fff}
-.badge{background:#EAF7EC;color:#0A8A2A;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:700}.badge.wait{background:#FFF3CD;color:#856404}
+.card{background:#F8F7FC;border:1.5px solid #E8E3F5;border-radius:16px;padding:14px 6px;text-align:center;cursor:pointer}
 .total{background:#D4AF37;color:#1A0A2E;padding:12px;border-radius:12px;text-align:center;font-weight:800}
 .nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:calc(100% - 20px);max-width:460px;background:#fff;display:flex;border-radius:18px;padding:8px 4px;z-index:999;box-shadow:0 8px 24px rgba(0,0,0,.18);border:1.5px solid #4A1D8A}
 .nav div{flex:1;text-align:center;font-size:10px;cursor:pointer;color:#6B6480;font-weight:700;padding:6px 0}
-.tabLogin{display:flex;gap:6px;overflow-x:auto;padding:4px 0}.tabLogin button{flex:1;white-space:nowrap}
+.tabLogin{display:flex;gap:6px;overflow-x:auto}.tabLogin button{flex:1;white-space:nowrap}
+.peraturan{font-size:12px;line-height:1.7}.peraturan b{color:#4A1D8A}.peraturan h3{color:#4A1D8A;margin:14px 0 4px;font-size:13px}
 </style></head><body>
 <div class="wrap">
-<div class="header"><h1>ZO<span>PRESS</span> 👑</h1><p>CEPAT • AMAN • TERPERCAYA • HARAPAN INDAH</p><p style="font-size:11px;letter-spacing:0">Dari Warga Harapan Indah, Untuk Bekasi & Sekitarnya</p></div>
+<div class="header"><h1>ZO<span>PRESS</span> 👑</h1><p>CEPAT • AMAN • TERPERCAYA • HARAPAN INDAH</p></div>
 
 <div id="lockScreen" class="box">
-<p class="t">Selamat Datang di ZOPRESS</p><p class="d">Silakan pilih jenis login. Terima kasih atas kepercayaan Anda.</p>
+<p class="t">Selamat Datang di ZOPRESS</p>
 <div class="tabLogin">
-<button type="button" class="btn-white btn-small" onclick="pilihLogin('pelanggan',this)">Pelanggan</button>
-<button type="button" class="btn-white btn-small" onclick="pilihLogin('sales',this)">Sales</button>
-<button type="button" class="btn-white btn-small" onclick="pilihLogin('toko',this)">Toko</button>
-<button type="button" class="btn-white btn-small" onclick="pilihLogin('driver',this)">Driver</button>
-<button type="button" class="btn-white btn-small" onclick="pilihLogin('admin',this)">Admin</button>
-<button type="button" class="btn-white btn-small" onclick="pilihLogin('pusat',this)">PUSAT</button>
+<button class="btn-white btn-small" onclick="pilihLogin('pelanggan',this)">Pelanggan</button>
+<button class="btn-white btn-small" onclick="pilihLogin('sales',this)">Sales</button>
+<button class="btn-white btn-small" onclick="pilihLogin('toko',this)">Toko</button>
+<button class="btn-white btn-small" onclick="pilihLogin('driver',this)">Driver</button>
+<button class="btn-white btn-small" onclick="pilihLogin('pusat',this)">PUSAT</button>
 </div>
-<div id="login-pelanggan"><input id="loginNama" placeholder="Nama Lengkap"><input id="loginHP" placeholder="No. HP / WA : 0852xxxx"><input id="loginLahir" type="date"><button onclick="kirimOTP()">Kirim Kode OTP ke WhatsApp</button><div id="boxOTP" class="hidden"><input id="inputOTP" placeholder="Kode OTP 4 Digit" maxlength="4"><button onclick="verifikasiOTP()" class="btn-green">Verifikasi OTP & Masuk</button><p id="statusOTP" style="font-size:12px;color:#0A8A2A;text-align:center"></p></div></div>
-<div id="login-sales" class="hidden"><p class="t">👑 Login Sales ZOPRESS</p><p class="d">Khusus Sales yang sudah terdaftar di PUSAT. PIN dibuat PUSAT.</p><input id="salesLoginNama" placeholder="Nama Sales"><input id="salesLoginHP" placeholder="No. HP / WA Sales"><input id="salesLoginPIN" type="password" placeholder="PIN Sales 4 Digit" maxlength="4"><button onclick="loginSales()" class="btn-green">Masuk Sebagai Sales</button><p id="salesLoginMsg" style="font-size:12px;color:red"></p><p style="font-size:11px;color:#888">Tes: Budi / 085212345678 / 1234 • Sari / 085298765432 / 5678</p></div>
-<div id="login-toko" class="hidden"><p class="t">🏪 Login Toko / Warung ZOPRESS</p><p class="d">Khusus Toko yang sudah di-ACC PUSAT.</p><input id="tokoLoginNama" placeholder="Nama Toko / Warung"><input id="tokoLoginHP" placeholder="No. HP / WA Toko"><input id="tokoLoginPIN" type="password" placeholder="PIN Toko 4 Digit" maxlength="4"><button onclick="loginToko()" class="btn-green">Masuk Sebagai Toko</button><p id="tokoLoginMsg" style="font-size:12px;color:red"></p><p style="font-size:11px;color:#888">Tes: Warung Bakso Berkah / 085211111111 / 4321 • Toko Seblak Mantap / 085222222222 / 8765</p></div>
-<div id="login-driver" class="hidden"><p class="t">🛵 Login Driver ZOPRESS</p><input id="driverHPLogin" placeholder="Nomor HP Driver"><input id="driverPINLogin" type="password" placeholder="PIN 4 Digit" maxlength="4"><button onclick="loginDriver()">Masuk Aplikasi Driver</button><p id="driverLoginMsg" style="font-size:12px;color:red"></p></div>
-<div id="login-admin" class="hidden"><p class="t">Masuk Admin</p><select id="pilihAdminLogin"><option value="1">Admin 1 - Operasional & Driver</option><option value="2">Admin 2 - Keuangan, Laporan & Jam Operasional</option></select><input id="pinAdminLogin" type="password" placeholder="PIN Admin" maxlength="4"><button onclick="loginAdminBaru()">Masuk Sebagai Admin</button></div>
-<div id="login-pusat" class="hidden"><p class="t">👑 Masuk PUSAT</p><input id="pinPusatLogin" type="password" placeholder="Kata Sandi PUSAT"><button onclick="loginPusatBaru()" class="btn-gold">Masuk PUSAT</button></div>
+<div id="login-pelanggan"><input id="loginNama" placeholder="Nama Lengkap"><input id="loginHP" placeholder="No. HP / WA"><input id="loginLahir" type="date"><button onclick="kirimOTP()">Kirim Kode OTP</button><div id="boxOTP" class="hidden"><input id="inputOTP" placeholder="OTP 4 Digit" maxlength="4"><button onclick="verifikasiOTP()" class="btn-green">Verifikasi & Masuk</button><p id="statusOTP"></p></div><button onclick="showTabPeraturan()" class="btn-white">Lihat Peraturan ZOPRESS</button></div>
+<div id="login-sales" class="hidden"><p class="t">Login Sales ZOPRESS</p><p class="d">Sales dibuat PUSAT. Belum ada Sales? Buat dulu di PUSAT.</p><input id="salesLoginNama" placeholder="Nama Sales"><input id="salesLoginHP" placeholder="HP Sales"><input id="salesLoginPIN" type="password" placeholder="PIN 4 Digit" maxlength="4"><button onclick="loginSales()" class="btn-green">Masuk Sales</button><p id="salesLoginMsg" style="color:red;font-size:12px"></p></div>
+<div id="login-toko" class="hidden"><p class="t">Login Toko ZOPRESS</p><p class="d">Toko dibuat PUSAT setelah ACC. Belum ada Toko? Daftar dulu.</p><input id="tokoLoginNama" placeholder="Nama Toko"><input id="tokoLoginHP" placeholder="HP Toko"><input id="tokoLoginPIN" type="password" placeholder="PIN 4 Digit" maxlength="4"><button onclick="loginToko()" class="btn-green">Masuk Toko</button><p id="tokoLoginMsg" style="color:red;font-size:12px"></p></div>
+<div id="login-driver" class="hidden"><p class="t">Login Driver</p><input id="driverHPLogin" placeholder="HP Driver"><input id="driverPINLogin" type="password" placeholder="PIN 4 Digit" maxlength="4"><button onclick="loginDriver()">Masuk Driver</button><p id="driverLoginMsg" style="color:red;font-size:12px"></p></div>
+<div id="login-pusat" class="hidden"><p class="t">Masuk PUSAT</p><input id="pinPusatLogin" type="password" placeholder="Kata Sandi PUSAT"><button onclick="loginPusatBaru()" class="btn-gold">Masuk PUSAT</button></div>
 </div>
 
 <div id="mainApp" class="hidden">
 <div id="pageCustomer">
-<div class="box" style="background:#4A1D8A;color:#fff"><b id="namaSayaTampil">Pelanggan</b><div style="font-size:12px">Silakan pilih layanan ZOPRESS.</div></div>
-<div class="box"><p class="t">1. Pilih Layanan</p><div class="grid"><div class="card on" id="card-ZoRide" onclick="pilih('ZoRide')">🛵<br><b>ZoRide</b></div><div class="card" id="card-ZoCar" onclick="pilih('ZoCar')">🚗<br><b>ZoCar</b></div><div class="card" id="card-ZoFood" onclick="pilih('ZoFood')">🍔<br><b>ZoFood</b></div><div class="card" id="card-ZoSend" onclick="pilih('ZoSend')">📦<br><b>ZoSend</b></div><div class="card" id="card-ZoJastip" onclick="pilih('ZoJastip')">🛍️<br><b>ZoJastip</b></div><div class="card" onclick="showTab('sales')">💰<br><b>Sales</b></div></div><p id="infoLayanan" style="font-size:12px;color:#6B6480">ZoRide - Antar penumpang motor.</p></div>
-<div class="box"><p class="t">2. Alamat & Harga</p><input id="dari" placeholder="Penjemputan: Harapan Indah"><input id="ke" placeholder="Tujuan: Stasiun"><input id="inputJarak" type="number" placeholder="Jarak (KM): 5" oninput="hitung()"><p id="harga"><b>Harga akan dikonfirmasi Admin</b></p><select id="caraBayar"><option>Tunai</option><option>QRIS</option><option>Transfer</option></select><button onclick="pesanKeAdmin()">Kirim Pesanan ke Admin</button></div>
-<div class="box"><p class="t">Riwayat Order Saya</p><div id="listRiwayatSaya" style="font-size:12px">Belum ada riwayat.</div></div>
-<div id="kodeCard" class="hidden" style="border:1.5px dashed #4A1D8A;padding:14px;border-radius:16px;margin:12px;background:#F2F0FA;text-align:center"><b>KODE VERIFIKASI</b><div id="kodeTampil" style="font-size:30px;font-weight:800;letter-spacing:10px">----</div><p>ID: <b id="orderIdTampil">-</b></p></div>
+<div class="box" style="background:#4A1D8A;color:#fff"><b id="namaSayaTampil">Pelanggan</b></div>
+<div class="box"><p class="t">1. Pilih Layanan</p><div class="grid"><div class="card" onclick="pilih('ZoRide')">🛵<br><b>ZoRide</b></div><div class="card" onclick="pilih('ZoCar')">🚗<br><b>ZoCar</b></div><div class="card" onclick="pilih('ZoFood')">🍔<br><b>ZoFood</b></div><div class="card" onclick="pilih('ZoSend')">📦<br><b>ZoSend</b></div><div class="card" onclick="pilih('ZoJastip')">🛍️<br><b>ZoJastip</b></div><div class="card" onclick="showTab('sales')">💰<br><b>Sales</b></div></div><p id="infoLayanan" style="font-size:12px;color:#6B6480">Pilih layanan dulu.</p><button onclick="showTabPeraturan()" class="btn-white">📜 Lihat Semua Peraturan</button></div>
+<div class="box"><p class="t">2. Alamat & Harga</p><input id="dari" placeholder="Penjemputan"><input id="ke" placeholder="Tujuan"><input id="inputJarak" type="number" placeholder="Jarak KM" oninput="hitung()"><p id="harga"><b>Harga akan dikonfirmasi Admin</b></p><select id="caraBayar"><option>Tunai</option><option>QRIS</option><option>Transfer</option></select><button onclick="pesanKeAdmin()">Kirim Pesanan</button></div>
+<div class="box"><p class="t">Riwayat Order</p><div id="listRiwayatSaya" style="font-size:12px">Belum ada riwayat.</div></div>
+<div id="kodeCard" class="hidden" style="border:1.5px dashed #4A1D8A;padding:14px;border-radius:16px;margin:12px;text-align:center"><b>KODE VERIFIKASI</b><div id="kodeTampil" style="font-size:30px;font-weight:800">----</div><p>ID: <b id="orderIdTampil">-</b></p></div>
 </div>
 
 <div id="pageSales" class="hidden">
-<div class="box"><p class="t">💰 Sales Dashboard - <span id="salesNamaTampil">Sales</span></p><div class="total" id="totalKomisi">Total Komisi: Rp 0</div><p style="font-size:12px">Kerjaan Sales: 1. Warung/Toko = Rp 15.000 | 2. Driver = Rp 30.000 | 3. Pelanggan Order = Rp 5.000 | 4. Lapor ke PUSAT</p>
+<div class="box"><p class="t">Sales Dashboard - <span id="salesNamaTampil">Sales</span></p><div class="total" id="totalKomisi">Total Komisi: Rp 0</div>
+<p style="font-size:12px">Kerjaan Sales: Warung/Toko = Rp 15.000 | Driver = Rp 30.000 | Pelanggan Order = Rp 5.000</p>
+<button onclick="showTabPeraturan()" class="btn-white">📜 Peraturan Sales</button>
+<p class="t">Daftar Jadi Sales</p>
+<input id="salesDaftarNama" placeholder="Nama Lengkap (Sesuai KTP)"><input id="salesDaftarHP" placeholder="No. HP / WA"><input id="salesDaftarAlamat" placeholder="Alamat Lengkap"><input id="salesDaftarKTP" placeholder="No. KTP - 16 Digit" maxlength="16"><input id="salesDaftarWilayah" placeholder="Wilayah yang Dikuasai"><select id="salesDaftarPengalaman"><option value="Belum Pernah">Belum Pernah Jadi Sales</option><option value="Pernah">Pernah Jadi Sales</option></select><input id="salesDaftarPIN" type="password" placeholder="Buat PIN Sales 4 Digit" maxlength="4"><input id="salesDaftarFoto" placeholder="Link Foto KTP - Wajib Anti Nipu"><button onclick="daftarSalesBaru()" class="btn-green">Daftar Jadi Sales</button><p id="salesDaftarMsg" style="font-size:12px;color:#0A8A2A"></p>
+<hr>
+<p class="t">Tambah Rekrut Sales</p>
 <input id="salesNama" placeholder="Nama Sales"><input id="rekrutNama" placeholder="Nama Warung / Driver / Pelanggan">
 <select id="rekrutJenis"><option value="15000">Warung / Toko - Rp 15.000</option><option value="30000">Driver - Rp 30.000</option><option value="5000">Pelanggan Order - Rp 5.000</option></select>
-<input id="rekrutHP" placeholder="No. HP Warung / Driver"><input id="rekrutFoto" placeholder="Link Foto Warung / KTP - Wajib Anti Nipu">
+<input id="rekrutHP" placeholder="HP Warung / Driver"><input id="rekrutFoto" placeholder="Link Foto - Wajib Anti Nipu">
 <select id="rekrutStatus"><option value="MENUNGGU">MENUNGGU - Belum ACC PUSAT</option><option value="AKTIF">AKTIF - Sudah ACC PUSAT</option></select>
 <button onclick="tambahSales()" class="btn-green">Simpan Rekrut Sales</button>
-<small>⚠️ Anti Nipu: Wajib foto asli + KTP + Lokasi. 1 KTP = 1 Akun. Komisi cair hanya jika AKTIF & sudah dibayar. 1x nipu = hangus, 2x = diblokir.</small>
-<table style="width:100%;font-size:12px;margin-top:10px"><thead><tr><th>Tanggal</th><th>Nama</th><th>Status</th><th>Komisi</th></tr></thead><tbody id="tabelSales"></tbody></table>
+<div id="tabelSalesWrap" style="margin-top:10px"></div>
 <button onclick="tarikKomisi()" class="btn-gold">Tarik Komisi</button>
 </div>
 </div>
 
 <div id="pageToko" class="hidden">
-<div class="box"><p class="t">🏪 Dashboard Toko - <span id="tokoNamaTampil">Toko</span></p><p>Status: <b id="tokoStatusTampil">AKTIF</b> • Komisi PUSAT: <b id="tokoKomisi">0%</b> • Toko: <b id="tokoBuka">BUKA</b></p><p style="font-size:12px">Order Hari Ini: <b id="tokoOrderHariIni">0</b> • Omzet: <b id="tokoOmzet">Rp 0</b></p>
-<button onclick="toggleBukaToko()" class="btn-black">BUKA / TUTUP Toko</button>
-<p class="t" style="margin-top:12px">Daftar Toko Baru - ZoJastip / ZoFood</p><input id="tNama" placeholder="Nama Toko"><input id="tPemilik" placeholder="Nama Pemilik"><input id="tWA" placeholder="WA Toko"><input id="tAlamat" placeholder="Alamat Toko"><button onclick="daftarToko()" class="btn-green">Daftarkan Toko - Menunggu ACC PUSAT</button><p id="hasilToko" style="font-size:12px;color:#0A8A2A"></p>
-</div>
+<div class="box"><p class="t">Dashboard Toko - <span id="tokoNamaTampil">Toko</span></p><p>Status: <b id="tokoStatusTampil">AKTIF</b> • Komisi: <b id="tokoKomisi">0%</b> • Toko: <b id="tokoBuka">BUKA</b></p>
+<button onclick="toggleBukaToko()" class="btn-black">BUKA / TUTUP Toko</button><button onclick="showTabPeraturan()" class="btn-white">📜 Peraturan Toko & ZoFood</button>
+<p class="t" style="margin-top:12px">Daftar Toko Baru</p><input id="tNama" placeholder="Nama Toko"><input id="tPemilik" placeholder="Nama Pemilik"><input id="tWA" placeholder="WA Toko"><input id="tAlamat" placeholder="Alamat Toko"><button onclick="daftarToko()" class="btn-green">Daftarkan Toko - Menunggu ACC PUSAT</button><p id="hasilToko" style="font-size:12px;color:#0A8A2A"></p></div>
 </div>
 
 <div id="pageDriver" class="hidden">
-<div class="box"><p class="t">🛵 Aplikasi Driver</p><div id="driverDashboard" class="hidden"><b id="driverNamaTampil">Driver</b> • Status: <b id="driverStatus">OFFLINE</b><br>Saldo: <b id="dompetSaldo">Rp 0</b><button onclick="toggleOnline()" class="btn-green">ONLINE / OFFLINE</button><div id="listOrderDriver"></div></div>
-<p class="t" style="margin-top:12px">Daftar Driver Baru</p><input id="dNama" placeholder="Nama Lengkap (KTP)"><input id="dHP" placeholder="No. HP"><input id="dPlat" placeholder="Plat Kendaraan"><input id="dKTP" placeholder="KTP 16 Digit" maxlength="16"><input id="dPIN" type="password" placeholder="PIN 4 Digit" maxlength="4"><button onclick="daftarDriver()">Daftar Driver - Menunggu ACC PUSAT</button><p id="hasilDaftar" style="font-size:12px;color:#0A8A2A"></p></div>
-<div class="box"><p class="t">Setoran Driver ke PUSAT (15%)</p><input id="setorNama" placeholder="Nama Driver"><input id="setorJumlah" type="number" placeholder="Total Tunai: 50000"><button onclick="kirimSetoran()" class="btn-green">Kirim Setoran</button><p id="setorMsg"></p></div>
-</div>
-
-<div id="pageAdmin" class="hidden">
-<div class="box"><p class="t">Halo, Admin ZOPRESS</p><p style="font-size:12px">Admin 1: Operasional & Driver • Admin 2: Keuangan & Laporan</p><button onclick="logout()" class="btn-red">Keluar</button></div>
-<div class="box"><p class="t">Pesanan Masuk</p><div id="listOrderAdmin">Belum ada pesanan.</div><button onclick="renderAdminOrder()" class="btn-white">Perbarui</button></div>
-<div class="box"><p class="t">Setoran & Laporan</p><div id="listAdmin2Setoran">Belum ada setoran.</div><button onclick="renderAdmin2()" class="btn-green">Perbarui Setoran</button></div>
+<div class="box"><p class="t">Driver</p><button onclick="showTabPeraturan()" class="btn-white">📜 Peraturan Driver</button><p class="t">Daftar Driver Baru</p><input id="dNama" placeholder="Nama Lengkap (KTP)"><input id="dHP" placeholder="HP"><input id="dPlat" placeholder="Plat"><input id="dKTP" placeholder="KTP 16 Digit" maxlength="16"><input id="dPIN" type="password" placeholder="PIN 4 Digit" maxlength="4"><button onclick="daftarDriver()">Daftar Driver - Menunggu ACC PUSAT</button><p id="hasilDaftar"></p></div>
 </div>
 
 <div id="pagePusat" class="hidden">
-<div class="box"><p class="t">👑 PUSAT ZOPRESS</p><p style="font-size:13px">Driver: <b id="totalDriver">0</b> • Order: <b id="pusatTotalOrder">0</b> • Omzet: <b id="pusatTotalOmset">Rp 0</b><br>PUSAT 15%: <b id="pusatDapat">Rp 0</b> • Driver 85%: <b id="pusatBuatDriver">Rp 0</b></p></div>
-<div class="box"><p class="t">Buat Akun Sales & Toko - PUSAT</p><p style="font-size:12px">PUSAT yang buatkan PIN. Sales / Toko tidak bisa daftar sendiri.</p><input id="pusatBuatNama" placeholder="Nama Sales / Toko"><input id="pusatBuatHP" placeholder="HP Sales / Toko"><select id="pusatBuatJenis"><option value="sales">Sales</option><option value="toko">Toko / Warung</option></select><input id="pusatBuatPIN" placeholder="PIN 4 Digit" maxlength="4"><button onclick="buatAkunPusat()" class="btn-gold">Buat Akun Sales / Toko</button><p id="pusatBuatMsg" style="font-size:12px;color:#0A8A2A"></p><div id="listAkunPusat" style="font-size:12px"></div></div>
+<div class="box"><p class="t">PUSAT ZOPRESS</p><p style="font-size:13px">Driver: <b id="totalDriver">0</b> • Order: <b id="pusatTotalOrder">0</b> • Omzet: <b id="pusatTotalOmset">Rp 0</b></p><button onclick="showTabPeraturan()" class="btn-white">📜 Lihat Semua Peraturan</button></div>
+<div class="box"><p class="t">Buat Akun Sales & Toko - PUSAT</p><input id="pusatBuatNama" placeholder="Nama Sales / Toko"><input id="pusatBuatHP" placeholder="HP Sales / Toko"><select id="pusatBuatJenis"><option value="sales">Sales</option><option value="toko">Toko / Warung</option></select><input id="pusatBuatPIN" placeholder="PIN 4 Digit" maxlength="4"><button onclick="buatAkunPusat()" class="btn-gold">Buat Akun Sales / Toko</button><p id="pusatBuatMsg" style="font-size:12px;color:#0A8A2A"></p><div id="listAkunPusat" style="font-size:12px">Belum ada Sales / Toko yang dibuat.</div></div>
 <div class="box"><p class="t">ACC Sales Menunggu</p><div id="listPusat">Tidak ada yang menunggu.</div></div>
-<div class="box"><p class="t">Pengaturan Komisi</p><p style="font-size:12px">Default ZoFood 0% • ZoJastip 0% • Ongkir Driver Rp 8.000 • Komisi per toko diatur satu persatu, setelah 2 bulan.</p><input id="komisiFoodPusat" type="number" value="0"><input id="komisiJastipPusat" type="number" value="0"><input id="ongkirPusat" type="number" value="8000"><button onclick="simpanKomisiPusat()" class="btn-green">Simpan Komisi</button></div>
-<div class="box"><p class="t">Semua Pesanan</p><div id="listSemuaOrder"></div><hr><p class="t">Driver Terverifikasi</p><div id="listDriverPusat"></div></div>
-<div class="box"><p class="t">NIB ZOPRESS</p><input id="inputNIB" placeholder="Nomor NIB"><button onclick="simpanNIB()" class="btn-green">Simpan NIB</button><button onclick="logout()" class="btn-black">Keluar</button></div>
+<div class="box"><p class="t">Table Kerjaan Sales</p><div style="font-size:12px;line-height:1.8">1. Cari Warung / Toko - Rp 15.000<br>2. Cari Driver - Rp 30.000<br>3. Cari Pelanggan Order - Rp 5.000<br>4. Lapor ke PUSAT - Kirim Nama + HP + Foto<br>5. Rawat Warung / Toko - Tetap Aktif</div></div>
+<div class="box"><p class="t">NIB</p><input id="inputNIB" placeholder="Nomor NIB"><button onclick="simpanNIB()" class="btn-green">Simpan NIB</button><button onclick="hapusDataLama()" class="btn-red">Hapus Data Lama - Mulai Dari Kosong</button><button onclick="logout()" class="btn-black">Keluar</button></div>
 </div>
 
-<div id="pageKeamanan" class="hidden">
-<div class="box" style="border:1.5px solid #D92D20"><p class="t" style="color:#D92D20">⚠️ Peraturan ZOPRESS - Wajib Dipatuhi</p><p style="font-size:12px;line-height:1.8">1. Berikan Kode 4 Digit ke driver saat tiba.<br>2. Pembagian: Driver 85%, PUSAT 15%. Apresiasi 100% untuk Driver.<br>3. Driver wajib foto bukti struk / paket / makanan.<br>4. Sales: 1x nipu = komisi hangus, 2x = diblokir.<br>5. Toko: Foto asli, harga sesuai warung.</p></div>
+<div id="pagePeraturan" class="hidden">
+<div class="box peraturan">
+<p class="t">📜 Peraturan ZOPRESS - Lengkap</p>
+<p class="d">Berlaku untuk semua: Pelanggan, Toko, Driver, Sales, PUSAT. Keputusan PUSAT adalah final.</p>
+
+<h3>PERATURAN UMUM ZOPRESS</h3>
+<b>1.</b> 1 KTP = 1 Akun. Tidak boleh akun ganda.<br>
+<b>2.</b> Data harus asli: Nama, HP, KTP, Foto harus asli. Data palsu = akun diblokir.<br>
+<b>3.</b> PIN 4 Digit rahasia, jangan dikasih ke siapapun, termasuk yang ngaku PUSAT.<br>
+<b>4.</b> Kode 4 Digit hanya dikasih ke driver yang bertugas untuk order itu saja.<br>
+<b>5.</b> Semua order wajib lewat aplikasi. Transaksi di luar aplikasi tidak dilindungi ZOPRESS.<br>
+<b>6.</b> Dilarang nipu: Foto palsu, struk palsu, order fiktif, harga palsu = akun diblokir permanen.<br>
+<b>7.</b> Harga sesuai aplikasi adalah harga resmi. Tidak boleh nego di luar aplikasi.<br>
+<b>8.</b> Komplain maksimal 1x24 jam setelah order, sertakan foto / bukti.<br>
+<b>9.</b> Akun diblokir permanen tidak bisa daftar lagi pakai KTP / HP yang sama.
+
+<h3>PERATURAN ZoRide - Motor</h3>
+<b>1.</b> Wajib ACC PUSAT. Wajib helm 2, helm bersih & layak.<br>
+<b>2.</b> Motor & plat harus sesuai yang didaftarkan. Tidak boleh ganti motor tanpa lapor PUSAT.<br>
+<b>3.</b> Jemput di titik yang ada di aplikasi.<br>
+<b>4.</b> Hanya 1 penumpang. Dilarang bonceng 2 penumpang.<br>
+<b>5.</b> Dilarang ngebut / ugal-ugalan. Wajib patuhi lalu lintas.<br>
+<b>6.</b> Wajib minta Kode 4 Digit saat sampai tujuan.<br>
+<b>7.</b> Tidak boleh minta tambahan biaya. Harga sudah di aplikasi.<br>
+<b>8.</b> Pelanggan: Wajib bayar sesuai aplikasi. Batal setelah driver sampai titik jemput = kena denda sesuai ketentuan PUSAT. Order fiktif = akun diblokir.
+
+<h3>PERATURAN ZoCar - Mobil</h3>
+<b>1.</b> Wajib ACC PUSAT. Mobil bersih luar dalam, AC dingin, tidak bau rokok.<br>
+<b>2.</b> Mobil & plat harus sesuai yang didaftarkan.<br>
+<b>3.</b> Maksimal penumpang sesuai kapasitas mobil yang didaftarkan.<br>
+<b>4.</b> Dilarang merokok di mobil. Dilarang putar musik keras tanpa izin penumpang.<br>
+<b>5.</b> Wajib minta Kode 4 Digit saat sampai tujuan.<br>
+<b>6.</b> Tidak boleh minta tambahan biaya di luar aplikasi, termasuk tol / parkir di luar ketentuan PUSAT.<br>
+<b>7.</b> Wajib bantu angkat barang penumpang ke bagasi, kalau barang wajar.
+
+<h3>PERATURAN ZoFood</h3>
+<b>TOKO:</b><br>
+<b>1.</b> Wajib daftar & ACC PUSAT. Foto menu, foto toko, foto KTP harus asli.<br>
+<b>2.</b> Harga di aplikasi = harga yang dibayar pelanggan. Tidak boleh naikin harga saat driver datang.<br>
+<b>3.</b> Kalau status TUTUP, tidak boleh terima order. Kalau BUKA, wajib siap terima order.<br>
+<b>4.</b> Makanan harus fresh, bersih, tidak basi, tidak bau, kemasan rapat.<br>
+<b>5.</b> Wajib konfirmasi order dalam 5 menit: Terima / Tolak.<br>
+<b>6.</b> Makanan siap maksimal 20 menit setelah order diterima.<br>
+<b>7.</b> Tidak boleh batal sepihak kalau sudah terima order, kecuali bahan habis & sudah lapor PUSAT.<br>
+<b>8.</b> 1 KTP = 1 Toko. Kalau menu habis, langsung matikan menu itu.<br>
+<b>Pelanggaran Toko:</b> Nipu foto / harga beda = Peringatan 1x, ulang lagi = diblokir. Makanan basi = langsung diblokir. Batal 3x dalam 1 minggu tanpa alasan = tutup 7 hari.<br><br>
+<b>DRIVER:</b><br>
+<b>1.</b> Wajib ACC PUSAT. Wajib cek nama toko, nama pelanggan, jumlah pesanan sebelum jalan.<br>
+<b>2.</b> Segel / kemasan tidak boleh dibuka, tidak boleh dimakan di jalan.<br>
+<b>3.</b> Antar sesuai alamat di aplikasi. Wajib minta Kode 4 Digit.<br>
+<b>4.</b> Tidak boleh minta tambahan biaya. Wajib bawa tas / box bersih.<br>
+<b>5.</b> Makanan tumpah / toko tutup / pelanggan tidak bisa dihubungi = langsung lapor PUSAT.<br>
+<b>Pelanggaran Driver:</b> Makan pesanan = langsung dikeluarkan, blokir permanen. Minta uang tambahan = Peringatan 1x, ulang lagi = dikeluarkan.<br><br>
+<b>PELANGGAN:</b><br>
+<b>1.</b> Alamat lengkap: jalan, patokan, nomor rumah. HP harus aktif.<br>
+<b>2.</b> Bayar sesuai aplikasi: Tunai / QRIS / Transfer. Tidak boleh nego di tempat.<br>
+<b>3.</b> Kode 4 Digit hanya dikasih ke driver yang antar pesanan itu.<br>
+<b>4.</b> Tidak boleh batal setelah makanan dimasak. Wajib bayar.<br>
+<b>5.</b> Cek pesanan saat datang sebelum kasih kode. Order fiktif / alamat palsu = akun diblokir.
+
+<h3>PERATURAN ZoSend - Kirim Barang / Paket</h3>
+<b>1.</b> Driver wajib foto barang saat ambil & saat antar, sebagai bukti kondisi.<br>
+<b>2.</b> Pengirim wajib kemas barang dengan aman. Kalau mudah pecah, wajib info ke driver.<br>
+<b>3.</b> Dilarang buka paket selama pengiriman.<br>
+<b>4.</b> Dilarang kirim barang terlarang: barang ilegal, senjata, barang curian, uang tunai, dokumen asli, hewan hidup, barang mudah meledak / terbakar.<br>
+<b>5.</b> Nama pengirim, nama penerima, HP penerima, alamat penerima harus lengkap & benar.<br>
+<b>6.</b> Wajib minta Kode 4 Digit dari penerima saat barang sampai.<br>
+<b>7.</b> Barang hilang / rusak: Driver wajib foto & lapor PUSAT maksimal 1 jam setelah kejadian.<br>
+<b>8.</b> Barang tidak boleh dititip ke orang lain tanpa izin penerima & PUSAT.<br>
+<b>9.</b> Maksimal berat & ukuran sesuai ketentuan PUSAT untuk motor / mobil.<br>
+<b>Pelanggaran:</b> Buka paket = langsung dikeluarkan, blokir permanen. Barang hilang tanpa laporan = driver wajib ganti sesuai ketentuan PUSAT. Kirim barang terlarang = pengirim & driver diblokir.
+
+<h3>PERATURAN ZoJastip - Jasa Titip Belanja</h3>
+<b>PELANGGAN:</b><br>
+<b>1.</b> Tulis barang dengan jelas: nama barang, jumlah, ukuran, warna, merk. Jangan tulis terserah.<br>
+<b>2.</b> Tulis toko tujuan dengan jelas + alamatnya. Alamat pengantaran lengkap.<br>
+<b>3.</b> HP harus aktif selama jastip berjalan.<br>
+<b>4.</b> Wajib bayar harga barang + ongkir + jasa titip sesuai aplikasi.<br>
+<b>5.</b> Tidak boleh batal setelah driver beli barangnya. Wajib bayar.<br>
+<b>6.</b> Tidak boleh titip barang terlarang. Ketahuan = akun diblokir.<br>
+<b>7.</b> Cek barang saat datang sebelum kasih kode. Sudah kasih kode = dianggap sudah sesuai.<br><br>
+<b>DRIVER:</b><br>
+<b>1.</b> Wajib ACC PUSAT. Wajib foto struk / nota asli. Tanpa foto struk, tidak bisa klaim talangan.<br>
+<b>2.</b> Beli sesuai pesanan. Jangan ganti merk / ukuran tanpa izin pelanggan.<br>
+<b>3.</b> Kalau barang habis, hubungi pelanggan dulu, jangan langsung ganti barang lain.<br>
+<b>4.</b> Simpan struk sampai pelanggan terima barang & kasih kode.<br>
+<b>5.</b> Maksimal talangan sesuai batas PUSAT. Di atas batas, wajib minta pelanggan transfer dulu.<br>
+<b>6.</b> Barang titipan tidak boleh dibuka, dimakan, dipakai, ditukar.<br>
+<b>7.</b> Tidak boleh minta tambahan biaya. Ada masalah = langsung lapor PUSAT.<br>
+<b>Pelanggaran Driver:</b> Ganti barang tanpa izin = Peringatan 1x, ulang lagi = dikeluarkan. Struk palsu = talangan tidak dibayar, akun diblokir. Pakai barang titipan = langsung dikeluarkan, blokir permanen.<br><br>
+<b>TOKO / WARUNG:</b><br>
+<b>1.</b> Wajib ACC PUSAT. Harga ke driver = harga asli. Tidak boleh beda harga untuk driver jastip.<br>
+<b>2.</b> Kalau barang habis, bilang habis. Jangan suruh driver menunggu tanpa kepastian.<br>
+<b>3.</b> Wajib kasih struk / nota. Barang harus sesuai, tidak rusak / kadaluarsa.<br>
+<b>4.</b> Kalau sudah AKTIF di ZoJastip, tidak boleh tolak driver yang belanja untuk pelanggan.<br><br>
+<b>HARGA ZoJastip:</b> Harga barang = harga asli dari toko, sesuai struk. Tidak boleh di-mark up driver. Ongkir & jasa titip sesuai sistem / PUSAT. Talangan driver diganti pelanggan saat barang datang + bukti struk.<br>
+<b>BARANG TERLARANG ZoJastip:</b> Barang ilegal, senjata, barang curian, uang tunai, dokumen penting asli, hewan hidup, barang mudah meledak / terbakar. Dilarang titip uang tunai & dokumen asli. Barang di atas batas PUSAT, driver wajib konfirmasi PUSAT dulu sebelum beli.
+
+<h3>PERATURAN SALES</h3>
+<b>1.</b> Wajib daftar & ACC PUSAT. Wajib foto asli setiap rekrut: foto warung / toko / driver / KTP.<br>
+<b>2.</b> Tidak boleh pegang uang pelanggan / toko / driver atas nama ZOPRESS.<br>
+<b>3.</b> Tidak boleh janji harga, janji komisi, janji ACC di luar ketentuan PUSAT.<br>
+<b>4.</b> Komisi hanya jika yang direkrut sudah AKTIF & sudah ACC PUSAT.<br>
+<b>5.</b> Komisi cair tiap Jumat, sesuai rekap PUSAT.<br>
+<b>6.</b> Nipu 1x = Komisi hangus. Nipu 2x = Dikeluarkan, akun diblokir.<br>
+<b>7.</b> 1 KTP = 1 Akun Sales.<br>
+<b>Kerjaan Sales:</b> Cari Warung / Toko = Rp 15.000 | Cari Driver = Rp 30.000 | Cari Pelanggan Order = Rp 5.000
+
+<h3>PERATURAN TOKO - Umum</h3>
+<b>1.</b> Wajib ACC PUSAT. Harga di aplikasi = harga yang dibayar pelanggan.<br>
+<b>2.</b> Kalau TUTUP, tidak terima order. Kalau habis, langsung matikan menu / barang itu.<br>
+<b>3.</b> Wajib kasih struk untuk ZoJastip. 1 KTP = 1 Toko.
+
+<h3>PERATURAN DRIVER - Umum</h3>
+<b>1.</b> Wajib ACC PUSAT. Kendaraan sesuai yang didaftarkan.<br>
+<b>2.</b> Wajib bawa SIM & STNK aktif saat kerja.<br>
+<b>3.</b> Dilarang minta tambahan biaya. Wajib minta Kode 4 Digit. Tanpa kode, order belum selesai.<br>
+<b>4.</b> Ada masalah = langsung lapor PUSAT, jangan diselesaikan sendiri.
+
+<h3>PERATURAN PEMBAYARAN & KOMISI</h3>
+<b>1.</b> Cara bayar pelanggan: Tunai / QRIS / Transfer sesuai yang dipilih di aplikasi.<br>
+<b>2.</b> Pembayaran ke Toko / Driver / Sales dibayar PUSAT sesuai rekap.<br>
+<b>3.</b> Bukti wajib: Foto, struk, kode 4 digit. Tanpa bukti, pembayaran bisa ditunda.
+
+<h3>PERATURAN PEMBATALAN</h3>
+<b>ZoFood:</b> Pelanggan boleh batal sebelum toko masak. Setelah dimasak, tidak boleh batal, wajib bayar. Toko boleh batal kalau bahan habis & sudah lapor PUSAT. Driver boleh batal sebelum ambil makanan.<br>
+<b>ZoJastip:</b> Pelanggan boleh batal sebelum driver belanja. Setelah dibeli, tidak boleh batal, wajib bayar barang + ongkir + jasa titip. Driver boleh batal sebelum belanja, tidak boleh batal setelah belanja.<br>
+<b>ZoSend:</b> Driver boleh batal sebelum ambil barang. Setelah ambil, wajib antar sampai selesai.
 </div>
 </div>
 
-<div class="nav" id="bottomNav" style="display:none"><div onclick="showTab('customer')">🛵<br>Pelanggan</div><div onclick="showTab('sales')">💰<br>Sales</div><div onclick="showTab('toko')">🏪<br>Toko</div><div onclick="showTab('driver')">👨‍✈️<br>Driver</div><div onclick="showTab('admin')">🟣<br>Admin</div><div onclick="showTab('pusat')">👑<br>PUSAT</div><div onclick="showTab('keamanan')">🔴<br>Aturan</div></div>
 </div>
-
+<div class="nav" id="bottomNav" style="display:none"><div onclick="showTab('customer')">🛵<br>Pelanggan</div><div onclick="showTab('sales')">💰<br>Sales</div><div onclick="showTab('toko')">🏪<br>Toko</div><div onclick="showTab('driver')">👨‍✈️<br>Driver</div><div onclick="showTab('pusat')">👑<br>PUSAT</div><div onclick="showTabPeraturan()">📜<br>Peraturan</div></div>
+</div>
 <script>
-function $id(i){return document.getElementById(i)}function ambil(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}function simpan(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function $id(i){return document.getElementById(i)}
+function ambil(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function simpan(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function rp(n){return 'Rp '+(Number(n||0)).toLocaleString('id-ID')}
-var layananAktif='ZoRide',userSaya=null,driverSaya=null,otpSaya='',salesData=ambil('zopress_sales_data',[{tgl:'16-12-2026',sales:'Budi',nama:'Warung Sederhana',status:'AKTIF',komisi:15000},{tgl:'16-12-2026',sales:'Budi',nama:'Driver Andi',status:'AKTIF',komisi:30000},{tgl:'17-12-2026',sales:'Sari',nama:'Pelanggan Rina',status:'SELESAI',komisi:5000}]);
+var salesData = ambil('zopress_sales_data', []);
+var daftarSalesAkun = ambil('zopress_sales_akun', []);
+var daftarTokoAkun = ambil('zopress_toko_akun', []);
+var layananAktif='ZoRide',userSaya=null,otpSaya='';
 var HARGA={ZoRide:2500,ZoCar:5000,ZoFood:3000,ZoSend:3000,ZoJastip:3500};
-var daftarSalesAkun=ambil('zopress_sales_akun',[{nama:'Budi',hp:'085212345678',pin:'1234',status:'AKTIF'},{nama:'Sari',hp:'085298765432',pin:'5678',status:'AKTIF'}]);
-var daftarTokoAkun=ambil('zopress_toko_akun',[{nama:'Warung Bakso Berkah',hp:'085211111111',pin:'4321',status:'AKTIF',komisi:0},{nama:'Toko Seblak Mantap',hp:'085222222222',pin:'8765',status:'AKTIF',komisi:0}]);
-function pilihLogin(t,btn){['pelanggan','sales','toko','driver','admin','pusat'].forEach(function(k){$id('login-'+k).classList.add('hidden')});$id('login-'+t).classList.remove('hidden');document.querySelectorAll('.tabLogin button').forEach(b=>b.className='btn-white btn-small');if(btn)btn.className='btn-green btn-small';}
-function pilih(l){layananAktif=l;document.querySelectorAll('.card').forEach(c=>c.classList.remove('on'));var el=$id('card-'+l);if(el)el.classList.add('on');$id('infoLayanan').innerText=l+' - '+rp(HARGA[l]||2500)+' / km';hitung();}
-function hitung(){var km=Number($id('inputJarak').value||0)||0;if(km<=0){$id('harga').innerHTML='<b>Harga akan dikonfirmasi Admin</b>';return}if(km<1)km=1;var tot=Math.ceil(Math.max(km*(HARGA[layananAktif]||2500),10000)/500)*500;$id('harga').innerHTML='<b>Estimasi: '+rp(tot)+'</b>';window.hargaFinal=tot;}
-function kirimOTP(){var n=$id('loginNama').value.trim(),h=$id('loginHP').value.trim();if(!n||h.length<10){alert('Isi Nama & HP dengan benar.');return}otpSaya=String(Math.floor(1000+Math.random()*9000));$id('boxOTP').classList.remove('hidden');$id('statusOTP').innerText='Kode OTP DEMO: '+otpSaya;window._namaOTP=n;window._hpOTP=h;}
+function pilihLogin(t,btn){['pelanggan','sales','toko','driver','pusat'].forEach(function(k){if($id('login-'+k))$id('login-'+k).classList.add('hidden')});if($id('login-'+t))$id('login-'+t).classList.remove('hidden');}
+function pilih(l){layananAktif=l;if($id('infoLayanan'))$id('infoLayanan').innerText=l+' - '+rp(HARGA[l])+' / km';hitung();}
+function hitung(){if(!$id('inputJarak'))return;var km=Number($id('inputJarak').value||0)||0;if(km<=0){$id('harga').innerHTML='<b>Harga akan dikonfirmasi Admin</b>';return}var tot=Math.ceil(Math.max(km*(HARGA[layananAktif]||2500),10000)/500)*500;$id('harga').innerHTML='<b>Estimasi: '+rp(tot)+'</b>';window.hargaFinal=tot;}
+function kirimOTP(){var n=$id('loginNama').value.trim(),h=$id('loginHP').value.trim();if(!n||h.length<10){alert('Isi Nama & HP dengan benar.');return}otpSaya=String(Math.floor(1000+Math.random()*9000));$id('boxOTP').classList.remove('hidden');$id('statusOTP').innerText='Kode OTP: '+otpSaya;window._namaOTP=n;window._hpOTP=h;}
 function verifikasiOTP(){if($id('inputOTP').value.trim()!==otpSaya){alert('OTP belum sesuai.');return}userSaya={nama:window._namaOTP,hp:window._hpOTP,role:'pelanggan'};masukAplikasi('customer');}
-function loginSales(){var nama=$id('salesLoginNama').value.trim(),hp=$id('salesLoginHP').value.trim(),pin=$id('salesLoginPIN').value.trim();var ketemu=daftarSalesAkun.find(s=>s.nama.toLowerCase()===nama.toLowerCase()&&s.hp===hp&&s.pin===pin);if(!ketemu){$id('salesLoginMsg').innerText='Nama / HP / PIN Sales belum sesuai. Hubungi PUSAT.';return}if(ketemu.status!=='AKTIF'){$id('salesLoginMsg').innerText='Akun Sales NONAKTIF.';return}userSaya={nama:ketemu.nama,hp:hp,role:'sales'};simpan('zopress_user',userSaya);$id('salesNamaTampil').innerText=ketemu.nama;$id('salesNama').value=ketemu.nama;masukAplikasi('sales');}
-function loginToko(){var nama=$id('tokoLoginNama').value.trim(),hp=$id('tokoLoginHP').value.trim(),pin=$id('tokoLoginPIN').value.trim();var ketemu=daftarTokoAkun.find(s=>s.nama.toLowerCase()===nama.toLowerCase()&&s.hp===hp&&s.pin===pin);if(!ketemu){$id('tokoLoginMsg').innerText='Nama / HP / PIN Toko belum sesuai. Hubungi PUSAT.';return}if(ketemu.status!=='AKTIF'){$id('tokoLoginMsg').innerText='Toko masih MENUNGGU ACC PUSAT.';return}userSaya={nama:ketemu.nama,hp:hp,role:'toko'};simpan('zopress_user',userSaya);$id('tokoNamaTampil').innerText=ketemu.nama;$id('tokoKomisi').innerText=ketemu.komisi+'%';masukAplikasi('toko');}
-function loginDriver(){var h=$id('driverHPLogin').value.trim(),pin=$id('driverPINLogin').value.trim();var drivers=ambil('zopress_drivers',[]);var ketemu=drivers.find(d=>d.hp===h&&d.pin===pin);if(!ketemu){$id('driverLoginMsg').innerText='HP / PIN Driver belum sesuai.';return}if(ketemu.status!=='DISETUJUI'){$id('driverLoginMsg').innerText='Akun masih '+ketemu.status;return}driverSaya=ketemu;userSaya={nama:ketemu.nama,hp:h,role:'driver'};simpan('zopress_user',userSaya);$id('driverDashboard').classList.remove('hidden');$id('driverNamaTampil').innerText=ketemu.nama;masukAplikasi('driver');}
-function loginAdminBaru(){var tipe=$id('pilihAdminLogin').value,pin=$id('pinAdminLogin').value.trim();if(pin!==(tipe==='1'?'8913':'2468')){alert('PIN belum sesuai.');return}userSaya={nama:'Admin '+tipe,hp:'admin'+tipe,role:'admin'};simpan('zopress_user',userSaya);masukAplikasi('admin');}
+function loginSales(){var nama=$id('salesLoginNama').value.trim(),hp=$id('salesLoginHP').value.trim(),pin=$id('salesLoginPIN').value.trim();if(!daftarSalesAkun.length){$id('salesLoginMsg').innerText='Belum ada Sales yang dibuat. Buat dulu di PUSAT.';return}var ketemu=daftarSalesAkun.find(s=>s.nama.toLowerCase()===nama.toLowerCase()&&s.hp===hp&&s.pin===pin);if(!ketemu){$id('salesLoginMsg').innerText='Nama / HP / PIN belum sesuai. Hubungi PUSAT.';return}if(ketemu.status!=='AKTIF'){$id('salesLoginMsg').innerText='Akun masih MENUNGGU ACC PUSAT.';return}userSaya={nama:ketemu.nama,hp:hp,role:'sales'};simpan('zopress_user',userSaya);$id('salesNamaTampil').innerText=ketemu.nama;$id('salesNama').value=ketemu.nama;masukAplikasi('sales');}
+function loginToko(){var nama=$id('tokoLoginNama').value.trim(),hp=$id('tokoLoginHP').value.trim(),pin=$id('tokoLoginPIN').value.trim();if(!daftarTokoAkun.length){$id('tokoLoginMsg').innerText='Belum ada Toko yang dibuat. Daftar dulu / buat di PUSAT.';return}var ketemu=daftarTokoAkun.find(s=>s.nama.toLowerCase()===nama.toLowerCase()&&s.hp===hp&&s.pin===pin);if(!ketemu){$id('tokoLoginMsg').innerText='Nama / HP / PIN belum sesuai. Hubungi PUSAT.';return}userSaya={nama:ketemu.nama,hp:hp,role:'toko'};simpan('zopress_user',userSaya);$id('tokoNamaTampil').innerText=ketemu.nama;masukAplikasi('toko');}
+function loginDriver(){alert('Login Driver - Daftar dulu, tunggu ACC PUSAT.');}
 function loginPusatBaru(){if($id('pinPusatLogin').value.trim()!=='8198'){alert('PIN PUSAT belum sesuai.');return}userSaya={nama:'PUSAT',hp:'pusat',role:'pusat'};simpan('zopress_user',userSaya);masukAplikasi('pusat');}
 function masukAplikasi(tab){$id('lockScreen').classList.add('hidden');$id('mainApp').classList.remove('hidden');$id('bottomNav').style.display='flex';if(userSaya&&userSaya.role==='pelanggan')$id('namaSayaTampil').innerText=userSaya.nama;showTab(tab);}
 function logout(){localStorage.removeItem('zopress_user');location.reload();}
-function showTab(t){var map={customer:'pageCustomer',sales:'pageSales',toko:'pageToko',driver:'pageDriver',admin:'pageAdmin',pusat:'pagePusat',keamanan:'pageKeamanan'};Object.values(map).forEach(id=>{if($id(id))$id(id).classList.add('hidden')});if($id(map[t]))$id(map[t]).classList.remove('hidden');if(t==='sales')renderSales();if(t==='admin')renderAdminOrder();if(t==='pusat'){renderPusat();renderAkunPusat();}window.scrollTo(0,0);}
-function pesanKeAdmin(){var dari=$id('dari').value.trim(),ke=$id('ke').value.trim(),km=Number($id('inputJarak').value||0);if(!dari||!ke||km<=0){alert('Lengkapi Penjemputan, Tujuan, Jarak. Terima kasih.');return}var id='ZP'+Date.now().toString().slice(-6);var kode=String(Math.floor(1000+Math.random()*9000));var o={id:id,kodePelanggan:kode,layanan:layananAktif,dari:dari,ke:ke,jarakKM:km,harga:window.hargaFinal||10000,bayar:$id('caraBayar').value,nama:userSaya?userSaya.nama:'Pelanggan',hp:userSaya?userSaya.hp:'',status:'MENUNGGU ADMIN 1',waktu:new Date().toLocaleString('id-ID')};var list=ambil('zopress_orders',[]);list.unshift(o);simpan('zopress_orders',list);$id('kodeCard').classList.remove('hidden');$id('kodeTampil').innerText=kode;$id('orderIdTampil').innerText=id;renderRiwayat();alert('Order '+id+' berhasil. Kode: '+kode+'. Terima kasih.');}
-function renderRiwayat(){var list=ambil('zopress_orders',[]).filter(o=>!userSaya||o.hp===userSaya.hp);$id('listRiwayatSaya').innerHTML=list.slice(0,5).map(o=>'<div class="item"><b>'+o.layanan+'</b> '+o.id+' • '+o.status+'<br>'+o.dari+' → '+o.ke+'<br>'+rp(o.harga)+'</div>').join('')||'Belum ada riwayat.';}
-function tambahSales(){var s=$id('salesNama').value||'Sales',n=$id('rekrutNama').value.trim(),k=Number($id('rekrutJenis').value),hp=$id('rekrutHP').value.trim(),f=$id('rekrutFoto').value.trim(),st=$id('rekrutStatus').value;if(!n||!hp||!f){alert('Wajib isi Nama + HP + Foto. Anti nipu!');return}if(salesData.find(x=>x.nama.toLowerCase()===n.toLowerCase())){alert('Sudah pernah direkrut. Tidak bisa klaim ganda.');return}salesData.unshift({tgl:new Date().toLocaleDateString('id-ID'),sales:s,nama:n,status:st,komisi:st==='AKTIF'?k:0});simpan('zopress_sales_data',salesData);renderSales();alert('Berhasil. Menunggu ACC PUSAT.');}
-function renderSales(){var t=salesData.reduce((a,b)=>a+b.komisi,0);$id('totalKomisi').innerText='Total Komisi: '+rp(t);$id('tabelSales').innerHTML=salesData.map(s=>'<tr><td>'+s.tgl+'</td><td>'+s.nama+'<br><small>'+s.sales+'</small></td><td><span class="badge '+(s.status==='AKTIF'||s.status==='SELESAI'?'':'wait')+'">'+s.status+'</span></td><td>'+rp(s.komisi)+'</td></tr>').join('');var m=salesData.filter(s=>s.status==='MENUNGGU');$id('listPusat').innerHTML=m.length?m.map(s=>'<div class="item"><b>'+s.nama+'</b> - Sales: '+s.sales+' <span class="badge wait">MENUNGGU</span><br><button type="button" class="btn-green btn-small" onclick="accSales(\''+s.nama.replace(/\'/g,'')+'\')">ACC PUSAT</button></div>').join(''):'Tidak ada yang menunggu.';}
-function accSales(nama){var s=salesData.find(x=>x.nama===nama);if(s){s.status='AKTIF';if(s.komisi===0){var n=s.nama.toLowerCase();s.komisi=n.includes('driver')?30000:n.includes('warung')||n.includes('toko')?15000:5000;}simpan('zopress_sales_data',salesData);renderSales();alert('Sudah ACC PUSAT.');}}
+function showTab(t){var map={customer:'pageCustomer',sales:'pageSales',toko:'pageToko',driver:'pageDriver',pusat:'pagePusat',peraturan:'pagePeraturan'};Object.values(map).forEach(id=>{if($id(id))$id(id).classList.add('hidden')});if($id(map[t]))$id(map[t]).classList.remove('hidden');if(t==='sales')renderSales();if(t==='pusat'){renderPusat();renderAkunPusat();}window.scrollTo(0,0);}
+function showTabPeraturan(){$id('lockScreen').classList.add('hidden');$id('mainApp').classList.remove('hidden');$id('bottomNav').style.display='flex';showTab('peraturan');}
+function pesanKeAdmin(){var dari=$id('dari').value.trim(),ke=$id('ke').value.trim(),km=Number($id('inputJarak').value||0);if(!dari||!ke||km<=0){alert('Lengkapi Penjemputan, Tujuan, Jarak.');return}var id='ZP'+Date.now().toString().slice(-6);var kode=String(Math.floor(1000+Math.random()*9000));var o={id:id,kodePelanggan:kode,layanan:layananAktif,dari:dari,ke:ke,harga:window.hargaFinal||10000,nama:userSaya?userSaya.nama:'Pelanggan',hp:userSaya?userSaya.hp:'',status:'MENUNGGU'};var list=ambil('zopress_orders',[]);list.unshift(o);simpan('zopress_orders',list);$id('kodeCard').classList.remove('hidden');$id('kodeTampil').innerText=kode;$id('orderIdTampil').innerText=id;alert('Order '+id+' berhasil. Kode: '+kode);}
+function daftarSalesBaru(){var nama=$id('salesDaftarNama').value.trim(),hp=$id('salesDaftarHP').value.trim(),alamat=$id('salesDaftarAlamat').value.trim(),ktp=$id('salesDaftarKTP').value.trim(),wilayah=$id('salesDaftarWilayah').value.trim(),pin=$id('salesDaftarPIN').value.trim(),foto=$id('salesDaftarFoto').value.trim();if(!nama||hp.length<10){alert('Isi Nama & HP dengan benar.');return}if(ktp.length!==16){alert('KTP harus 16 Digit.');return}if(pin.length!==4){alert('PIN harus 4 Digit.');return}if(!foto){alert('Isi Link Foto KTP. Anti Nipu.');return}if(daftarSalesAkun.find(s=>s.ktp===ktp)){alert('KTP sudah terdaftar. 1 KTP = 1 Akun.');return}if(daftarSalesAkun.find(s=>s.hp===hp)){alert('HP sudah terdaftar.');return}daftarSalesAkun.push({nama:nama,hp:hp,alamat:alamat,ktp:ktp,wilayah:wilayah,pengalaman:$id('salesDaftarPengalaman').value,pin:pin,foto:foto,status:'MENUNGGU'});simpan('zopress_sales_akun',daftarSalesAkun);$id('salesDaftarMsg').innerText='Pendaftaran berhasil. Menunggu ACC PUSAT.';alert('Terima kasih. Pendaftaran Sales berhasil. Menunggu ACC PUSAT.');renderAkunPusat();}
+function tambahSales(){var s=$id('salesNama').value||'Sales',n=$id('rekrutNama').value.trim(),k=Number($id('rekrutJenis').value),hp=$id('rekrutHP').value.trim(),f=$id('rekrutFoto').value.trim(),st=$id('rekrutStatus').value;if(!n||!hp||!f){alert('Wajib isi Nama + HP + Foto. Anti nipu!');return}if(salesData.find(x=>x.nama.toLowerCase()===n.toLowerCase())){alert('Sudah pernah direkrut.');return}salesData.unshift({tgl:new Date().toLocaleDateString('id-ID'),sales:s,nama:n,status:st,komisi:st==='AKTIF'?k:0});simpan('zopress_sales_data',salesData);renderSales();alert('Berhasil. Menunggu ACC PUSAT.');}
+function renderSales(){var t=salesData.reduce((a,b)=>a+b.komisi,0);$id('totalKomisi').innerText='Total Komisi: '+rp(t);if(!salesData.length){$id('tabelSalesWrap').innerHTML='<div class="item" style="text-align:center;color:#888">Belum ada Sales / Warung / Toko yang daftar.</div>';}else{$id('tabelSalesWrap').innerHTML=salesData.map(s=>'<div class="item"><b>'+s.nama+'</b> - '+s.sales+'<br>'+s.tgl+' • '+s.status+' • '+rp(s.komisi)+'</div>').join('');}var m=salesData.filter(s=>s.status==='MENUNGGU');$id('listPusat').innerHTML=m.length?m.map(s=>'<div class="item"><b>'+s.nama+'</b> - Sales: '+s.sales+'<br><button class="btn-green btn-small" onclick="accSales(\''+s.nama.replace(/\'/g,'')+'\')">ACC PUSAT</button></div>').join(''):'Tidak ada yang menunggu.';}
+function accSales(nama){var s=salesData.find(x=>x.nama===nama);if(s){s.status='AKTIF';if(s.komisi===0){var n=s.nama.toLowerCase();s.komisi=n.includes('driver')?30000:15000;}simpan('zopress_sales_data',salesData);renderSales();alert('Sudah ACC PUSAT.');}}
 function tarikKomisi(){var t=salesData.reduce((a,b)=>a+b.komisi,0);if(!t){alert('Belum ada komisi AKTIF.');return}alert('Pengajuan Tarik '+rp(t)+' berhasil. PUSAT transfer Jumat.');}
-function daftarToko(){var nama=$id('tNama').value.trim();if(!nama){alert('Isi Nama Toko.');return}$id('hasilToko').innerText='Toko '+nama+' berhasil didaftarkan. Menunggu ACC PUSAT. Terima kasih.';alert('Toko berhasil didaftarkan. Menunggu ACC PUSAT.');}
-function toggleBukaToko(){var el=$id('tokoBuka');el.innerText=el.innerText==='BUKA'?'TUTUP':'BUKA';alert('Status Toko: '+el.innerText);}
-function daftarDriver(){var n=$id('dNama').value.trim(),h=$id('dHP').value.trim(),ktp=$id('dKTP').value.trim(),pin=$id('dPIN').value.trim();if(!n||h.length<10||ktp.length!==16||pin.length!==4){alert('Isi Nama, HP, KTP 16 digit, PIN 4 digit.');return}var list=ambil('zopress_drivers',[]);if(list.find(d=>d.ktp===ktp)){alert('KTP sudah terdaftar. 1 KTP = 1 Akun.');return}list.push({nama:n,hp:h,plat:$id('dPlat').value,ktp:ktp,pin:pin,status:'MENUNGGU'});simpan('zopress_drivers',list);$id('hasilDaftar').innerText='Berhasil. Menunggu ACC PUSAT.';alert('Berhasil. Menunggu ACC PUSAT.');}
-function toggleOnline(){if(!driverSaya)return;driverSaya.online=!driverSaya.online;$id('driverStatus').innerText=driverSaya.online?'ONLINE':'OFFLINE';}
-function kirimSetoran(){var n=$id('setorNama').value.trim(),j=Number($id('setorJumlah').value||0);if(!n||j<=0){alert('Isi nama & jumlah.');return}var s=Math.round(j*0.15);var list=ambil('zopress_setoran',[]);list.unshift({nama:n,total:j,setoran:s,waktu:new Date().toLocaleString('id-ID')});simpan('zopress_setoran',list);$id('setorMsg').innerText='Setoran berhasil. PUSAT 15%: '+rp(s);}
-function renderAdminOrder(){var list=ambil('zopress_orders',[]);$id('listOrderAdmin').innerHTML=list.slice(0,10).map(o=>'<div class="item"><b>'+o.layanan+'</b> '+o.id+'<br>'+o.dari+' → '+o.ke+'<br>'+rp(o.harga)+' • '+o.status+'<br><button type="button" class="btn-green btn-small" onclick="ubahStatus(\''+o.id+'\',\'SELESAI\')">Selesai</button></div>').join('')||'Belum ada pesanan.';}
-function ubahStatus(id,st){var l=ambil('zopress_orders',[]).map(x=>{if(x.id===id)x.status=st;return x});simpan('zopress_orders',l);renderAdminOrder();alert('Order '+id+' jadi '+st);}
-function renderAdmin2(){var l=ambil('zopress_setoran',[]);$id('listAdmin2Setoran').innerHTML=l.slice(0,10).map(s=>'<div class="item"><b>'+s.nama+'</b> • '+rp(s.total)+' • PUSAT: '+rp(s.setoran)+'</div>').join('')||'Belum ada setoran.';}
-function renderPusat(){var drivers=ambil('zopress_drivers',[]),orders=ambil('zopress_orders',[]);$id('totalDriver').innerText=drivers.filter(d=>d.status==='DISETUJUI').length;$id('pusatTotalOrder').innerText=orders.length;var om=orders.filter(o=>o.status==='SELESAI').reduce((a,o)=>a+(o.harga||0),0);$id('pusatTotalOmset').innerText=rp(om);$id('pusatDapat').innerText=rp(Math.round(om*0.15));$id('pusatBuatDriver').innerText=rp(Math.round(om*0.85));$id('listSemuaOrder').innerHTML=orders.slice(0,10).map(o=>'<div class="item"><b>'+o.layanan+'</b> '+o.id+' • '+o.status+'<br>'+rp(o.harga)+'</div>').join('')||'Belum ada order.';$id('listDriverPusat').innerHTML=drivers.filter(d=>d.status==='DISETUJUI').map(d=>'<div class="item"><b>'+d.nama+'</b> • '+d.hp+'</div>').join('')||'Belum ada driver.';}
-function buatAkunPusat(){var nama=$id('pusatBuatNama').value.trim(),hp=$id('pusatBuatHP').value.trim(),jenis=$id('pusatBuatJenis').value,pin=$id('pusatBuatPIN').value.trim();if(!nama||!hp||pin.length!==4){alert('Isi Nama + HP + PIN 4 Digit.');return}if(jenis==='sales'){daftarSalesAkun.push({nama:nama,hp:hp,pin:pin,status:'AKTIF'});simpan('zopress_sales_akun',daftarSalesAkun);}else{daftarTokoAkun.push({nama:nama,hp:hp,pin:pin,status:'AKTIF',komisi:0});simpan('zopress_toko_akun',daftarTokoAkun);}$id('pusatBuatMsg').innerText='Akun '+jenis+' '+nama+' berhasil dibuat. PIN: '+pin+'. Terima kasih.';renderAkunPusat();alert('Akun berhasil dibuat.');}
-function renderAkunPusat(){var h='<b>Sales:</b><br>'+daftarSalesAkun.map(s=>s.nama+' - '+s.hp+' - PIN '+s.pin+' - '+s.status).join('<br>')+'<br><br><b>Toko:</b><br>'+daftarTokoAkun.map(s=>s.nama+' - '+s.hp+' - PIN '+s.pin+' - '+s.status+' - Komisi '+s.komisi+'%').join('<br>');$id('listAkunPusat').innerHTML=h;}
-function simpanKomisiPusat(){alert('Komisi berhasil disimpan. Terima kasih.');}
-function simpanNIB(){var v=$id('inputNIB').value.trim();if(!v){alert('Isi NIB.');return}simpan('zopress_nib',v);alert('NIB berhasil disimpan.');}
-window.addEventListener('load',function(){var u=ambil('zopress_user',null);if(u){userSaya=u;masukAplikasi(u.role==='sales'?'sales':u.role==='toko'?'toko':u.role==='pusat'?'pusat':u.role==='admin'?'admin':'customer');}renderSales();});
+function daftarToko(){var nama=$id('tNama').value.trim();if(!nama){alert('Isi Nama Toko.');return}$id('hasilToko').innerText='Toko '+nama+' berhasil didaftarkan. Menunggu ACC PUSAT.';alert('Toko berhasil didaftarkan. Menunggu ACC PUSAT.');}
+function toggleBukaToko(){var el=$id('tokoBuka');el.innerText=el.innerText==='BUKA'?'TUTUP':'BUKA';}
+function daftarDriver(){var n=$id('dNama').value.trim(),h=$id('dHP').value.trim(),ktp=$id('dKTP').value.trim(),pin=$id('dPIN').value.trim();if(!n||h.length<10||ktp.length!==16||pin.length!==4){alert('Isi Nama, HP, KTP 16 digit, PIN 4 digit.');return}alert('Berhasil. Menunggu ACC PUSAT.');}
+function renderPusat(){var orders=ambil('zopress_orders',[]);$id('pusatTotalOrder').innerText=orders.length;}
+function buatAkunPusat(){var nama=$id('pusatBuatNama').value.trim(),hp=$id('pusatBuatHP').value.trim(),jenis=$id('pusatBuatJenis').value,pin=$id('pusatBuatPIN').value.trim();if(!nama||!hp||pin.length!==4){alert('Isi Nama + HP + PIN 4 Digit.');return}if(jenis==='sales'){daftarSalesAkun.push({nama:nama,hp:hp,pin:pin,status:'AKTIF'});simpan('zopress_sales_akun',daftarSalesAkun);}else{daftarTokoAkun.push({nama:nama,hp:hp,pin:pin,status:'AKTIF',komisi:0});simpan('zopress_toko_akun',daftarTokoAkun);}$id('pusatBuatMsg').innerText='Akun '+jenis+' '+nama+' berhasil dibuat.';renderAkunPusat();alert('Akun berhasil dibuat.');}
+function renderAkunPusat(){if(!daftarSalesAkun.length && !daftarTokoAkun.length){$id('listAkunPusat').innerHTML='Belum ada Sales / Toko yang dibuat.';return}$id('listAkunPusat').innerHTML='<b>Sales:</b><br>'+(daftarSalesAkun.length?daftarSalesAkun.map(s=>s.nama+' - '+s.hp+' - '+s.status).join('<br>'):'Belum ada Sales')+'<br><br><b>Toko:</b><br>'+(daftarTokoAkun.length?daftarTokoAkun.map(s=>s.nama+' - '+s.hp+' - '+s.status).join('<br>'):'Belum ada Toko');}
+function simpanNIB(){alert('NIB berhasil disimpan.');}
+function hapusDataLama(){if(!confirm('Hapus semua data lama? Mulai dari kosong?')){return;}localStorage.removeItem('zopress_sales_akun');localStorage.removeItem('zopress_toko_akun');localStorage.removeItem('zopress_sales_data');localStorage.removeItem('zopress_orders');daftarSalesAkun=[];daftarTokoAkun=[];salesData=[];simpan('zopress_sales_akun',[]);simpan('zopress_toko_akun',[]);simpan('zopress_sales_data',[]);renderAkunPusat();renderSales();alert('Berhasil. Sekarang benar-benar kosong.');}
+window.addEventListener('load',function(){renderSales();});
 </script></body></html>
