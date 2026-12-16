@@ -33,47 +33,19 @@ button{width:100%;padding:12px;margin:7px 0;border:none;border-radius:12px;backg
 <button type="button" class="btn-white btn-small" onclick="pilihLogin('admin',this)">Admin</button>
 <button type="button" class="btn-white btn-small" onclick="pilihLogin('pusat',this)">PUSAT</button>
 </div>
-
-<div id="login-pelanggan">
-<input id="loginNama" placeholder="Nama Lengkap"><input id="loginHP" placeholder="Nomor HP / WA : 0852xxxx"><input id="loginLahir" type="date">
-<button type="button" onclick="kirimOTP()">Kirim Kode OTP ke WhatsApp</button>
-<div id="boxOTP" class="hidden"><input id="inputOTP" placeholder="Kode OTP 4 Digit" maxlength="4"><button type="button" onclick="verifikasiOTP()" class="btn-green">Verifikasi OTP & Masuk</button><p id="statusOTP" style="font-size:12px;color:#0A8A2A;text-align:center"></p></div>
-</div>
-
-<div id="login-sales" class="hidden">
-<p class="t">👑 Login Sales ZOPRESS</p><p class="d">Khusus Sales yang sudah terdaftar di PUSAT. PIN dibuat PUSAT, Sales tidak bisa daftar sendiri.</p>
-<input id="salesLoginNama" placeholder="Nama Sales"><input id="salesLoginHP" placeholder="No. HP / WA Sales"><input id="salesLoginPIN" type="password" placeholder="PIN Sales 4 Digit" maxlength="4">
-<button type="button" onclick="loginSales()" class="btn-green">Masuk Sebagai Sales</button><p id="salesLoginMsg" style="font-size:12px;color:red"></p>
-<p style="font-size:11px;color:#888">Contoh Tes: Budi / 085212345678 / 1234 • Sari / 085298765432 / 5678</p>
-</div>
-
-<div id="login-toko" class="hidden">
-<p class="t">🏪 Login Toko / Warung ZOPRESS</p><p class="d">Khusus Toko yang sudah di-ACC PUSAT. Toko belum ACC tidak bisa login.</p>
-<input id="tokoLoginNama" placeholder="Nama Toko / Warung"><input id="tokoLoginHP" placeholder="No. HP / WA Toko"><input id="tokoLoginPIN" type="password" placeholder="PIN Toko 4 Digit" maxlength="4">
-<button type="button" onclick="loginToko()" class="btn-green">Masuk Sebagai Toko</button><p id="tokoLoginMsg" style="font-size:12px;color:red"></p>
-<p style="font-size:11px;color:#888">Contoh Tes: Warung Bakso Berkah / 085211111111 / 4321 • Toko Seblak Mantap / 085222222222 / 8765</p>
-</div>
-
-<div id="login-driver" class="hidden">
-<p class="t">🛵 Login Driver ZOPRESS</p><input id="driverHPLogin" placeholder="Nomor HP Driver"><input id="driverPINLogin" type="password" placeholder="PIN 4 Digit" maxlength="4">
-<button type="button" onclick="loginDriver()">Masuk Aplikasi Driver</button><p id="driverLoginMsg" style="font-size:12px;color:red"></p>
-</div>
-
-<div id="login-admin" class="hidden">
-<p class="t">Masuk Admin</p><select id="pilihAdminLogin"><option value="1">Admin 1 - Operasional & Driver</option><option value="2">Admin 2 - Keuangan, Laporan & Jam Operasional</option></select><input id="pinAdminLogin" type="password" placeholder="PIN Admin" maxlength="4"><button type="button" onclick="loginAdminBaru()">Masuk Sebagai Admin</button>
-</div>
-
-<div id="login-pusat" class="hidden">
-<p class="t">👑 Masuk PUSAT</p><input id="pinPusatLogin" type="password" placeholder="Kata Sandi PUSAT"><button type="button" onclick="loginPusatBaru()" class="btn-gold">Masuk PUSAT</button>
-</div>
+<div id="login-pelanggan"><input id="loginNama" placeholder="Nama Lengkap"><input id="loginHP" placeholder="No. HP / WA : 0852xxxx"><input id="loginLahir" type="date"><button onclick="kirimOTP()">Kirim Kode OTP ke WhatsApp</button><div id="boxOTP" class="hidden"><input id="inputOTP" placeholder="Kode OTP 4 Digit" maxlength="4"><button onclick="verifikasiOTP()" class="btn-green">Verifikasi OTP & Masuk</button><p id="statusOTP" style="font-size:12px;color:#0A8A2A;text-align:center"></p></div></div>
+<div id="login-sales" class="hidden"><p class="t">👑 Login Sales ZOPRESS</p><p class="d">Khusus Sales yang sudah terdaftar di PUSAT. PIN dibuat PUSAT.</p><input id="salesLoginNama" placeholder="Nama Sales"><input id="salesLoginHP" placeholder="No. HP / WA Sales"><input id="salesLoginPIN" type="password" placeholder="PIN Sales 4 Digit" maxlength="4"><button onclick="loginSales()" class="btn-green">Masuk Sebagai Sales</button><p id="salesLoginMsg" style="font-size:12px;color:red"></p><p style="font-size:11px;color:#888">Tes: Budi / 085212345678 / 1234 • Sari / 085298765432 / 5678</p></div>
+<div id="login-toko" class="hidden"><p class="t">🏪 Login Toko / Warung ZOPRESS</p><p class="d">Khusus Toko yang sudah di-ACC PUSAT.</p><input id="tokoLoginNama" placeholder="Nama Toko / Warung"><input id="tokoLoginHP" placeholder="No. HP / WA Toko"><input id="tokoLoginPIN" type="password" placeholder="PIN Toko 4 Digit" maxlength="4"><button onclick="loginToko()" class="btn-green">Masuk Sebagai Toko</button><p id="tokoLoginMsg" style="font-size:12px;color:red"></p><p style="font-size:11px;color:#888">Tes: Warung Bakso Berkah / 085211111111 / 4321 • Toko Seblak Mantap / 085222222222 / 8765</p></div>
+<div id="login-driver" class="hidden"><p class="t">🛵 Login Driver ZOPRESS</p><input id="driverHPLogin" placeholder="Nomor HP Driver"><input id="driverPINLogin" type="password" placeholder="PIN 4 Digit" maxlength="4"><button onclick="loginDriver()">Masuk Aplikasi Driver</button><p id="driverLoginMsg" style="font-size:12px;color:red"></p></div>
+<div id="login-admin" class="hidden"><p class="t">Masuk Admin</p><select id="pilihAdminLogin"><option value="1">Admin 1 - Operasional & Driver</option><option value="2">Admin 2 - Keuangan, Laporan & Jam Operasional</option></select><input id="pinAdminLogin" type="password" placeholder="PIN Admin" maxlength="4"><button onclick="loginAdminBaru()">Masuk Sebagai Admin</button></div>
+<div id="login-pusat" class="hidden"><p class="t">👑 Masuk PUSAT</p><input id="pinPusatLogin" type="password" placeholder="Kata Sandi PUSAT"><button onclick="loginPusatBaru()" class="btn-gold">Masuk PUSAT</button></div>
 </div>
 
 <div id="mainApp" class="hidden">
 <div id="pageCustomer">
 <div class="box" style="background:#4A1D8A;color:#fff"><b id="namaSayaTampil">Pelanggan</b><div style="font-size:12px">Silakan pilih layanan ZOPRESS.</div></div>
-<div class="box"><p class="t">1. Pilih Layanan</p><div class="grid"><div class="card on" id="card-ZoRide" onclick="pilih('ZoRide')">🛵<br><b>ZoRide</b></div><div class="card" id="card-ZoCar" onclick="pilih('ZoCar')">🚗<br><b>ZoCar</b></div><div class="card" id="card-ZoFood" onclick="pilih('ZoFood')">🍔<br><b>ZoFood</b></div><div class="card" id="card-ZoSend" onclick="pilih('ZoSend')">📦<br><b>ZoSend</b></div><div class="card" id="card-ZoJastip" onclick="pilih('ZoJastip')">🛍️<br><b>ZoJastip</b></div><div class="card" onclick="showTab('sales')">💰<br><b>Sales</b></div></div>
-<p id="infoLayanan" style="font-size:12px;color:#6B6480">ZoRide - Antar penumpang motor.</p></div>
-<div class="box"><p class="t">2. Alamat & Harga</p><input id="dari" placeholder="Penjemputan: Harapan Indah"><input id="ke" placeholder="Tujuan: Stasiun"><input id="inputJarak" type="number" placeholder="Jarak (KM): 5" oninput="hitung()"><p id="harga"><b>Harga akan dikonfirmasi Admin</b></p><select id="caraBayar"><option>Tunai</option><option>QRIS</option><option>Transfer</option></select><button type="button" onclick="pesanKeAdmin()">Kirim Pesanan ke Admin</button></div>
+<div class="box"><p class="t">1. Pilih Layanan</p><div class="grid"><div class="card on" id="card-ZoRide" onclick="pilih('ZoRide')">🛵<br><b>ZoRide</b></div><div class="card" id="card-ZoCar" onclick="pilih('ZoCar')">🚗<br><b>ZoCar</b></div><div class="card" id="card-ZoFood" onclick="pilih('ZoFood')">🍔<br><b>ZoFood</b></div><div class="card" id="card-ZoSend" onclick="pilih('ZoSend')">📦<br><b>ZoSend</b></div><div class="card" id="card-ZoJastip" onclick="pilih('ZoJastip')">🛍️<br><b>ZoJastip</b></div><div class="card" onclick="showTab('sales')">💰<br><b>Sales</b></div></div><p id="infoLayanan" style="font-size:12px;color:#6B6480">ZoRide - Antar penumpang motor.</p></div>
+<div class="box"><p class="t">2. Alamat & Harga</p><input id="dari" placeholder="Penjemputan: Harapan Indah"><input id="ke" placeholder="Tujuan: Stasiun"><input id="inputJarak" type="number" placeholder="Jarak (KM): 5" oninput="hitung()"><p id="harga"><b>Harga akan dikonfirmasi Admin</b></p><select id="caraBayar"><option>Tunai</option><option>QRIS</option><option>Transfer</option></select><button onclick="pesanKeAdmin()">Kirim Pesanan ke Admin</button></div>
 <div class="box"><p class="t">Riwayat Order Saya</p><div id="listRiwayatSaya" style="font-size:12px">Belum ada riwayat.</div></div>
 <div id="kodeCard" class="hidden" style="border:1.5px dashed #4A1D8A;padding:14px;border-radius:16px;margin:12px;background:#F2F0FA;text-align:center"><b>KODE VERIFIKASI</b><div id="kodeTampil" style="font-size:30px;font-weight:800;letter-spacing:10px">----</div><p>ID: <b id="orderIdTampil">-</b></p></div>
 </div>
@@ -84,39 +56,39 @@ button{width:100%;padding:12px;margin:7px 0;border:none;border-radius:12px;backg
 <select id="rekrutJenis"><option value="15000">Warung / Toko - Rp 15.000</option><option value="30000">Driver - Rp 30.000</option><option value="5000">Pelanggan Order - Rp 5.000</option></select>
 <input id="rekrutHP" placeholder="No. HP Warung / Driver"><input id="rekrutFoto" placeholder="Link Foto Warung / KTP - Wajib Anti Nipu">
 <select id="rekrutStatus"><option value="MENUNGGU">MENUNGGU - Belum ACC PUSAT</option><option value="AKTIF">AKTIF - Sudah ACC PUSAT</option></select>
-<button type="button" onclick="tambahSales()" class="btn-green">Simpan Rekrut Sales</button>
+<button onclick="tambahSales()" class="btn-green">Simpan Rekrut Sales</button>
 <small>⚠️ Anti Nipu: Wajib foto asli + KTP + Lokasi. 1 KTP = 1 Akun. Komisi cair hanya jika AKTIF & sudah dibayar. 1x nipu = hangus, 2x = diblokir.</small>
 <table style="width:100%;font-size:12px;margin-top:10px"><thead><tr><th>Tanggal</th><th>Nama</th><th>Status</th><th>Komisi</th></tr></thead><tbody id="tabelSales"></tbody></table>
-<button type="button" onclick="tarikKomisi()" class="btn-gold">Tarik Komisi</button>
+<button onclick="tarikKomisi()" class="btn-gold">Tarik Komisi</button>
 </div>
 </div>
 
 <div id="pageToko" class="hidden">
 <div class="box"><p class="t">🏪 Dashboard Toko - <span id="tokoNamaTampil">Toko</span></p><p>Status: <b id="tokoStatusTampil">AKTIF</b> • Komisi PUSAT: <b id="tokoKomisi">0%</b> • Toko: <b id="tokoBuka">BUKA</b></p><p style="font-size:12px">Order Hari Ini: <b id="tokoOrderHariIni">0</b> • Omzet: <b id="tokoOmzet">Rp 0</b></p>
-<button type="button" onclick="toggleBukaToko()" class="btn-black">BUKA / TUTUP Toko</button>
-<p class="t" style="margin-top:12px">Daftar Toko Baru - ZoJastip / ZoFood</p><input id="tNama" placeholder="Nama Toko"><input id="tPemilik" placeholder="Nama Pemilik"><input id="tWA" placeholder="WA Toko"><input id="tAlamat" placeholder="Alamat Toko"><button type="button" onclick="daftarToko()" class="btn-green">Daftarkan Toko - Menunggu ACC PUSAT</button><p id="hasilToko" style="font-size:12px;color:#0A8A2A"></p>
+<button onclick="toggleBukaToko()" class="btn-black">BUKA / TUTUP Toko</button>
+<p class="t" style="margin-top:12px">Daftar Toko Baru - ZoJastip / ZoFood</p><input id="tNama" placeholder="Nama Toko"><input id="tPemilik" placeholder="Nama Pemilik"><input id="tWA" placeholder="WA Toko"><input id="tAlamat" placeholder="Alamat Toko"><button onclick="daftarToko()" class="btn-green">Daftarkan Toko - Menunggu ACC PUSAT</button><p id="hasilToko" style="font-size:12px;color:#0A8A2A"></p>
 </div>
 </div>
 
 <div id="pageDriver" class="hidden">
-<div class="box"><p class="t">🛵 Aplikasi Driver</p><div id="driverDashboard" class="hidden"><b id="driverNamaTampil">Driver</b> • Status: <b id="driverStatus">OFFLINE</b><br>Saldo: <b id="dompetSaldo">Rp 0</b><button type="button" onclick="toggleOnline()" class="btn-green">ONLINE / OFFLINE</button><div id="listOrderDriver"></div></div>
-<p class="t" style="margin-top:12px">Daftar Driver Baru</p><input id="dNama" placeholder="Nama Lengkap (KTP)"><input id="dHP" placeholder="No. HP"><input id="dPlat" placeholder="Plat Kendaraan"><input id="dKTP" placeholder="KTP 16 Digit" maxlength="16"><input id="dPIN" type="password" placeholder="PIN 4 Digit" maxlength="4"><button type="button" onclick="daftarDriver()">Daftar Driver - Menunggu ACC PUSAT</button><p id="hasilDaftar" style="font-size:12px;color:#0A8A2A"></p></div>
-<div class="box"><p class="t">Setoran Driver ke PUSAT (15%)</p><input id="setorNama" placeholder="Nama Driver"><input id="setorJumlah" type="number" placeholder="Total Tunai: 50000"><button type="button" onclick="kirimSetoran()" class="btn-green">Kirim Setoran</button><p id="setorMsg"></p></div>
+<div class="box"><p class="t">🛵 Aplikasi Driver</p><div id="driverDashboard" class="hidden"><b id="driverNamaTampil">Driver</b> • Status: <b id="driverStatus">OFFLINE</b><br>Saldo: <b id="dompetSaldo">Rp 0</b><button onclick="toggleOnline()" class="btn-green">ONLINE / OFFLINE</button><div id="listOrderDriver"></div></div>
+<p class="t" style="margin-top:12px">Daftar Driver Baru</p><input id="dNama" placeholder="Nama Lengkap (KTP)"><input id="dHP" placeholder="No. HP"><input id="dPlat" placeholder="Plat Kendaraan"><input id="dKTP" placeholder="KTP 16 Digit" maxlength="16"><input id="dPIN" type="password" placeholder="PIN 4 Digit" maxlength="4"><button onclick="daftarDriver()">Daftar Driver - Menunggu ACC PUSAT</button><p id="hasilDaftar" style="font-size:12px;color:#0A8A2A"></p></div>
+<div class="box"><p class="t">Setoran Driver ke PUSAT (15%)</p><input id="setorNama" placeholder="Nama Driver"><input id="setorJumlah" type="number" placeholder="Total Tunai: 50000"><button onclick="kirimSetoran()" class="btn-green">Kirim Setoran</button><p id="setorMsg"></p></div>
 </div>
 
 <div id="pageAdmin" class="hidden">
-<div class="box"><p class="t" id="judulAdmin">Halo, Admin ZOPRESS</p><p style="font-size:12px">Admin 1: Operasional & Driver • Admin 2: Keuangan & Laporan</p><button type="button" onclick="logout()" class="btn-red">Keluar</button></div>
-<div class="box"><p class="t">Pesanan Masuk</p><div id="listOrderAdmin">Belum ada pesanan.</div><button type="button" onclick="renderAdminOrder()" class="btn-white">Perbarui</button></div>
-<div class="box"><p class="t">Setoran & Laporan</p><div id="listAdmin2Setoran">Belum ada setoran.</div><button type="button" onclick="renderAdmin2()" class="btn-green">Perbarui Setoran</button></div>
+<div class="box"><p class="t">Halo, Admin ZOPRESS</p><p style="font-size:12px">Admin 1: Operasional & Driver • Admin 2: Keuangan & Laporan</p><button onclick="logout()" class="btn-red">Keluar</button></div>
+<div class="box"><p class="t">Pesanan Masuk</p><div id="listOrderAdmin">Belum ada pesanan.</div><button onclick="renderAdminOrder()" class="btn-white">Perbarui</button></div>
+<div class="box"><p class="t">Setoran & Laporan</p><div id="listAdmin2Setoran">Belum ada setoran.</div><button onclick="renderAdmin2()" class="btn-green">Perbarui Setoran</button></div>
 </div>
 
 <div id="pagePusat" class="hidden">
 <div class="box"><p class="t">👑 PUSAT ZOPRESS</p><p style="font-size:13px">Driver: <b id="totalDriver">0</b> • Order: <b id="pusatTotalOrder">0</b> • Omzet: <b id="pusatTotalOmset">Rp 0</b><br>PUSAT 15%: <b id="pusatDapat">Rp 0</b> • Driver 85%: <b id="pusatBuatDriver">Rp 0</b></p></div>
-<div class="box"><p class="t">Buat Akun Sales & Toko - PUSAT</p><p style="font-size:12px">PUSAT yang buatkan PIN. Sales / Toko tidak bisa daftar sendiri.</p><input id="pusatBuatNama" placeholder="Nama Sales / Toko"><input id="pusatBuatHP" placeholder="HP Sales / Toko"><select id="pusatBuatJenis"><option value="sales">Sales</option><option value="toko">Toko / Warung</option></select><input id="pusatBuatPIN" placeholder="PIN 4 Digit" maxlength="4"><button type="button" onclick="buatAkunPusat()" class="btn-gold">Buat Akun Sales / Toko</button><p id="pusatBuatMsg" style="font-size:12px;color:#0A8A2A"></p><div id="listAkunPusat" style="font-size:12px"></div></div>
+<div class="box"><p class="t">Buat Akun Sales & Toko - PUSAT</p><p style="font-size:12px">PUSAT yang buatkan PIN. Sales / Toko tidak bisa daftar sendiri.</p><input id="pusatBuatNama" placeholder="Nama Sales / Toko"><input id="pusatBuatHP" placeholder="HP Sales / Toko"><select id="pusatBuatJenis"><option value="sales">Sales</option><option value="toko">Toko / Warung</option></select><input id="pusatBuatPIN" placeholder="PIN 4 Digit" maxlength="4"><button onclick="buatAkunPusat()" class="btn-gold">Buat Akun Sales / Toko</button><p id="pusatBuatMsg" style="font-size:12px;color:#0A8A2A"></p><div id="listAkunPusat" style="font-size:12px"></div></div>
 <div class="box"><p class="t">ACC Sales Menunggu</p><div id="listPusat">Tidak ada yang menunggu.</div></div>
-<div class="box"><p class="t">Pengaturan Komisi</p><p style="font-size:12px">Default ZoFood 0% • ZoJastip 0% • Ongkir Driver Rp 8.000 • Komisi per toko diatur satu persatu, setelah 2 bulan.</p><input id="komisiFoodPusat" type="number" value="0"><input id="komisiJastipPusat" type="number" value="0"><input id="ongkirPusat" type="number" value="8000"><button type="button" onclick="simpanKomisiPusat()" class="btn-green">Simpan Komisi</button></div>
+<div class="box"><p class="t">Pengaturan Komisi</p><p style="font-size:12px">Default ZoFood 0% • ZoJastip 0% • Ongkir Driver Rp 8.000 • Komisi per toko diatur satu persatu, setelah 2 bulan.</p><input id="komisiFoodPusat" type="number" value="0"><input id="komisiJastipPusat" type="number" value="0"><input id="ongkirPusat" type="number" value="8000"><button onclick="simpanKomisiPusat()" class="btn-green">Simpan Komisi</button></div>
 <div class="box"><p class="t">Semua Pesanan</p><div id="listSemuaOrder"></div><hr><p class="t">Driver Terverifikasi</p><div id="listDriverPusat"></div></div>
-<div class="box"><p class="t">NIB ZOPRESS</p><input id="inputNIB" placeholder="Nomor NIB"><button type="button" onclick="simpanNIB()" class="btn-green">Simpan NIB</button><button type="button" onclick="logout()" class="btn-black">Keluar</button></div>
+<div class="box"><p class="t">NIB ZOPRESS</p><input id="inputNIB" placeholder="Nomor NIB"><button onclick="simpanNIB()" class="btn-green">Simpan NIB</button><button onclick="logout()" class="btn-black">Keluar</button></div>
 </div>
 
 <div id="pageKeamanan" class="hidden">
