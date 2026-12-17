@@ -1,163 +1,178 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ZOPRESS - Sales</title>
+<title>ZOPRESS | Portal Sales</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <style>
-:root{--ungu:#4A1D8A;--ungu-muda:#F2F0FA;--hijau:#0A8A2A;--merah:#D92D20}
-*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:var(--ungu-muda);color:#1F1B2E;padding-bottom:40px}.wrap{max-width:480px;margin:0 auto}
-.header{background:var(--ungu);color:#fff;padding:24px 20px;text-align:center;border-radius:0 0 24px 24px}.header h1{margin:0;font-size:30px}.header h1 span{color:#7ED957}.header p{margin:6px 0 0;font-size:11px;letter-spacing:2px;font-weight:700}
-.box{background:#fff;padding:18px;border-radius:18px;margin:14px 12px;border:1px solid #E8E3F5}
-.box-merah{background:#FDECEC;border:1.5px solid var(--merah);padding:18px;border-radius:18px;margin:14px 12px}
-input,select{width:100%;padding:12px 14px;margin:7px 0;border:1.5px solid #E8E3F5;border-radius:12px;background:#F8F7FC;font-size:14px;outline:none}
-button{width:100%;padding:12px;margin:7px 0;border:none;border-radius:12px;background:var(--ungu);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
-.btn-green{background:var(--hijau)}.btn-red{background:var(--merah)}.btn-black{background:#1F1B2E}.btn-white{background:var(--ungu-muda);color:#1F1B2E;border:1.5px solid #E8E3F5}.btn-kuning{background:#FFC107;color:#1F1B2E}.btn-small{width:auto;padding:8px 14px;font-size:12px;border-radius:20px;margin-right:6px}
-.t{font-size:15px;font-weight:800;margin:0 0 6px;color:var(--ungu)}.item{border:1px solid #E8E3F5;padding:13px;border-radius:14px;margin:9px 0;font-size:12px;background:#F8F7FC;line-height:1.7}.hidden{display:none!important}
-img.foto{width:100%;border-radius:10px;margin-top:6px;border:1px solid #ddd}
-label.lbl{font-size:11px;font-weight:700;color:#6B6480}
+:root{--ungu:#4A1D8A;--ungu-tua:#3B1A7A;--ungu-muda:#F2F0FA;--hijau:#16A34A;--hijau-tua:#15803D;--hijau-muda:#F0FDF4;--merah:#DC2626}
+*{box-sizing:border-box}body{margin:0;font-family:'Inter',system-ui,Arial,sans-serif;background:linear-gradient(180deg,#F2F0FA 0%,#F0FDF4 100%);color:#111827;padding-bottom:48px}.wrap{max-width:520px;margin:0 auto}
+.header{background:linear-gradient(135deg,#3B1A7A 0%,#4A1D8A 45%,#15803D 100%);color:#fff;padding:28px 22px 22px;border-radius:0 0 28px 28px;box-shadow:0 12px 30px rgba(74,29,138,.30)}.header-top{display:flex;justify-content:space-between;align-items:center}.logo{font-size:28px;font-weight:800;letter-spacing:-.5px}.logo span{color:#A3E635}.badge{background:#16A34A;color:#fff;padding:6px 12px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.5px}.header p{margin:10px 0 0;font-size:12px;color:#E9D5FF;line-height:1.6}
+.card{background:#fff;padding:20px;border-radius:20px;margin:14px 12px;border:1.5px solid #E9D5FF;box-shadow:0 4px 14px rgba(74,29,138,.08)}
+.card-title{font-size:15px;font-weight:800;margin:0 0 4px;color:#4A1D8A}.card-sub{font-size:12px;color:#6B7280;margin:0 0 12px;line-height:1.6}
+.kpi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}.kpi div{background:#F2F0FA;border:1.5px solid #DDD6FE;border-radius:14px;padding:12px;text-align:center}.kpi div:nth-child(2){background:#F0FDF4;border-color:#BBF7D0}.kpi div:nth-child(3){background:#F2F0FA;border-color:#DDD6FE}.kpi b{font-size:18px;display:block;color:#4A1D8A}.kpi span{font-size:11px;color:#6B7280}.kpi-total{background:linear-gradient(90deg,#F2F0FA,#F0FDF4);border:1.5px solid #BBF7D0;border-radius:14px;padding:12px;margin-top:10px;display:flex;justify-content:space-between;font-size:12px}.kpi-total b{color:#15803D}
+input,select{width:100%;padding:12px 14px;margin:6px 0;border:1.5px solid #DDD6FE;border-radius:12px;background:#F9FAFB;font-size:14px;outline:none}input:focus,select:focus{border-color:#4A1D8A;background:#fff;box-shadow:0 0 0 3px #E9D5FF}
+button{width:100%;padding:12px;margin:6px 0;border:none;border-radius:12px;background:#4A1D8A;color:#fff;font-weight:700;font-size:14px;cursor:pointer}button:active{transform:scale(.98)}
+.btn-green{background:#16A34A}.btn-red{background:#DC2626}.btn-white{background:#fff;color:#4A1D8A;border:1.5px solid #DDD6FE}.btn-kuning{background:#F59E0B;color:#111827}.btn-small{width:auto;padding:8px 14px;font-size:12px;border-radius:999px;margin-right:6px}
+.item{border:1.5px solid #E9D5FF;padding:14px;border-radius:16px;margin:10px 0;font-size:12.5px;background:#F9FAFB;line-height:1.7}.hidden{display:none!important}
+img.foto{width:100%;border-radius:12px;margin-top:8px;border:1px solid #E5E7EB}
+label.lbl{font-size:11px;font-weight:700;color:#4A1D8A;text-transform:uppercase;letter-spacing:.5px}
+.menu-row{display:flex;gap:6px;align-items:center}.menu-row input{flex:1}.menu-row input.harga{flex:0 0 115px}.btn-hapus-menu{width:auto;padding:10px 12px;background:#DC2626;border-radius:10px;font-size:12px}
+.status{padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700}.st-menunggu{background:#FEF3C7;color:#92400E}.st-disetujui{background:#DCFCE7;color:#166534}.st-ditolak{background:#FEE2E2;color:#991B1B}
+.rule{background:#FFFBEB;border:1.5px solid #FDE68A;padding:20px;border-radius:20px;margin:14px 12px}.rule h3{margin:0 0 10px;font-size:14px;color:#4A1D8A}.rule p{font-size:12.5px;line-height:1.9;color:#78350F;margin:0}
+.guide{background:#fff;border:2px solid #16A34A;padding:20px;border-radius:20px;margin:14px 12px;box-shadow:0 4px 14px rgba(22,163,74,.12)}.guide h3{margin:0 0 8px;font-size:16px;color:#4A1D8A}.guide h3 span{color:#16A34A}.guide p{font-size:12.5px;line-height:1.8;color:#374151;margin:0}.guide-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12px}.guide-table th{background:#4A1D8A;color:#fff;padding:10px;text-align:left}.guide-table td{padding:10px;border-bottom:1px solid #E5E7EB}.script-box{background:#F0FDF4;border:1.5px solid #BBF7D0;border-radius:14px;padding:14px;font-size:12.5px;line-height:1.8;color:#166534;margin-top:12px}
+.footer{text-align:center;font-size:11px;color:#6B7280;margin:18px 0}
 </style></head><body>
-<div class="wrap"><div class="header"><h1>ZO<span>PRESS</span> SALES</h1><p>KHUSUS SALES - DAFTARIN DRIVER / WARUNG / TOKO - KOMISI CASH</p></div>
+<div class="wrap"><div class="header"><div class="header-top"><div class="logo">ZO<span>PRESS</span></div><div class="badge">PORTAL SALES</div></div><p>Selamat datang di Portal Sales Zopress.<br>Silakan daftarkan Driver, Warung / Restoran, dan Toko dengan data yang valid dan dapat dipertanggungjawabkan.</p></div>
 
-<div id="lockScreen" class="box"><p class="t">Masuk Sales</p><input id="loginNama" placeholder="Nama Sales"><input id="loginHP" placeholder="HP Sales"><input id="loginPIN" type="password" placeholder="PIN Sales 4 Digit" maxlength="4"><button type="button" onclick="loginSales()">Masuk Sebagai Sales</button><p style="font-size:11px;color:#6B6480">PIN default Sales: 1234</p></div>
+<div id="lockScreen" class="card"><p class="card-title">Masuk Akun Sales</p><p class="card-sub">Masukkan nama, nomor HP, dan PIN Sales Anda untuk melanjutkan.</p><input id="loginNama" placeholder="Nama Lengkap Sales"><input id="loginHP" placeholder="Nomor HP Sales"><input id="loginPIN" type="password" placeholder="PIN Sales (4 Digit)" maxlength="4"><button type="button" onclick="loginSales()">Masuk</button><p style="font-size:11px;color:#6B7280;text-align:center">PIN Default: 1234 • Jika mengalami kendala, silakan hubungi Pusat.</p></div>
 
 <div id="mainApp" class="hidden">
-<div class="box"><p class="t">Halo, Sales <span id="namaTampil">-</span></p><p style="font-size:12px">HP: <b id="hpTampil">-</b></p><p style="font-size:12px;color:#0A8A2A">Driver disetujui: <b id="totalDriverOk">0</b> • Warung disetujui: <b id="totalWarungOk">0</b> • Toko disetujui: <b id="totalTokoOk">0</b><br>Total Komisi Lu: <b id="totalKomisi">Rp 0</b> (Rp 25.000 x total disetujui)<br>Udah Dibayar Cash: <b id="totalCashDibayar">Rp 0</b> • Belum Dibayar: <b id="totalBelumDibayar">Rp 0</b></p><button type="button" onclick="logout()" class="btn-red">Keluar</button></div>
+<div class="card"><p class="card-title">Halo, <span id="namaTampil">-</span></p><p class="card-sub">Nomor HP: <b id="hpTampil">-</b> • Status Akun: <span class="status st-disetujui">SALES AKTIF</span></p><div class="kpi"><div><b id="totalDriverOk">0</b><span>Driver Disetujui</span></div><div><b id="totalWarungOk">0</b><span>Warung Disetujui</span></div><div><b id="totalTokoOk">0</b><span>Toko Disetujui</span></div></div><div class="kpi-total"><span>Total Komisi Anda<br><b id="totalKomisi" style="font-size:16px">Rp 0</b> <span style="font-size:11px;color:#065F46">• Rp 25.000 / data disetujui</span></span><span style="text-align:right">Sudah Dibayar Cash<br><b id="totalCashDibayar">Rp 0</b><br><span style="color:#991B1B">Belum Dibayar: <b id="totalBelumDibayar">Rp 0</b></span></span></div><button type="button" onclick="logout()" class="btn-red">Keluar Akun</button></div>
 
-<div class="box"><p class="t">Daftarin Driver Baru</p>
-<input id="s_dNama" placeholder="Nama Driver (sesuai KTP)"><input id="s_dHP" placeholder="HP Driver"><input id="s_dPlat" placeholder="Plat Kendaraan"><input id="s_dAlamat" placeholder="Alamat Driver"><select id="s_dLayanan"><option value="ZoRide">ZoRide - Motor</option><option value="ZoCar">ZoCar - Mobil</option></select><input id="s_dKTP" placeholder="KTP 16 Digit" maxlength="16"><input id="s_dSIM" placeholder="Nomor SIM"><input id="s_dPIN" placeholder="PIN Driver 4 Digit" maxlength="4" type="password">
+<div class="card"><p class="card-title">1. Pendaftaran Driver Baru</p><p class="card-sub">Lengkapi seluruh data driver sesuai KTP dan SIM yang berlaku.</p>
+<input id="s_dNama" placeholder="Nama Driver (Sesuai KTP)"><input id="s_dHP" placeholder="Nomor HP Driver"><input id="s_dPlat" placeholder="Nomor Plat Kendaraan"><input id="s_dAlamat" placeholder="Alamat Lengkap Driver"><select id="s_dLayanan"><option value="ZoRide">ZoRide - Sepeda Motor</option><option value="ZoCar">ZoCar - Mobil</option></select><input id="s_dKTP" placeholder="Nomor KTP (16 Digit)" maxlength="16"><input id="s_dSIM" placeholder="Nomor SIM"><input id="s_dPIN" placeholder="PIN Driver (4 Digit)" maxlength="4" type="password">
 <label class="lbl">Foto KTP Driver</label><input id="s_dFotoKTP" type="file" accept="image/*"><img id="prevKTP" class="foto hidden">
 <label class="lbl">Foto SIM Driver</label><input id="s_dFotoSIM" type="file" accept="image/*"><img id="prevSIM" class="foto hidden">
 <input id="editDriverHP" type="hidden">
-<button type="button" onclick="daftarDriverBySales()" class="btn-green" id="btnDriver">Daftarin Driver Ini</button>
-<button type="button" onclick="batalEditDriver()" class="btn-white hidden" id="btnBatalDriver">Batal Edit</button>
-<p id="hasilDaftarSales" style="font-size:12px;color:#0A8A2A"></p></div>
+<button type="button" onclick="daftarDriverBySales()" class="btn-green" id="btnDriver">Daftarkan Driver</button>
+<button type="button" onclick="batalEditDriver()" class="btn-white hidden" id="btnBatalDriver">Batalkan Perubahan</button>
+<p id="hasilDaftarSales" style="font-size:12px;color:#16A34A"></p></div>
 
-<div class="box"><p class="t">Daftarin Warung / Restoran - ZoFood</p><input id="s_wNama" placeholder="Nama Warung / Restoran"><input id="s_wPemilik" placeholder="Nama Pemilik"><input id="s_wWA" placeholder="WA Warung / Restoran"><input id="s_wAlamat" placeholder="Alamat Warung / Restoran"><select id="s_wKategori"><option>Bakso</option><option>Mie</option><option>Nasi</option><option>Sate</option><option>Minuman</option><option>Jajanan</option><option>Seblak</option><option>Lainnya</option></select><input id="s_wMenu1" placeholder="Menu 1"><input id="s_wHarga1" type="number" placeholder="Harga Menu 1"><input id="s_wMenu2" placeholder="Menu 2 (opsional)"><input id="s_wHarga2" type="number" placeholder="Harga Menu 2"><input id="editWarungNama" type="hidden"><button type="button" onclick="daftarWarungBySales()" class="btn-green" id="btnWarung">Daftarin Warung / Restoran Ini</button><button type="button" onclick="batalEditWarung()" class="btn-white hidden" id="btnBatalWarung">Batal Edit</button><p id="hasilWarungSales" style="font-size:12px;color:#0A8A2A"></p></div>
+<div class="card"><p class="card-title">2. Pendaftaran Warung / Restoran - ZoFood</p><p class="card-sub">Daftarkan mitra kuliner beserta daftar menunya. Anda dapat menambahkan menu tanpa batas.</p>
+<input id="s_wNama" placeholder="Nama Warung / Restoran"><input id="s_wPemilik" placeholder="Nama Pemilik"><input id="s_wWA" placeholder="Nomor WA Warung / Restoran"><input id="s_wAlamat" placeholder="Alamat Lengkap Warung / Restoran"><select id="s_wKategori"><option>Bakso</option><option>Mie</option><option>Nasi</option><option>Sate</option><option>Minuman</option><option>Jajanan</option><option>Seblak</option><option>Lainnya</option></select>
+<label class="lbl">Daftar Menu</label>
+<div id="listMenuWarung"></div>
+<button type="button" onclick="tambahMenuWarung()" class="btn-white">+ Tambah Menu</button>
+<input id="editWarungNama" type="hidden"><button type="button" onclick="daftarWarungBySales()" class="btn-green" id="btnWarung">Daftarkan Warung / Restoran</button><button type="button" onclick="batalEditWarung()" class="btn-white hidden" id="btnBatalWarung">Batalkan Perubahan</button><p id="hasilWarungSales" style="font-size:12px;color:#16A34A"></p></div>
 
-<div class="box"><p class="t">Daftarin Toko - ZoJastip</p><input id="s_tNama" placeholder="Nama Toko"><input id="s_tPemilik" placeholder="Nama Pemilik Toko"><input id="s_tWA" placeholder="WA Toko"><input id="s_tAlamat" placeholder="Alamat Toko"><select id="s_tKategori"><option>Minimarket</option><option>Apotek</option><option>Toko Makanan / Seblak</option><option>Toko Baju</option><option>Pasar</option><option>Lainnya</option></select><input id="editTokoNama" type="hidden"><button type="button" onclick="daftarTokoBySales()" class="btn-green" id="btnToko">Daftarin Toko Ini</button><button type="button" onclick="batalEditToko()" class="btn-white hidden" id="btnBatalToko">Batal Edit</button><p id="hasilTokoSales" style="font-size:12px;color:#0A8A2A"></p></div>
+<div class="card"><p class="card-title">3. Pendaftaran Toko - ZoJastip</p><p class="card-sub">Daftarkan mitra toko untuk layanan ZoJastip.</p><input id="s_tNama" placeholder="Nama Toko"><input id="s_tPemilik" placeholder="Nama Pemilik Toko"><input id="s_tWA" placeholder="Nomor WA Toko"><input id="s_tAlamat" placeholder="Alamat Lengkap Toko"><select id="s_tKategori"><option>Minimarket</option><option>Apotek</option><option>Toko Makanan / Seblak</option><option>Toko Baju</option><option>Pasar</option><option>Lainnya</option></select><input id="editTokoNama" type="hidden"><button type="button" onclick="daftarTokoBySales()" class="btn-green" id="btnToko">Daftarkan Toko</button><button type="button" onclick="batalEditToko()" class="btn-white hidden" id="btnBatalToko">Batalkan Perubahan</button><p id="hasilTokoSales" style="font-size:12px;color:#16A34A"></p></div>
 
-<div class="box"><p class="t">Yang Lu Daftarin - Hasilnya Di Sini</p><div id="listSaya" style="font-size:12px">Belum ada.</div><button type="button" onclick="renderAll()" class="btn-white">Perbarui / Liat Hasil</button></div>
+<div class="guide"><h3>Komisi per <span>Toko</span></h3><p>Skema komisi: 0% untuk 2 bulan pertama, 3% untuk mitra aktif, 5% untuk mitra berkembang. Penentuan oleh Pusat. Mitra di bawah 2 bulan berlaku 0%.</p><div class="script-box"><b>Cara Menjelaskan Kepada Pemilik Toko:</b><br><br>"Selamat siang, Bapak / Ibu. Perkenalkan saya dari Zopress. Untuk 2 bulan pertama, Bapak / Ibu tidak dikenakan komisi sama sekali, 0%, agar toko dapat beradaptasi dan berkembang terlebih dahulu.<br><br>Setelah 2 bulan, jika toko aktif, komisinya 3%. Jika toko berkembang dan dinilai baik oleh Pusat, komisinya menjadi 5%. Penentuan ini dilakukan oleh Pusat secara objektif berdasarkan kinerja toko."</div><div style="margin-top:14px"><p style="font-weight:700;color:#111827">Daftar Komisi Per Toko Anda - Satu Persatu:</p><div id="listKomisiPerToko" style="font-size:12px;margin-top:8px">Belum ada toko terdaftar.</div><button type="button" onclick="renderAll()" class="btn-white">Perbarui Daftar Toko</button></div></div>
 
-<div class="box"><p class="t">Komisi Lu - Bayar Cash</p><div id="listKomisiSaya" style="font-size:12px">Belum ada komisi.</div></div>
+<div class="guide"><h3>Komisi per <span>Warung</span></h3><p>Skema komisi: 0% untuk 2 bulan pertama, 3% untuk mitra aktif, 5% untuk mitra berkembang. Penentuan oleh Pusat. Mitra di bawah 2 bulan berlaku 0%.</p><div class="script-box"><b>Cara Menjelaskan Kepada Pemilik Warung / Restoran:</b><br><br>"Selamat siang, Bapak / Ibu. Perkenalkan saya dari Zopress. Untuk 2 bulan pertama, Bapak / Ibu tidak dikenakan komisi sama sekali, 0%, agar warung dapat beradaptasi dan berkembang terlebih dahulu.<br><br>Setelah 2 bulan, jika warung aktif, komisinya 3%. Jika warung berkembang dan dinilai baik oleh Pusat, komisinya menjadi 5%. Penentuan ini dilakukan oleh Pusat secara objektif berdasarkan kinerja warung."</div><div style="margin-top:14px"><p style="font-weight:700;color:#111827">Daftar Komisi Per Warung Anda - Satu Persatu:</p><div id="listKomisiPerWarung" style="font-size:12px;margin-top:8px">Belum ada warung terdaftar.</div><button type="button" onclick="renderAll()" class="btn-white">Perbarui Daftar Warung</button></div></div>
 
-<div class="box-merah"><p class="t" style="color:#D92D20">Aturan - Wajib Dibaca</p><p style="font-size:12px;line-height:1.8;color:#5A1A1A">
-1. Sales hanya daftarin, tidak bisa setujui sendiri.<br>
-2. Yang disetujui Pusat baru kehitung komisi Rp 25.000.<br>
+<div class="card"><p class="card-title">Data Yang Telah Anda Daftarkan</p><p class="card-sub">Berikut adalah riwayat pendaftaran yang telah Anda lakukan. Status akan diperbarui setelah diverifikasi oleh Pusat.</p><div id="listSaya" style="font-size:12px">Belum ada data.</div><button type="button" onclick="renderAll()" class="btn-white">Perbarui Data</button></div>
+
+<div class="card"><p class="card-title">Rincian Komisi - Pembayaran Cash</p><p class="card-sub">Komisi pendaftaran sebesar Rp 25.000 per data yang disetujui, dibayarkan secara cash oleh Pusat.</p><div id="listKomisiSaya" style="font-size:12px">Belum ada komisi.</div></div>
+
+<div class="rule"><h3>Ketentuan & Aturan Sales</h3><p>
+1. Sales bertugas melakukan pendaftaran, sedangkan persetujuan sepenuhnya merupakan kewenangan Pusat.<br>
+2. Komisi pendaftaran sebesar Rp 25.000 akan dihitung untuk setiap data yang telah disetujui oleh Pusat.<br>
 3. 1 Driver disetujui = Rp 25.000<br>
 4. 1 Warung / Restoran disetujui = Rp 25.000<br>
 5. 1 Toko disetujui = Rp 25.000<br>
-6. Komisi dibayar <b>CASH</b> oleh Pusat, langsung ke Sales.<br>
-7. Data palsu / duplikat tidak dihitung komisinya.<br>
-8. Sales tidak bisa liat data Pusat, omzet, dan Table Sales.
+6. Komisi pendaftaran dibayarkan secara <b>Cash</b> oleh Pusat langsung kepada Sales.<br>
+7. Untuk komisi per toko dan per warung (0% / 3% / 5%), ketentuannya mengikuti panduan Komisi Per Toko dan Komisi Per Warung di atas.<br>
+8. Data yang tidak valid, tidak lengkap, atau duplikat tidak akan dihitung komisinya.<br>
+9. Sales tidak memiliki akses ke data Pusat, omzet, maupun Table Sales.<br>
+Terima kasih atas kerja sama Anda.
 </p></div>
 
-<div class="box" style="text-align:center"><button type="button" onclick="bukaPusatRahasia()" class="btn-black btn-small">Masuk Pusat</button><p style="font-size:11px;color:#888">Khusus Pusat. Sales tidak bisa masuk tanpa PIN Pusat.</p></div>
-
-<div id="boxPusatRahasia" class="box hidden" style="border:1.5px solid #4A1D8A"><p class="t">Masuk Pusat - Rahasia</p><p style="font-size:12px;color:#6B6480">Isi PIN Pusat untuk buka akses Pusat.</p><input id="pinPusatRahasia" type="password" placeholder="PIN Pusat" maxlength="4"><button type="button" onclick="cekPusatRahasia()" class="btn-green">Buka Pusat</button><p id="msgPusatRahasia" style="font-size:12px;color:#D92D20"></p>
-<div id="isiPusatRahasia" class="hidden">
-<p style="font-size:12px;line-height:1.7">Lu masuk sebagai <b>Pusat</b>. Di bawah ini lu bisa Setujui / Tolak, komisi Rp 25.000 otomatis ke catat, bayarnya <b>CASH</b>.</p>
-<div id="listMenunggu" style="font-size:12px">Memuat...</div>
-<div style="margin-top:12px"><p class="t">Table Komisi Sales - Bayar Cash - Rp 25.000</p><div id="listKomisiPusat" style="font-size:12px">Belum ada.</div></div>
-<button type="button" onclick="tutupPusatRahasia()" class="btn-black">Tutup Pusat Lagi</button>
-</div></div>
+<div class="footer">© 2026 ZOPRESS • Portal Sales • Ungu & Hijau • Seluruh data bersifat rahasia perusahaan</div>
 
 </div></div>
 <script>
 var SUPABASE_URL='https://cgbmeqosbbpfigboirgm.supabase.co';var SUPABASE_KEY='sb_publishable_HNTCFqm0xjAVgWwb1rELBg_eTzV7cd0';var supabaseClient=null;try{supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}catch(e){}
 function $id(i){return document.getElementById(i)}function ambil(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}function simpan(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function rp(n){return 'Rp '+(Number(n||0)).toLocaleString('id-ID')}
-var KOMISI_SALES = 25000;
 var userSaya=null;var fotoKTPData='';var fotoSIMData='';
+function tambahMenuWarung(nama,harga){
+  var wrap=$id('listMenuWarung');var div=document.createElement('div');div.className='menu-row';
+  div.innerHTML='<input class="menu-nama" placeholder="Nama Menu" value="'+(nama||'').replace(/"/g,'')+'"><input class="menu-harga harga" type="number" placeholder="Harga" value="'+(harga||'')+'"><button type="button" class="btn-hapus-menu" onclick="this.parentElement.remove()">X</button>';
+  wrap.appendChild(div);
+}
+function resetMenuWarung(){var w=$id('listMenuWarung');w.innerHTML='';tambahMenuWarung('','');}
+function ambilMenuWarung(){var out=[];document.querySelectorAll('#listMenuWarung .menu-row').forEach(function(r){var n=r.querySelector('.menu-nama').value.trim();var h=Number(r.querySelector('.menu-harga').value||0);if(n)out.push({nama_menu:n,harga:h});});return out;}
+function hitungUsiaBulan(tglStr){
+  if(!tglStr)return 0;var d=new Date(tglStr);if(isNaN(d))return 0;var now=new Date();var bulan=(now.getFullYear()-d.getFullYear())*12+(now.getMonth()-d.getMonth());if(now.getDate()<d.getDate())bulan--;return Math.max(0,bulan);
+}
 function loginSales(){
   var nama=$id('loginNama').value.trim(),hp=$id('loginHP').value.trim(),pin=$id('loginPIN').value.trim();
-  if(!nama||!hp||hp.length<10){alert('Nama + HP Sales belum lengkap.');return}
-  if(pin!=='1234'){alert('PIN Sales salah. PIN default 1234.');return}
+  if(!nama||!hp||hp.length<10){alert('Mohon lengkapi Nama dan Nomor HP Sales terlebih dahulu.');return}
+  if(pin!=='1234'){alert('PIN Sales tidak sesuai. Silakan coba kembali atau hubungi Pusat.');return}
   userSaya={nama:nama,hp:hp,role:'sales'};simpan('zopress_user_sales',userSaya);
   $id('lockScreen').classList.add('hidden');$id('mainApp').classList.remove('hidden');renderAll();
 }
 function logout(){localStorage.removeItem('zopress_user_sales');userSaya=null;location.reload()}
-function bukaPusatRahasia(){var box=$id('boxPusatRahasia');box.classList.remove('hidden');box.scrollIntoView({behavior:'smooth'});}
-function cekPusatRahasia(){var pin=$id('pinPusatRahasia').value.trim();if(pin!=='8198'){$id('msgPusatRahasia').innerText='PIN Pusat salah. Sales tidak bisa masuk.';return}$id('msgPusatRahasia').innerText='';$id('isiPusatRahasia').classList.remove('hidden');renderMenunggu();renderKomisiPusat();}
-function tutupPusatRahasia(){$id('boxPusatRahasia').classList.add('hidden');$id('isiPusatRahasia').classList.add('hidden');$id('pinPusatRahasia').value='';}
 function bacaFile(inputId,cb){var f=$id(inputId).files[0];if(!f){cb('');return}var r=new FileReader();r.onload=function(e){cb(e.target.result)};r.readAsDataURL(f);}
 if($id('s_dFotoKTP'))$id('s_dFotoKTP').addEventListener('change',function(){bacaFile('s_dFotoKTP',function(d){fotoKTPData=d;var p=$id('prevKTP');if(d){p.src=d;p.classList.remove('hidden');}});});
 if($id('s_dFotoSIM'))$id('s_dFotoSIM').addEventListener('change',function(){bacaFile('s_dFotoSIM',function(d){fotoSIMData=d;var p=$id('prevSIM');if(d){p.src=d;p.classList.remove('hidden');}});});
-function catatKomisiSales(salesHP,salesNama,jenis,namaItem){
-  if(!salesHP)return;var list=ambil('zopress_komisi_sales',[]);
-  if(list.some(function(x){return x.sales_hp===salesHP&&x.jenis===jenis&&x.nama===namaItem}))return;
-  list.unshift({sales_hp:salesHP,sales_nama:salesNama,jenis:jenis,nama:namaItem,komisi:KOMISI_SALES,status:'BELUM DIBAYAR',bayar_via:'CASH',waktu:new Date().toLocaleString('id-ID')});
-  simpan('zopress_komisi_sales',list);
-}
 async function daftarDriverBySales(){
   var n=$id('s_dNama').value.trim(),h=$id('s_dHP').value.trim(),p=$id('s_dPlat').value.trim(),ktp=$id('s_dKTP').value.trim(),pin=$id('s_dPIN').value.trim();
   var editHP=$id('editDriverHP').value;
-  if(!n||n.length<3){alert('Nama driver minimal 3 huruf.');return}
-  if(!h||h.length<10){alert('HP driver belum valid.');return}
-  if(ktp.length!==16){alert('KTP harus 16 digit.');return}
-  if(pin.length!==4){alert('PIN driver harus 4 digit.');return}
+  if(!n||n.length<3){alert('Mohon isi Nama Driver minimal 3 huruf.');return}
+  if(!h||h.length<10){alert('Mohon isi Nomor HP Driver dengan benar.');return}
+  if(ktp.length!==16){alert('Nomor KTP harus terdiri dari 16 digit.');return}
+  if(pin.length!==4){alert('PIN Driver harus terdiri dari 4 digit.');return}
   var data={nama:n,hp:h,plat:p.toUpperCase(),alamat:$id('s_dAlamat').value,layanan:$id('s_dLayanan').value,ktp:ktp,sim:$id('s_dSIM').value,pin:pin,status:'MENUNGGU',rating:0,online:false,foto_ktp:fotoKTPData,foto_sim:fotoSIMData,sales_nama:userSaya.nama,sales_hp:userSaya.hp};
   var l=ambil('zopress_drivers',[]);
   if(editHP){
     l=l.map(function(d){if(d.hp===editHP){data.status=d.status;data.foto_ktp=data.foto_ktp||d.foto_ktp;data.foto_sim=data.foto_sim||d.foto_sim;return data}return d});
-    $id('hasilDaftarSales').innerText='Driver '+n+' berhasil di-edit.';
+    $id('hasilDaftarSales').innerText='Data Driver '+n+' berhasil diperbarui. Terima kasih.';
   } else {
-    if(l.some(function(d){return d.hp===h})){alert('HP driver ini sudah terdaftar. Pakai Edit kalau mau ubah.');return}
+    if(l.some(function(d){return d.hp===h})){alert('Nomor HP Driver ini sudah terdaftar. Silakan gunakan tombol Edit untuk mengubah data.');return}
     try{if(supabaseClient){var res=await supabaseClient.from('drivers').upsert([data],{onConflict:'hp'});if(res.error){alert(res.error.message);return}}}catch(e){}
-    l.unshift(data);$id('hasilDaftarSales').innerText='Driver '+n+' berhasil didaftarin. Menunggu persetujuan Pusat. Komisi Rp 25.000 Cash kalau disetujui.';
+    l.unshift(data);$id('hasilDaftarSales').innerText='Driver '+n+' berhasil didaftarkan. Menunggu persetujuan dari Pusat. Komisi Rp 25.000 Cash akan diberikan jika disetujui.';
   }
-  simpan('zopress_drivers',l);
-  batalEditDriver();renderAll();
+  simpan('zopress_drivers',l);batalEditDriver();renderAll();
 }
-function batalEditDriver(){$id('editDriverHP').value='';$id('btnDriver').innerText='Daftarin Driver Ini';$id('btnBatalDriver').classList.add('hidden');fotoKTPData='';fotoSIMData='';$id('prevKTP').classList.add('hidden');$id('prevSIM').classList.add('hidden');['s_dNama','s_dHP','s_dPlat','s_dAlamat','s_dKTP','s_dSIM','s_dPIN'].forEach(function(id){$id(id).value=''});$id('s_dFotoKTP').value='';$id('s_dFotoSIM').value='';}
+function batalEditDriver(){$id('editDriverHP').value='';$id('btnDriver').innerText='Daftarkan Driver';$id('btnBatalDriver').classList.add('hidden');fotoKTPData='';fotoSIMData='';$id('prevKTP').classList.add('hidden');$id('prevSIM').classList.add('hidden');['s_dNama','s_dHP','s_dPlat','s_dAlamat','s_dKTP','s_dSIM','s_dPIN'].forEach(function(id){$id(id).value=''});$id('s_dFotoKTP').value='';$id('s_dFotoSIM').value='';}
 function editDriver(hp){
   var d=ambil('zopress_drivers',[]).find(function(x){return x.hp===hp});if(!d)return;
   $id('s_dNama').value=d.nama;$id('s_dHP').value=d.hp;$id('s_dPlat').value=d.plat||'';$id('s_dAlamat').value=d.alamat||'';$id('s_dLayanan').value=d.layanan||'ZoRide';$id('s_dKTP').value=d.ktp||'';$id('s_dSIM').value=d.sim||'';$id('s_dPIN').value=d.pin||'';
   fotoKTPData=d.foto_ktp||'';fotoSIMData=d.foto_sim||'';
   if(fotoKTPData){$id('prevKTP').src=fotoKTPData;$id('prevKTP').classList.remove('hidden');}
   if(fotoSIMData){$id('prevSIM').src=fotoSIMData;$id('prevSIM').classList.remove('hidden');}
-  $id('editDriverHP').value=hp;$id('btnDriver').innerText='Simpan Edit Driver';$id('btnBatalDriver').classList.remove('hidden');
-  window.scrollTo({top:0,behavior:'smooth'});alert('Mode Edit Driver: '+d.nama);
+  $id('editDriverHP').value=hp;$id('btnDriver').innerText='Simpan Perubahan Driver';$id('btnBatalDriver').classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});alert('Mode Edit Driver: '+d.nama+'. Silakan ubah data yang diperlukan.');
 }
 async function hapusDriver(hp){
-  if(!confirm('Hapus driver ini?'))return;
+  if(!confirm('Apakah Anda yakin ingin menghapus data driver ini?'))return;
   try{if(supabaseClient){await supabaseClient.from('drivers').delete().eq('hp',hp);}}catch(e){}
   var l=ambil('zopress_drivers',[]).filter(function(d){return d.hp!==hp});simpan('zopress_drivers',l);renderAll();
 }
 async function daftarWarungBySales(){
   var nama=$id('s_wNama').value.trim(),pemilik=$id('s_wPemilik').value.trim(),wa=$id('s_wWA').value.trim(),alamat=$id('s_wAlamat').value.trim();
   var editNama=$id('editWarungNama').value;
-  if(!nama||!pemilik||!wa||!alamat){alert('Lengkapi Nama Warung / Restoran, Pemilik, WA, Alamat.');return}
-  var data={nama_warung:nama,pemilik:pemilik,no_wa:wa,alamat:alamat,kategori:$id('s_wKategori').value,status:'MENUNGGU',sales_nama:userSaya.nama,sales_hp:userSaya.hp};
+  var menus=ambilMenuWarung();
+  if(!nama||!pemilik||!wa||!alamat){alert('Mohon lengkapi Nama Warung / Restoran, Pemilik, WA, dan Alamat terlebih dahulu.');return}
+  if(!menus.length){alert('Mohon isi minimal 1 menu terlebih dahulu.');return}
+  var data={nama_warung:nama,pemilik:pemilik,no_wa:wa,alamat:alamat,kategori:$id('s_wKategori').value,status:'MENUNGGU',sales_nama:userSaya.nama,sales_hp:userSaya.hp,menus:menus,tanggal_daftar:new Date().toISOString(),komisi_persen:0,komisi_status:'2 BULAN AWAL - 0%'};
   var l=ambil('zopress_warung_sales',[]);
-  if(editNama){l=l.map(function(w){if(w.nama_warung===editNama){data.status=w.status;return data}return w});$id('hasilWarungSales').innerText='Warung / Restoran berhasil di-edit.';}
+  if(editNama){l=l.map(function(w){if(w.nama_warung===editNama){data.status=w.status;data.tanggal_daftar=w.tanggal_daftar||data.tanggal_daftar;data.komisi_persen=w.komisi_persen||0;data.komisi_status=w.komisi_status||data.komisi_status;return data}return w});$id('hasilWarungSales').innerText='Data Warung / Restoran berhasil diperbarui. Total menu: '+menus.length+'. Terima kasih.';}
   else{
-    try{if(supabaseClient){var res=await supabaseClient.from('warung_zopress').insert(data).select().single();if(res.error){alert(res.error.message);return}var wid=res.data.id;if($id('s_wMenu1').value.trim()){await supabaseClient.from('menu_warung').insert([{warung_id:wid,nama_menu:$id('s_wMenu1').value.trim(),harga:Number($id('s_wHarga1').value||0)}]);}if($id('s_wMenu2').value.trim()){await supabaseClient.from('menu_warung').insert([{warung_id:wid,nama_menu:$id('s_wMenu2').value.trim(),harga:Number($id('s_wHarga2').value||0)}]);}}}catch(e){}
-    l.unshift(data);$id('hasilWarungSales').innerText='Warung / Restoran '+nama+' berhasil didaftarin. Menunggu persetujuan Pusat. Komisi Rp 25.000 Cash kalau disetujui.';
+    try{if(supabaseClient){var res=await supabaseClient.from('warung_zopress').insert({nama_warung:nama,pemilik:pemilik,no_wa:wa,alamat:alamat,kategori:$id('s_wKategori').value,status:'MENUNGGU',sales_nama:userSaya.nama,sales_hp:userSaya.hp}).select().single();if(res.error){alert(res.error.message);return}var wid=res.data.id;for(var i=0;i<menus.length;i++){await supabaseClient.from('menu_warung').insert([{warung_id:wid,nama_menu:menus[i].nama_menu,harga:menus[i].harga}]);}}}catch(e){}
+    l.unshift(data);$id('hasilWarungSales').innerText='Warung / Restoran '+nama+' berhasil didaftarkan. '+menus.length+' menu. Menunggu persetujuan dari Pusat. Komisi Rp 25.000 Cash akan diberikan jika disetujui.';
   }
   simpan('zopress_warung_sales',l);batalEditWarung();renderAll();
 }
-function batalEditWarung(){$id('editWarungNama').value='';$id('btnWarung').innerText='Daftarin Warung / Restoran Ini';$id('btnBatalWarung').classList.add('hidden');['s_wNama','s_wPemilik','s_wWA','s_wAlamat','s_wMenu1','s_wHarga1','s_wMenu2','s_wHarga2'].forEach(function(id){$id(id).value=''});}
+function batalEditWarung(){$id('editWarungNama').value='';$id('btnWarung').innerText='Daftarkan Warung / Restoran';$id('btnBatalWarung').classList.add('hidden');['s_wNama','s_wPemilik','s_wWA','s_wAlamat'].forEach(function(id){$id(id).value=''});resetMenuWarung();}
 function editWarung(nama){
   var w=ambil('zopress_warung_sales',[]).find(function(x){return x.nama_warung===nama});if(!w)return;
   $id('s_wNama').value=w.nama_warung;$id('s_wPemilik').value=w.pemilik;$id('s_wWA').value=w.no_wa;$id('s_wAlamat').value=w.alamat;$id('s_wKategori').value=w.kategori||'Lainnya';
-  $id('editWarungNama').value=nama;$id('btnWarung').innerText='Simpan Edit Warung';$id('btnBatalWarung').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});
+  var wrap=$id('listMenuWarung');wrap.innerHTML='';
+  var ms=w.menus&&w.menus.length?w.menus:[{nama_menu:'',harga:''}];
+  ms.forEach(function(m){tambahMenuWarung(m.nama_menu,m.harga)});
+  $id('editWarungNama').value=nama;$id('btnWarung').innerText='Simpan Perubahan Warung';$id('btnBatalWarung').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});
 }
-function hapusWarung(nama){if(!confirm('Hapus warung / restoran ini?'))return;var l=ambil('zopress_warung_sales',[]).filter(function(w){return w.nama_warung!==nama});simpan('zopress_warung_sales',l);renderAll();}
+function hapusWarung(nama){if(!confirm('Apakah Anda yakin ingin menghapus data warung / restoran ini?'))return;var l=ambil('zopress_warung_sales',[]).filter(function(w){return w.nama_warung!==nama});simpan('zopress_warung_sales',l);renderAll();}
 async function daftarTokoBySales(){
-  var nama=$id('s_tNama').value.trim();if(!nama){alert('Isi Nama Toko.');return}
+  var nama=$id('s_tNama').value.trim();if(!nama){alert('Mohon isi Nama Toko terlebih dahulu.');return}
   var editNama=$id('editTokoNama').value;
-  var data={nama_toko:nama,pemilik:$id('s_tPemilik').value,no_wa:$id('s_tWA').value,alamat:$id('s_tAlamat').value,kategori:$id('s_tKategori').value,status:'MENUNGGU',sales_nama:userSaya.nama,sales_hp:userSaya.hp};
+  var data={nama_toko:nama,pemilik:$id('s_tPemilik').value,no_wa:$id('s_tWA').value,alamat:$id('s_tAlamat').value,kategori:$id('s_tKategori').value,status:'MENUNGGU',sales_nama:userSaya.nama,sales_hp:userSaya.hp,tanggal_daftar:new Date().toISOString(),komisi_persen:0,komisi_status:'2 BULAN AWAL - 0%'};
   var l=ambil('zopress_toko_sales',[]);
-  if(editNama){l=l.map(function(t){if(t.nama_toko===editNama){data.status=t.status;return data}return t});$id('hasilTokoSales').innerText='Toko berhasil di-edit.';}
-  else{try{if(supabaseClient){var res=await supabaseClient.from('toko_zopress').insert(data);if(res.error){alert(res.error.message);return}}}catch(e){}l.unshift(data);$id('hasilTokoSales').innerText='Toko '+nama+' berhasil didaftarin. Menunggu persetujuan Pusat. Komisi Rp 25.000 Cash kalau disetujui.';}
+  if(editNama){l=l.map(function(t){if(t.nama_toko===editNama){data.status=t.status;data.tanggal_daftar=t.tanggal_daftar||data.tanggal_daftar;data.komisi_persen=t.komisi_persen||0;data.komisi_status=t.komisi_status||data.komisi_status;return data}return t});$id('hasilTokoSales').innerText='Data Toko berhasil diperbarui. Terima kasih.';}
+  else{try{if(supabaseClient){var res=await supabaseClient.from('toko_zopress').insert({nama_toko:nama,pemilik:$id('s_tPemilik').value,no_wa:$id('s_tWA').value,alamat:$id('s_tAlamat').value,kategori:$id('s_tKategori').value,status:'MENUNGGU',sales_nama:userSaya.nama,sales_hp:userSaya.hp});if(res.error){alert(res.error.message);return}}}catch(e){}l.unshift(data);$id('hasilTokoSales').innerText='Toko '+nama+' berhasil didaftarkan. Menunggu persetujuan dari Pusat. Komisi pendaftaran Rp 25.000 Cash akan diberikan jika disetujui. Komisi per toko mengikuti skema 0% / 3% / 5%.';}
   simpan('zopress_toko_sales',l);batalEditToko();renderAll();
 }
-function batalEditToko(){$id('editTokoNama').value='';$id('btnToko').innerText='Daftarin Toko Ini';$id('btnBatalToko').classList.add('hidden');['s_tNama','s_tPemilik','s_tWA','s_tAlamat'].forEach(function(id){$id(id).value=''});}
+function batalEditToko(){$id('editTokoNama').value='';$id('btnToko').innerText='Daftarkan Toko';$id('btnBatalToko').classList.add('hidden');['s_tNama','s_tPemilik','s_tWA','s_tAlamat'].forEach(function(id){$id(id).value=''});}
 function editToko(nama){
   var t=ambil('zopress_toko_sales',[]).find(function(x){return x.nama_toko===nama});if(!t)return;
   $id('s_tNama').value=t.nama_toko;$id('s_tPemilik').value=t.pemilik;$id('s_tWA').value=t.no_wa;$id('s_tAlamat').value=t.alamat;$id('s_tKategori').value=t.kategori||'Lainnya';
-  $id('editTokoNama').value=nama;$id('btnToko').innerText='Simpan Edit Toko';$id('btnBatalToko').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});
+  $id('editTokoNama').value=nama;$id('btnToko').innerText='Simpan Perubahan Toko';$id('btnBatalToko').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});
 }
-function hapusToko(nama){if(!confirm('Hapus toko ini?'))return;var l=ambil('zopress_toko_sales',[]).filter(function(t){return t.nama_toko!==nama});simpan('zopress_toko_sales',l);renderAll();}
+function hapusToko(nama){if(!confirm('Apakah Anda yakin ingin menghapus data toko ini?'))return;var l=ambil('zopress_toko_sales',[]).filter(function(t){return t.nama_toko!==nama});simpan('zopress_toko_sales',l);renderAll();}
+function statusBadge(s){if(s==='DISETUJUI')return '<span class="status st-disetujui">DISETUJUI</span>';if(s==='DITOLAK')return '<span class="status st-ditolak">DITOLAK</span>';return '<span class="status st-menunggu">MENUNGGU</span>';}
 function renderAll(){
   if(!userSaya)return;
   if($id('namaTampil'))$id('namaTampil').innerText=userSaya.nama;
@@ -179,54 +194,47 @@ function renderAll(){
   var warungSales=ambil('zopress_warung_sales',[]).filter(function(w){return w.sales_hp===userSaya.hp});
   var tokoSales=ambil('zopress_toko_sales',[]).filter(function(t){return t.sales_hp===userSaya.hp});
   var html='';
-  html+=drivers.map(function(d){var foto='';if(d.foto_ktp)foto+='<br><img src="'+d.foto_ktp+'" class="foto">';if(d.foto_sim)foto+='<br><img src="'+d.foto_sim+'" class="foto">';return '<div class="item"><b>DRIVER - '+d.nama+'</b> • '+d.hp+' • '+d.plat+'<br>Status: '+d.status+foto+'<br><button class="btn-kuning btn-small" onclick="editDriver(\''+d.hp+'\')">Edit</button><button class="btn-red btn-small" onclick="hapusDriver(\''+d.hp+'\')">Hapus</button></div>'}).join('');
-  html+=warungSales.map(function(w){return '<div class="item"><b>WARUNG / RESTORAN - '+w.nama_warung+'</b> • '+w.pemilik+'<br>Status: '+w.status+'<br><button class="btn-kuning btn-small" onclick="editWarung(\''+w.nama_warung.replace(/\'/g,'')+'\')">Edit</button><button class="btn-red btn-small" onclick="hapusWarung(\''+w.nama_warung.replace(/\'/g,'')+'\')">Hapus</button></div>'}).join('');
-  html+=tokoSales.map(function(t){return '<div class="item"><b>TOKO - '+t.nama_toko+'</b> • '+t.pemilik+'<br>Status: '+t.status+'<br><button class="btn-kuning btn-small" onclick="editToko(\''+t.nama_toko.replace(/\'/g,'')+'\')">Edit</button><button class="btn-red btn-small" onclick="hapusToko(\''+t.nama_toko.replace(/\'/g,'')+'\')">Hapus</button></div>'}).join('');
-  if($id('listSaya'))$id('listSaya').innerHTML=html||'Belum ada.';
-  var htmlK=komisiList.map(function(x){return '<div class="item"><b>'+x.jenis.toUpperCase()+' - '+x.nama+'</b><br>Komisi: '+rp(x.komisi)+' • Bayar: CASH • Status: '+(x.status==='DIBAYAR CASH'?'✅ DIBAYAR CASH':'⏳ BELUM DIBAYAR CASH')+'<br>'+x.waktu+'</div>'}).join('');
+  html+=drivers.map(function(d){var foto='';if(d.foto_ktp)foto+='<br><img src="'+d.foto_ktp+'" class="foto">';if(d.foto_sim)foto+='<br><img src="'+d.foto_sim+'" class="foto">';return '<div class="item"><b>DRIVER - '+d.nama+'</b> • '+d.hp+' • '+d.plat+'<br>Status: '+statusBadge(d.status)+foto+'<br><button class="btn-kuning btn-small" onclick="editDriver(\''+d.hp+'\')">Edit</button><button class="btn-red btn-small" onclick="hapusDriver(\''+d.hp+'\')">Hapus</button></div>'}).join('');
+  html+=warungSales.map(function(w){var m='';if(w.menus&&w.menus.length){m='<br>Menu: '+w.menus.map(function(x){return x.nama_menu+' ('+rp(x.harga)+')'}).join(', ');}return '<div class="item"><b>WARUNG / RESTORAN - '+w.nama_warung+'</b> • '+w.pemilik+m+'<br>Status: '+statusBadge(w.status)+'<br><button class="btn-kuning btn-small" onclick="editWarung(\''+w.nama_warung.replace(/\'/g,'')+'\')">Edit</button><button class="btn-red btn-small" onclick="hapusWarung(\''+w.nama_warung.replace(/\'/g,'')+'\')">Hapus</button></div>'}).join('');
+  html+=tokoSales.map(function(t){return '<div class="item"><b>TOKO - '+t.nama_toko+'</b> • '+t.pemilik+'<br>Status: '+statusBadge(t.status)+'<br><button class="btn-kuning btn-small" onclick="editToko(\''+t.nama_toko.replace(/\'/g,'')+'\')">Edit</button><button class="btn-red btn-small" onclick="hapusToko(\''+t.nama_toko.replace(/\'/g,'')+'\')">Hapus</button></div>'}).join('');
+  if($id('listSaya'))$id('listSaya').innerHTML=html||'Belum ada data.';
+  var htmlK=komisiList.map(function(x){return '<div class="item"><b>'+x.jenis.toUpperCase()+' - '+x.nama+'</b><br>Komisi Pendaftaran: '+rp(x.komisi)+' • Pembayaran: CASH • Status: '+(x.status==='DIBAYAR CASH'?'✅ SUDAH DIBAYAR CASH':'⏳ BELUM DIBAYAR CASH')+'<br>'+x.waktu+'</div>'}).join('');
   if($id('listKomisiSaya'))$id('listKomisiSaya').innerHTML=htmlK||'Belum ada komisi.';
+  var htmlT='';
+  if(!tokoSales.length){htmlT='Belum ada toko terdaftar.';}
+  else{
+    htmlT=tokoSales.map(function(t){
+      var usia=hitungUsiaBulan(t.tanggal_daftar||t.waktu||'');
+      var persen=0;var ket='2 Bulan Awal - 0%';
+      if(usia>=2){
+        if(t.komisi_persen===5){persen=5;ket='Berkembang - 5% (Ditentukan Pusat)';}
+        else if(t.komisi_persen===3){persen=3;ket='Aktif - 3% (Ditentukan Pusat)';}
+        else{persen=0;ket='Sudah 2 Bulan - Menunggu Penentuan Pusat (3% / 5%)';}
+      }
+      var tglTampil='-';try{if(t.tanggal_daftar)tglTampil=new Date(t.tanggal_daftar).toLocaleDateString('id-ID');}catch(e){}
+      return '<div class="item"><b>TOKO - '+t.nama_toko+'</b> • '+t.pemilik+'<br>Tanggal Daftar: '+tglTampil+' • Usia: '+usia+' bulan<br>Komisi Per Toko: <b>'+persen+'%</b> • '+ket+'<br>Status: '+statusBadge(t.status)+'</div>';
+    }).join('');
+  }
+  if($id('listKomisiPerToko'))$id('listKomisiPerToko').innerHTML=htmlT;
+  var htmlW='';
+  if(!warungSales.length){htmlW='Belum ada warung terdaftar.';}
+  else{
+    htmlW=warungSales.map(function(w){
+      var usia=hitungUsiaBulan(w.tanggal_daftar||w.waktu||'');
+      var persen=0;var ket='2 Bulan Awal - 0%';
+      if(usia>=2){
+        if(w.komisi_persen===5){persen=5;ket='Berkembang - 5% (Ditentukan Pusat)';}
+        else if(w.komisi_persen===3){persen=3;ket='Aktif - 3% (Ditentukan Pusat)';}
+        else{persen=0;ket='Sudah 2 Bulan - Menunggu Penentuan Pusat (3% / 5%)';}
+      }
+      var tglTampil='-';try{if(w.tanggal_daftar)tglTampil=new Date(w.tanggal_daftar).toLocaleDateString('id-ID');}catch(e){}
+      return '<div class="item"><b>WARUNG - '+w.nama_warung+'</b> • '+w.pemilik+'<br>Tanggal Daftar: '+tglTampil+' • Usia: '+usia+' bulan<br>Komisi Per Warung: <b>'+persen+'%</b> • '+ket+'<br>Status: '+statusBadge(w.status)+'</div>';
+    }).join('');
+  }
+  if($id('listKomisiPerWarung'))$id('listKomisiPerWarung').innerHTML=htmlW;
 }
-function renderMenunggu(){
-  var el=$id('listMenunggu');if(!el)return;
-  var drivers=ambil('zopress_drivers',[]).filter(function(d){return d.status==='MENUNGGU'});
-  var warung=ambil('zopress_warung_sales',[]).filter(function(w){return w.status==='MENUNGGU'});
-  var toko=ambil('zopress_toko_sales',[]).filter(function(t){return t.status==='MENUNGGU'});
-  var html='';
-  html+=drivers.map(function(d){return '<div class="item"><b>DRIVER - '+d.nama+'</b> • '+d.hp+' • '+d.plat+' • Sales: '+(d.sales_nama||'-')+'<br><button class="btn-green btn-small" onclick="setujuiDriverPusat(\''+d.hp+'\')">Setujui + Rp 25.000 Cash</button> <button class="btn-red btn-small" onclick="tolakDriverPusat(\''+d.hp+'\')">Tolak</button></div>'}).join('');
-  html+=warung.map(function(w){return '<div class="item"><b>WARUNG - '+w.nama_warung+'</b> • '+w.pemilik+' • Sales: '+(w.sales_nama||'-')+'<br><button class="btn-green btn-small" onclick="setujuiWarungPusat(\''+w.nama_warung.replace(/\'/g,'')+'\')">Setujui + Rp 25.000 Cash</button> <button class="btn-red btn-small" onclick="tolakWarungPusat(\''+w.nama_warung.replace(/\'/g,'')+'\')">Tolak</button></div>'}).join('');
-  html+=toko.map(function(t){return '<div class="item"><b>TOKO - '+t.nama_toko+'</b> • '+t.pemilik+' • Sales: '+(t.sales_nama||'-')+'<br><button class="btn-green btn-small" onclick="setujuiTokoPusat(\''+t.nama_toko.replace(/\'/g,'')+'\')">Setujui + Rp 25.000 Cash</button> <button class="btn-red btn-small" onclick="tolakTokoPusat(\''+t.nama_toko.replace(/\'/g,'')+'\')">Tolak</button></div>'}).join('');
-  el.innerHTML=html||'Tidak ada yang menunggu.';
-}
-function renderKomisiPusat(){
-  var el=$id('listKomisiPusat');if(!el)return;
-  var list=ambil('zopress_komisi_sales',[]);
-  if(!list.length){el.innerHTML='Belum ada komisi.';return}
-  var total=list.reduce(function(a,x){return a+(x.komisi||0)},0);
-  var dibayar=list.filter(function(x){return x.status==='DIBAYAR CASH'}).reduce(function(a,x){return a+(x.komisi||0)},0);
-  var belum=total-dibayar;
-  el.innerHTML='<p>Total: <b>'+rp(total)+'</b> • Udah Dibayar Cash: <b style="color:#0A8A2A">'+rp(dibayar)+'</b> • Belum: <b style="color:#D92D20">'+rp(belum)+'</b></p>'+list.map(function(x,i){return '<div class="item"><b>'+x.sales_nama+'</b> ('+x.sales_hp+') • '+x.jenis+': '+x.nama+'<br>Komisi: '+rp(x.komisi)+' • Bayar: CASH • '+x.status+'<br>'+(x.status!=='DIBAYAR CASH'?'<button class="btn-green btn-small" onclick="bayarKomisiPusat('+i+')">Sudah Dibayar Cash</button>':'✅ LUNAS CASH')+'</div>'}).join('');
-}
-function bayarKomisiPusat(i){if(!confirm('Yakin sudah bayar CASH ke Sales?'))return;var l=ambil('zopress_komisi_sales',[]);if(l[i]){l[i].status='DIBAYAR CASH';l[i].bayar_via='CASH';simpan('zopress_komisi_sales',l);}renderKomisiPusat();renderAll();}
-async function setujuiDriverPusat(hp){
-  if(supabaseClient){try{await supabaseClient.from('drivers').update({status:'DISETUJUI'}).eq('hp',hp);}catch(e){}}
-  var l=ambil('zopress_drivers',[]).map(function(d){if(d.hp===hp){d.status='DISETUJUI';if(d.sales_hp)catatKomisiSales(d.sales_hp,d.sales_nama||'Sales','driver',d.nama);}return d});
-  simpan('zopress_drivers',l);renderAll();renderMenunggu();renderKomisiPusat();alert('Driver disetujui. Komisi Rp 25.000 Cash dicatat.');
-}
-async function tolakDriverPusat(hp){
-  if(supabaseClient){try{await supabaseClient.from('drivers').update({status:'DITOLAK'}).eq('hp',hp);}catch(e){}}
-  var l=ambil('zopress_drivers',[]).map(function(d){if(d.hp===hp)d.status='DITOLAK';return d});simpan('zopress_drivers',l);renderAll();renderMenunggu();
-}
-async function setujuiWarungPusat(nama){
-  if(supabaseClient){try{await supabaseClient.from('warung_zopress').update({status:'AKTIF'}).eq('nama_warung',nama);}catch(e){}}
-  var l=ambil('zopress_warung_sales',[]).map(function(w){if(w.nama_warung===nama){w.status='DISETUJUI';if(w.sales_hp)catatKomisiSales(w.sales_hp,w.sales_nama||'Sales','warung',w.nama_warung);}return w});simpan('zopress_warung_sales',l);renderAll();renderMenunggu();renderKomisiPusat();alert('Warung disetujui. Komisi Rp 25.000 Cash dicatat.');
-}
-function tolakWarungPusat(nama){var l=ambil('zopress_warung_sales',[]).map(function(w){if(w.nama_warung===nama)w.status='DITOLAK';return w});simpan('zopress_warung_sales',l);renderAll();renderMenunggu();}
-async function setujuiTokoPusat(nama){
-  if(supabaseClient){try{await supabaseClient.from('toko_zopress').update({status:'AKTIF'}).eq('nama_toko',nama);}catch(e){}}
-  var l=ambil('zopress_toko_sales',[]).map(function(t){if(t.nama_toko===nama){t.status='DISETUJUI';if(t.sales_hp)catatKomisiSales(t.sales_hp,t.sales_nama||'Sales','toko',t.nama_toko);}return t});simpan('zopress_toko_sales',l);renderAll();renderMenunggu();renderKomisiPusat();alert('Toko disetujui. Komisi Rp 25.000 Cash dicatat.');
-}
-function tolakTokoPusat(nama){var l=ambil('zopress_toko_sales',[]).map(function(t){if(t.nama_toko===nama)t.status='DITOLAK';return t});simpan('zopress_toko_sales',l);renderAll();renderMenunggu();}
 window.addEventListener('load',function(){
+  resetMenuWarung();
   var u=ambil('zopress_user_sales',null);
   if(u){userSaya=u;$id('lockScreen').classList.add('hidden');$id('mainApp').classList.remove('hidden');renderAll();}
 });
