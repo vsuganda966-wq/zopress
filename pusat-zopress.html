@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZOPRESS | PUSAT</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Inter',system-ui,Arial,sans-serif;background:#F8F7FC;color:#1F2937;padding-bottom:48px}.wrap{max-width:720px;margin:0 auto}
+.header{background:#111827;color:#fff;padding:26px 22px;text-align:center;border-radius:0 0 24px 24px}.logo{font-size:32px;font-weight:800}.logo span{color:#4ADE80}.header-sub{font-size:10px;letter-spacing:4px;color:#9CA3AF;margin-top:6px}
+.card{background:#fff;padding:20px;border-radius:16px;margin:14px 12px;border:1px solid #F1EFFA;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.card-title{font-size:12px;font-weight:800;color:#111827;letter-spacing:.8px;margin:0 0 4px}.card-sub{font-size:12.5px;color:#6B7280;margin:0 0 12px;line-height:1.6}
+.kpi{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}.kpi div{background:#F8F7FC;border:1px solid #EDE9FE;border-radius:14px;padding:12px;text-align:center}.kpi b{font-size:20px;display:block}.kpi span{font-size:11px;color:#6B7280}
+input,select{width:100%;padding:12px 14px;border:1.5px solid #EDE9FE;border-radius:12px;background:#F9F8FF;font-size:14px;outline:none;margin:4px 0}button{width:100%;padding:12px;border:none;border-radius:12px;background:#111827;color:#fff;font-weight:700;font-size:14px;cursor:pointer;margin:6px 0}button:active{transform:scale(.98)}
+.btn-green{background:#16A34A}.btn-red{background:#DC2626}.btn-white{background:#fff;color:#111827;border:1.5px solid #DDD6FE}.btn-kuning{background:#F59E0B;color:#111827}.btn-small{width:auto;padding:8px 14px;font-size:12px;border-radius:999px;margin:6px 6px 0 0}
+.item{border:1px solid #EDE9FE;padding:14px;border-radius:14px;margin:10px 0;font-size:12.5px;background:#F9F8FF;line-height:1.7}.hidden{display:none!important}
+img.foto{width:100%;border-radius:12px;margin-top:8px;border:1px solid #E5E7EB}
+.status{padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700}.st-menunggu{background:#FEF3C7;color:#92400E}.st-disetujui{background:#DCFCE7;color:#166534}.st-ditolak{background:#FEE2E2;color:#991B1B}
+.tab-row{display:flex;gap:8px;margin-bottom:12px}.tab-row button{flex:1;padding:11px;margin:0}.tab-active{background:#111827!important;color:#fff!important}.tab-off{background:#F8F7FC!important;color:#111827!important;border:1.5px solid #DDD6FE!important}
+label.field{font-size:11px;font-weight:700;color:#374151;display:block;margin:10px 0 4px}
+.footer{text-align:center;font-size:11px;color:#9CA3AF;margin:18px 0}
+</style></head><body>
+<div class="wrap"><div class="header"><div class="logo">ZO<span>PRESS</span> PUSAT</div><div class="header-sub">HANYA UNTUK PUSAT &bull; JANGAN DIBAGIKAN KE SALES</div></div>
+
+<div id="lockPusat" class="card">
+<p class="card-title">MASUK PUSAT</p><p class="card-sub">Halaman ini hanya untuk Pusat. Jangan bagikan link ini ke Sales.</p>
+<label class="field">PIN Pusat</label><input id="pinPusat" type="password" placeholder="PIN Pusat" maxlength="6">
+<button onclick="loginPusat()">Masuk Pusat</button>
+<p style="font-size:11px;color:#9CA3AF;text-align:center">PIN default: 123456. Ganti di script: PIN_PUSAT</p>
+</div>
+
+<div id="mainPusat" class="hidden">
+<div class="card"><p class="card-title">RINGKASAN PUSAT - LANGSUNG DARI SUPABASE</p><div class="kpi"><div><b id="kSales">0</b><span>Total Sales</span></div><div><b id="kDriver">0</b><span>Driver</span></div><div><b id="kWarung">0</b><span>Warung</span></div><div><b id="kToko">0</b><span>Toko</span></div></div><button onclick="loadSemua()" class="btn-white">🔄 Refresh dari Supabase</button></div>
+
+<div class="card">
+<div class="tab-row"><button id="tabS" class="tab-active" onclick="showTab('sales')">SALES</button><button id="tabD" class="tab-off" onclick="showTab('driver')">DRIVER</button><button id="tabW" class="tab-off" onclick="showTab('warung')">WARUNG</button><button id="tabT" class="tab-off" onclick="showTab('toko')">TOKO</button><button id="tabK" class="tab-off" onclick="showTab('komisi')">KOMISI</button></div>
+<label class="field">Cari</label><input id="cariPusat" placeholder="Cari nama / HP / sales..." oninput="renderPusat()">
+<label class="field">Filter Status</label><select id="filterStatus" onchange="renderPusat()"><option value="SEMUA">Semua Status</option><option value="MENUNGGU">Menunggu</option><option value="DISETUJUI">Disetujui</option><option value="DITOLAK">Ditolak</option></select>
+<div id="listPusat">Memuat...</div>
+</div>
+
+<div class="card"><p class="card-title">BAYAR KOMISI CASH - SALES</p><p class="card-sub">Isi HP Sales, pilih data yang mau dibayar. Sales akan liat status DIBAYAR CASH di HP-nya.</p>
+<label class="field">HP Sales</label><input id="kom_hp" placeholder="HP Sales">
+<label class="field">Jenis</label><select id="kom_jenis"><option value="driver">Driver</option><option value="warung">Warung</option><option value="toko">Toko</option></select>
+<label class="field">Nama Driver / Warung / Toko</label><input id="kom_nama" placeholder="Nama">
+<label class="field">Komisi (Rp)</label><input id="kom_nominal" type="number" value="25000">
+<button onclick="bayarKomisi()" class="btn-green">Simpan Sebagai DIBAYAR CASH</button>
+</div>
+
+<div class="footer">© 2026 ZOPRESS PUSAT<br>Jangan bagikan link ini ke Sales</div>
+</div></div>
+<script>
+var SUPABASE_URL='https://cgbmeqosbbpfigboirgm.supabase.co';
+var SUPABASE_KEY='sb_publishable_HNTCFqm0xjAVgWwb1rELBg_eTzV7cd0';
+var PIN_PUSAT='123456';
+var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+var tabAktif='sales';var data={sales:[],driver:[],warung:[],toko:[],komisi:[]};
+function $id(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function rp(n){return 'Rp '+(Number(n||0)).toLocaleString('id-ID')}
+function statusBadge(s){if(s==='DISETUJUI')return '<span class="status st-disetujui">DISETUJUI</span>';if(s==='DITOLAK')return '<span class="status st-ditolak">DITOLAK</span>';return '<span class="status st-menunggu">MENUNGGU</span>'}
+function loginPusat(){if($id('pinPusat').value!==PIN_PUSAT){alert('PIN Pusat salah.');return}$id('lockPusat').classList.add('hidden');$id('mainPusat').classList.remove('hidden');loadSemua()}
+function showTab(t){tabAktif=t;['S','D','W','T','K'].forEach(function(k){$id('tab'+k).className='tab-off'});var m={sales:'S',driver:'D',warung:'W',toko:'T',komisi:'K'};$id('tab'+m[t]).className='tab-active';renderPusat()}
+async function loadSemua(){
+  $id('listPusat').innerText='Memuat dari Supabase...';
+  try{
+    var s=await supabaseClient.from('sales_zopress').select('*').order('created_at',{ascending:false});
+    var d=await supabaseClient.from('drivers').select('*').order('created_at',{ascending:false});
+    var w=await supabaseClient.from('warung_zopress').select('*').order('created_at',{ascending:false});
+    var t=await supabaseClient.from('toko_zopress').select('*').order('created_at',{ascending:false});
+    var k=await supabaseClient.from('komisi_sales').select('*').order('created_at',{ascending:false});
+    if(s.error) alert('Gagal load sales: '+s.error.message);
+    data.sales=s.data||[];data.driver=d.data||[];data.warung=w.data||[];data.toko=t.data||[];data.komisi=k.data||[];
+    $id('kSales').innerText=data.sales.length;$id('kDriver').innerText=data.driver.length;$id('kWarung').innerText=data.warung.length;$id('kToko').innerText=data.toko.length;
+    renderPusat();
+  }catch(e){alert('Gagal terhubung ke Supabase: '+e.message)}
+}
+function renderPusat(){
+  var cari=($id('cariPusat').value||'').toLowerCase();var filter=$id('filterStatus').value;
+  var list=data[tabAktif]||[];
+  var filt=list.filter(function(x){
+    if(filter!=='SEMUA' && tabAktif!=='komisi' && x.status!==filter) return false;
+    if(!cari) return true;
+    var txt=JSON.stringify(x).toLowerCase();return txt.indexOf(cari)>=0;
+  });
+  if(!filt.length){$id('listPusat').innerHTML='Belum ada data di tab ini.';return}
+  var html=filt.map(function(x){
+    var foto='';
+    if(x.foto_ktp) foto+='<br><img src="'+esc(x.foto_ktp)+'" class="foto">';
+    if(x.foto_sim) foto+='<br><img src="'+esc(x.foto_sim)+'" class="foto">';
+    if(x.foto_tempat) foto+='<br><img src="'+esc(x.foto_tempat)+'" class="foto">';
+    if(x.foto_menu) foto+='<br><img src="'+esc(x.foto_menu)+'" class="foto">';
+    if(x.foto_barang) foto+='<br><img src="'+esc(x.foto_barang)+'" class="foto">';
+    var nama=x.nama||x.nama_warung||x.nama_toko||'-';
+    var hp=x.hp||x.no_wa||'-';
+    var salesInfo=x.sales_nama?'<br>Sales: '+esc(x.sales_nama)+' ('+esc(x.sales_hp||'')+')':'';
+    var alasan=x.alasan_ditolak?'<br><span style="color:#991B1B">Alasan Ditolak: '+esc(x.alasan_ditolak)+'</span>':'';
+    var btn='';
+    if(tabAktif!=='komisi'){
+      btn='<br><button class="btn-green btn-small" onclick="setujui(\''+tabAktif+'\','+x.id+')">✅ Setujui</button><button class="btn-red btn-small" onclick="tolak(\''+tabAktif+'\','+x.id+')">❌ Tolak</button><button class="btn-white btn-small" onclick="hapusData(\''+tabAktif+'\','+x.id+')">Hapus</button>';
+    } else {
+      btn='<br>Komisi: '+rp(x.komisi)+' - '+esc(x.status);
+    }
+    return '<div class="item"><b>'+esc(nama)+'</b> &bull; '+esc(hp)+salesInfo+'<br>Status: '+statusBadge(x.status||x.status)+alasan+foto+btn+'</div>';
+  }).join('');
+  $id('listPusat').innerHTML=html;
+}
+async function setujui(tab,id){
+  var table={sales:'sales_zopress',driver:'drivers',warung:'warung_zopress',toko:'toko_zopress'}[tab];
+  var res=await supabaseClient.from(table).update({status:'DISETUJUI',alasan_ditolak:null}).eq('id',id);
+  if(res.error){alert('Gagal: '+res.error.message);return}
+  alert('Berhasil DISETUJUI. Sales sudah bisa liat di HP-nya setelah pencet Sinkron dari Pusat.');
+  loadSemua();
+}
+async function tolak(tab,id){
+  var alasan=prompt('Alasan ditolak:')||'Data tidak valid';
+  var table={sales:'sales_zopress',driver:'drivers',warung:'warung_zopress',toko:'toko_zopress'}[tab];
+  var res=await supabaseClient.from(table).update({status:'DITOLAK',alasan_ditolak:alasan}).eq('id',id);
+  if(res.error){alert('Gagal: '+res.error.message);return}
+  alert('Berhasil DITOLAK.');
+  loadSemua();
+}
+async function hapusData(tab,id){
+  if(!confirm('Yakin hapus?')) return;
+  var table={sales:'sales_zopress',driver:'drivers',warung:'warung_zopress',toko:'toko_zopress'}[tab];
+  await supabaseClient.from(table).delete().eq('id',id);
+  loadSemua();
+}
+async function bayarKomisi(){
+  var hp=$id('kom_hp').value.trim(),nama=$id('kom_nama').value.trim(),nominal=Number($id('kom_nominal').value||25000);
+  if(!hp||!nama){alert('Isi HP Sales dan Nama dulu.');return}
+  var sales=data.sales.find(function(s){return String(s.hp)===hp});
+  var res=await supabaseClient.from('komisi_sales').insert({sales_hp:hp,sales_nama:sales?sales.nama:'',jenis:$id('kom_jenis').value,nama:nama,komisi:nominal,status:'DIBAYAR CASH',waktu:new Date().toLocaleDateString('id-ID')});
+  if(res.error){alert('Gagal: '+res.error.message);return}
+  alert('Komisi berhasil disimpan sebagai DIBAYAR CASH. Sales akan liat di HP-nya.');
+  $id('kom_hp').value='';$id('kom_nama').value='';
+  loadSemua();
+}
+</script></body></html>
