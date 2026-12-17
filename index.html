@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ZOPRESS | Portal Sales - V2 Aman</title>
+<title>ZOPRESS | Portal Sales</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <style>
@@ -28,7 +28,7 @@ label.lbl{font-size:11px;font-weight:800;color:#4A1D8A;text-transform:uppercase;
 .footer{text-align:center;font-size:11px;color:#9CA3AF;margin:18px 0;line-height:1.6}
 .bar-bg{background:#F1EFFA;height:10px;border-radius:999px;overflow:hidden;margin:4px 0 2px}.bar-fill{height:100%;border-radius:999px}
 </style></head><body>
-<div class="wrap"><div class="header"><div class="logo">ZO<span>PRESS</span></div><div class="header-sub">CEPAT &bull; AMAN &bull; TERPERCAYA &bull; V2</div></div>
+<div class="wrap"><div class="header"><div class="logo">ZO<span>PRESS</span></div><div class="header-sub">CEPAT &bull; AMAN &bull; TERPERCAYA</div></div>
 
 <div id="lockScreen" class="card">
 <div class="tab-row"><button type="button" id="tabLogin" class="tab-active" onclick="showTabLogin()">MASUK</button><button type="button" id="tabDaftar" class="tab-off" onclick="showTabDaftar()">DAFTAR SALES</button></div>
@@ -141,7 +141,7 @@ label.lbl{font-size:11px;font-weight:800;color:#4A1D8A;text-transform:uppercase;
 <div class="card"><p class="card-title">DATA YANG TELAH BAPAK / IBU DAFTARKAN</p><p class="card-sub">Hanya data Bapak / Ibu sendiri. Data Sales lain tidak tampil di sini.</p><div id="listSaya" style="font-size:12px">Belum ada data.</div><button type="button" onclick="renderAll()" class="btn-white">Perbarui Data</button></div>
 <div class="card"><p class="card-title">RINCIAN KOMISI — PEMBAYARAN CASH</p><p class="card-sub">Komisi Rp 25.000 per data disetujui + Bonus Target, dibayar Cash oleh Pusat.</p><div id="listKomisiSaya" style="font-size:12px">Belum ada komisi.</div></div>
 
-<div class="rule"><h3>Ketentuan &amp; Aturan Sales - V2</h3><p>
+<div class="rule"><h3>Ketentuan &amp; Aturan Sales</h3><p>
 1. Persetujuan sepenuhnya kewenangan Pusat. Sales tidak dapat menyetujui data sendiri.<br>
 2. Komisi Rp 25.000 / data DISETUJUI. Data MENUNGGU / DITOLAK tidak dihitung.<br>
 3. Bonus: 5 Data Disetujui / hari = Rp 10.000. 30 Data Disetujui / minggu = Rp 50.000. Dihitung per tanggal, tidak dobel.<br>
@@ -150,7 +150,7 @@ label.lbl{font-size:11px;font-weight:800;color:#4A1D8A;text-transform:uppercase;
 6. Warung / Toko tidak perlu KTP, tidak wajib foto bareng pemilik.<br>
 Terima kasih atas kerja sama Bapak / Ibu.
 </p></div>
-<div class="footer">© 2026 ZOPRESS &bull; Portal Sales V2<br>CEPAT &bull; AMAN &bull; TERPERCAYA</div>
+<div class="footer">© 2026 ZOPRESS &bull; Portal Sales<br>CEPAT &bull; AMAN &bull; TERPERCAYA</div>
 </div></div>
 <script>
 var SUPABASE_URL='https://cgbmeqosbbpfigboirgm.supabase.co';var SUPABASE_KEY='sb_publishable_HNTCFqm0xjAVgWwb1rELBg_eTzV7cd0';
@@ -171,7 +171,6 @@ function resetMenuWarung(){var w=$id('listMenuWarung');w.innerHTML='';tambahMenu
 function ambilMenuWarung(){var out=[];document.querySelectorAll('#listMenuWarung .menu-row').forEach(function(r){var n=r.querySelector('.menu-nama').value.trim();var h=Number(r.querySelector('.menu-harga').value||0);if(n)out.push({nama_menu:n,harga:h});});return out;}
 function hitungUsiaBulan(tglStr){if(!tglStr)return 0;var d=new Date(tglStr);if(isNaN(d))return 0;var now=new Date();var bulan=(now.getFullYear()-d.getFullYear())*12+(now.getMonth()-d.getMonth());if(now.getDate()<d.getDate())bulan--;return Math.max(0,bulan);}
 function tanggalSaja(t){try{return new Date(t).toDateString()}catch(e){return ''}}
-// FIX BUG 3: Kompres foto otomatis max 800px, kualitas 0.7, biar localStorage tidak penuh
 function kompresFoto(dataUrl,cb){var img=new Image();img.onload=function(){var max=800;var w=img.width,h=img.height;if(w>max||h>max){var r=Math.min(max/w,max/h);w=Math.round(w*r);h=Math.round(h*r)}var c=document.createElement('canvas');c.width=w;c.height=h;var ctx=c.getContext('2d');ctx.drawImage(img,0,0,w,h);try{cb(c.toDataURL('image/jpeg',0.7))}catch(e){cb(dataUrl)}};img.onerror=function(){cb(dataUrl)};img.src=dataUrl;}
 function bacaFile(inputId,cb){var f=$id(inputId).files[0];if(!f){cb('');return}var r=new FileReader();r.onload=function(e){kompresFoto(e.target.result,cb)};r.readAsDataURL(f);}
 if($id('regFotoKTP'))$id('regFotoKTP').addEventListener('change',function(){bacaFile('regFotoKTP',function(d){fotoRegKTPData=d;var p=$id('prevRegKTP');if(d){p.src=d;p.classList.remove('hidden');}});});
@@ -181,7 +180,6 @@ if($id('s_tFotoTempat'))$id('s_tFotoTempat').addEventListener('change',function(
 if($id('s_tFotoBarang'))$id('s_tFotoBarang').addEventListener('change',function(){bacaFile('s_tFotoBarang',function(d){fotoTokoBarangData=d;var p=$id('prevTokoBarang');if(d){p.src=d;p.classList.remove('hidden');}});});
 if($id('s_dFotoKTP'))$id('s_dFotoKTP').addEventListener('change',function(){bacaFile('s_dFotoKTP',function(d){fotoKTPData=d;var p=$id('prevKTP');if(d){p.src=d;p.classList.remove('hidden');}});});
 if($id('s_dFotoSIM'))$id('s_dFotoSIM').addEventListener('change',function(){bacaFile('s_dFotoSIM',function(d){fotoSIMData=d;var p=$id('prevSIM');if(d){p.src=d;p.classList.remove('hidden');}});});
-// FIX BUG 1: Supabase jadi sumber utama, localStorage hanya cache
 async function syncSalesDariSupabase(){
   if(!supabaseClient) return ambil('zopress_sales_list',[]);
   try{
@@ -200,7 +198,6 @@ async function daftarSalesBaru(){
   if(!/^[0-9]{4}$/.test(pin)){alert('Mohon maaf, PIN Sales harus 4 digit angka. Terima kasih.');return}
   if(!fotoRegKTPData){alert('Mohon maaf, mohon berkenan upload Foto KTP Sales terlebih dahulu. Terima kasih.');return}
   if(!supabaseClient){alert('Mohon maaf, gagal terhubung ke Pusat. Cek internet. Terima kasih.');return}
-  // FIX BUG 10: Jangan diam kalau Supabase gagal
   try{
     var res=await supabaseClient.from('sales_zopress').upsert([{nama:nama,hp:hp,area:$id('regArea').value,alamat:$id('regAlamat').value,ktp:ktp,pin:pin,status:'MENUNGGU'}],{onConflict:'hp'});
     if(res.error){alert('Mohon maaf, pendaftaran gagal di Pusat: '+res.error.message+'. Hubungi Pusat. Terima kasih.');console.error(res.error);return}
@@ -209,7 +206,7 @@ async function daftarSalesBaru(){
   if(list.some(function(s){return normalHP(s.hp)===hp})){alert('Mohon maaf, Nomor HP ini sudah terdaftar. Mohon berkenan Login atau hubungi Pusat. Terima kasih.');return}
   list.unshift({id:buatId('S'),nama:nama,hp:hp,area:$id('regArea').value,alamat:$id('regAlamat').value,ktp:ktp,pin:pin,status:'MENUNGGU',foto_ktp:fotoRegKTPData,tanggal_daftar:new Date().toISOString()});
   simpan('zopress_sales_list',list);
-  $id('hasilDaftarSalesBaru').innerText='Terima kasih, Bapak / Ibu '+nama+'. Pendaftaran berhasil dikirim ke Pusat (Supabase). Mohon menunggu persetujuan dari Pusat.';
+  $id('hasilDaftarSalesBaru').innerText='Terima kasih, Bapak / Ibu '+nama+'. Pendaftaran berhasil dikirim ke Pusat. Mohon menunggu persetujuan dari Pusat.';
   ['regNama','regHP','regAlamat','regKTP','regPIN'].forEach(function(id){$id(id).value=''});$id('regFotoKTP').value='';fotoRegKTPData='';$id('prevRegKTP').classList.add('hidden');
   alert('Terima kasih, Pendaftaran Sales berhasil dikirim ke Pusat. Mohon menunggu persetujuan dari Pusat.');
 }
@@ -223,7 +220,6 @@ async function loginSales(){
   var akun=list.find(function(s){return normalHP(s.hp)===hp});
   $id('loginInfo').innerText='Belum punya akun? Mohon berkenan menekan tab DAFTAR SALES di atas.';
   if(!akun){alert('Mohon maaf, Nomor HP ini belum terdaftar sebagai Sales. Mohon Daftar Sales dulu.');showTabDaftar();return}
-  // FIX BUG 7: Cek Nama juga, bukan cuma HP + PIN
   if(normalNama(akun.nama)!==normalNama(nama)){alert('Mohon maaf, Nama tidak cocok dengan Nomor HP ini. Mohon periksa kembali.');return}
   if(akun.status==='MENUNGGU'){alert('Mohon maaf, Pendaftaran Bapak / Ibu masih MENUNGGU persetujuan dari Pusat.');return}
   if(akun.status==='DITOLAK'){alert('Mohon maaf, Pendaftaran ditolak Pusat. Alasan: '+(akun.alasan_ditolak||'Hubungi Pusat') );return}
@@ -262,7 +258,6 @@ function semuaDataSaya(){
   var t=ambil('zopress_toko_sales',[]).filter(function(x){return normalHP(x.sales_hp)===normalHP(userSaya.hp)});
   return d.concat(w).concat(t);
 }
-// FIX BUG 4+5: Bonus & Target dihitung PER TANGGAL, hanya DISETUJUI
 function hitungBonusSales(){
   if(!userSaya) return {harian:0,mingguan:0,total:0,hariCapai:0,disetujui:0};
   var disetujui=semuaDataSaya().filter(function(x){return x.status==='DISETUJUI'});
@@ -300,7 +295,6 @@ function renderBonusSales(){
   if($id('bonusTotalTeks')) $id('bonusTotalTeks').innerText=rp(b.total);
   var komisiList=ambil('zopress_komisi_sales',[]).filter(function(x){return normalHP(x.sales_hp)===normalHP(userSaya.hp)});
   var totalKomisi=komisiList.reduce(function(a,x){return a+(x.komisi||0)},0);
-  // Jika Pusat belum input komisi manual, hitung dari data disetujui agar tidak 0
   if(!komisiList.length && b.disetujui>0) totalKomisi=b.disetujui*25000;
   if($id('bonusGrandTotalTeks')) $id('bonusGrandTotalTeks').innerText=rp(totalKomisi+b.total);
   return b;
@@ -430,7 +424,6 @@ function renderAll(){
   var drivers=ambil('zopress_drivers',[]).filter(function(d){return normalHP(d.sales_hp)===normalHP(userSaya.hp)});
   var warungSales=ambil('zopress_warung_sales',[]).filter(function(w){return normalHP(w.sales_hp)===normalHP(userSaya.hp)});
   var tokoSales=ambil('zopress_toko_sales',[]).filter(function(t){return normalHP(t.sales_hp)===normalHP(userSaya.hp)});
-  // FIX BUG 6: Hitung dari status DISETUJUI, bukan dari komisi
   var driverOk=drivers.filter(function(d){return d.status==='DISETUJUI'}).length;
   var warungOk=warungSales.filter(function(w){return w.status==='DISETUJUI'}).length;
   var tokoOk=tokoSales.filter(function(t){return t.status==='DISETUJUI'}).length;
