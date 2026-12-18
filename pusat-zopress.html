@@ -1,40 +1,42 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ZOPRESS | PUSAT</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:'Inter',system-ui,Arial,sans-serif;background:#F8F7FC;color:#1F2937;padding-bottom:48px}.wrap{max-width:720px;margin:0 auto}
-.header{background:#111827;color:#fff;padding:26px 22px;text-align:center;border-radius:0 0 24px 24px}.logo{font-size:32px;font-weight:800}.logo span{color:#4ADE80}.header-sub{font-size:10px;letter-spacing:4px;color:#9CA3AF;margin-top:6px}
-.card{background:#fff;padding:20px;border-radius:16px;margin:14px 12px;border:1px solid #F1EFFA;box-shadow:0 2px 10px rgba(0,0,0,.04)}
-.card-title{font-size:12px;font-weight:800;color:#111827;letter-spacing:.8px;margin:0 0 4px}.card-sub{font-size:12.5px;color:#6B7280;margin:0 0 12px;line-height:1.6}
-.kpi{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}.kpi div{background:#F8F7FC;border:1px solid #EDE9FE;border-radius:14px;padding:12px;text-align:center}.kpi b{font-size:20px;display:block}.kpi span{font-size:11px;color:#6B7280}
-input,select{width:100%;padding:12px 14px;border:1.5px solid #EDE9FE;border-radius:12px;background:#F9F8FF;font-size:14px;outline:none;margin:4px 0}button{width:100%;padding:12px;border:none;border-radius:12px;background:#111827;color:#fff;font-weight:700;font-size:14px;cursor:pointer;margin:6px 0}button:active{transform:scale(.98)}
-.btn-green{background:#16A34A}.btn-red{background:#DC2626}.btn-white{background:#fff;color:#111827;border:1.5px solid #DDD6FE}.btn-small{width:auto;padding:8px 14px;font-size:12px;border-radius:999px;margin:6px 6px 0 0}
+*{box-sizing:border-box}body{margin:0;font-family:'Inter',system-ui,Arial,sans-serif;background:#F6F5FB;color:#1F2937;padding-bottom:20px}
+.wrap{max-width:520px;margin:0 auto}
+.header{background:#4C1D95;color:#fff;padding:32px 22px 24px;border-radius:0 0 28px 28px;text-align:center}.logo{font-size:36px;font-weight:800;letter-spacing:2px}.logo span{color:#22C55E}.header-sub{font-size:10px;font-weight:600;letter-spacing:5px;margin-top:10px;color:#DDD6FE}
+.card{background:#fff;padding:22px;border-radius:18px;margin:16px 12px;border:1px solid #EDE9FE;box-shadow:0 4px 16px rgba(17,24,39,.04)}
+.card-title{font-size:12px;font-weight:800;color:#4C1D95;letter-spacing:1px;margin:0 0 6px}.card-sub{font-size:13px;color:#6B7280;line-height:1.7;margin:0 0 16px}
+label.field{font-size:11px;font-weight:700;color:#374151;display:block;margin:16px 0 6px}
+input,select{width:100%;padding:14px;border:1.5px solid #E5E7EB;border-radius:12px;background:#F9FAFB;font-size:14px;outline:none}input:focus,select:focus{border-color:#4C1D95;background:#fff}
+button{width:100%;padding:14px;margin:10px 0 0;border:none;border-radius:12px;background:#4C1D95;color:#fff;font-weight:700;font-size:14px;cursor:pointer}button:disabled{opacity:.6}
+.btn-green{background:#16A34A}.btn-red{background:#DC2626}.btn-white{background:#fff;color:#4C1D95;border:1.5px solid #DDD6FE}.btn-small{width:auto;padding:8px 14px;font-size:12px;border-radius:999px;margin:6px 6px 0 0}
+.kpi{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}.kpi div{background:#F8F7FC;border:1px solid #EDE9FE;border-radius:14px;padding:12px;text-align:center}.kpi b{font-size:18px;color:#4C1D95;display:block}.kpi span{font-size:11px;color:#6B7280}
 .item{border:1px solid #EDE9FE;padding:14px;border-radius:14px;margin:10px 0;font-size:12.5px;background:#F9F8FF;line-height:1.7}.hidden{display:none!important}
 img.foto{width:100%;border-radius:12px;margin-top:8px;border:1px solid #E5E7EB}
 .status{padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700}.st-menunggu{background:#FEF3C7;color:#92400E}.st-disetujui{background:#DCFCE7;color:#166534}.st-ditolak{background:#FEE2E2;color:#991B1B}
-.tab-row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.tab-row button{flex:1;padding:11px;margin:0;min-width:80px}.tab-active{background:#111827!important;color:#fff!important}.tab-off{background:#F8F7FC!important;color:#111827!important;border:1.5px solid #DDD6FE!important}
-label.field{font-size:11px;font-weight:700;color:#374151;display:block;margin:10px 0 4px}
-.footer{text-align:center;font-size:11px;color:#9CA3AF;margin:18px 0}
-.rule{background:#FFFBEB;border:1px solid #FDE68A;padding:20px;border-radius:16px;margin:14px 12px}.rule p{font-size:12.5px;line-height:1.9;color:#78350F;margin:0}
+.tab-row{display:flex;background:#F3F0FF;padding:4px;border-radius:14px;border:1px solid #EDE9FE}.tab-row button{flex:1;padding:12px;margin:0;border-radius:10px;font-size:12px;font-weight:800}.tab-active{background:#4C1D95!important;color:#fff!important}.tab-off{background:transparent!important;color:#6B7280!important;border:none!important}
+.rule{background:#FFFBEB;border:1px solid #FDE68A;padding:20px;border-radius:16px;margin:16px 12px}.rule p{font-size:12.5px;line-height:1.9;color:#78350F;margin:0}
+.footer{text-align:center;font-size:11px;color:#9CA3AF;margin:12px 0 20px;line-height:1.6}
 .privacy-blur{filter:blur(8px);pointer-events:none;user-select:none}
+.pass-wrap{position:relative}.pass-wrap input{padding-right:48px}.eye-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px!important;padding:8px!important;margin:0!important;background:transparent!important;color:#6B7280!important;font-size:16px;border:none!important}
 </style></head><body>
-<div class="wrap"><div class="header"><div class="logo">ZO<span>PRESS</span> PUSAT</div><div class="header-sub">HANYA UNTUK PUSAT &bull; DOKUMEN INTERNAL</div></div>
+<div class="wrap"><div class="header"><div class="logo">ZO<span>PRESS</span></div><div class="header-sub">CEPAT &bull; AMAN &bull; TERPERCAYA</div></div>
 
 <!-- 1. PUSAT -->
 <div id="lockPusat" class="card">
-<p class="card-title">1. PUSAT - MASUK PUSAT</p><p class="card-sub">Halaman ini hanya untuk Pusat. Login PIN 8198. Untuk melihat kerja Sales.</p>
-<label class="field">PIN Pusat</label><input id="pinPusat" type="password" placeholder="Masukkan PIN Pusat" maxlength="6" autocomplete="off">
-<button onclick="loginPusat()" id="btnLoginPusat">Masuk Pusat</button>
+<p class="card-title">1. PUSAT - MASUK PUSAT</p><p class="card-sub">Selamat datang, Bapak / Ibu. Halaman ini hanya untuk Pusat, untuk melihat kerja Sales.</p>
+<label class="field">PIN Pusat</label><div class="pass-wrap"><input id="pinPusat" type="password" placeholder="PIN Pusat" maxlength="6" autocomplete="off"><button class="eye-btn" onclick="togglePassPusat()">👁️</button></div>
+<button onclick="loginPusat()" id="btnLoginPusat">Masuk ke Portal Pusat</button>
 <p id="loginInfo" style="font-size:11px;color:#9CA3AF;text-align:center">Akses dibatasi. 3x salah terkunci 1 menit.</p>
 </div>
 
 <div id="mainPusat" class="hidden">
-<div class="card"><p class="card-title">RINGKASAN PUSAT</p><div class="kpi"><div><b id="kSales">0</b><span>Total Sales</span></div><div><b id="kDriver">0</b><span>Driver</span></div><div><b id="kWarung">0</b><span>Warung</span></div><div><b id="kToko">0</b><span>Toko</span></div></div><div style="display:flex;gap:8px"><button onclick="loadSemua()" class="btn-white" style="flex:1">🔄 Refresh</button><button onclick="togglePrivacy()" class="btn-white" style="flex:1" id="btnPrivacy">👁️ Sembunyikan Data</button><button onclick="logoutPusat()" class="btn-red" style="flex:1">Keluar</button></div></div>
+<div class="card"><p class="card-title">RINGKASAN PUSAT</p><div class="kpi"><div><b id="kSales">0</b><span>Total Sales</span></div><div><b id="kDriver">0</b><span>Driver</span></div><div><b id="kWarung">0</b><span>Warung</span></div><div><b id="kToko">0</b><span>Toko</span></div></div><div style="display:flex;gap:8px"><button onclick="loadSemua()" class="btn-white" style="flex:1">🔄 Refresh</button><button onclick="togglePrivacy()" class="btn-white" style="flex:1" id="btnPrivacy">👁️ Sembunyikan</button><button onclick="logoutPusat()" class="btn-red" style="flex:1">Keluar</button></div></div>
 
 <div id="privacyArea">
-<!-- 2. SALES / 4. DRIVER / 5. WARUNG / 6. TOKO / 7. KOMISI -->
 <div class="card">
 <p class="card-title">DATA PUSAT - PENGAWASAN KERJA SALES</p>
 <div class="tab-row"><button id="tabS" class="tab-active" onclick="showTab('sales')">2. SALES</button><button id="tabD" class="tab-off" onclick="showTab('driver')">4. DRIVER</button><button id="tabW" class="tab-off" onclick="showTab('warung')">5. WARUNG</button><button id="tabT" class="tab-off" onclick="showTab('toko')">6. TOKO</button><button id="tabK" class="tab-off" onclick="showTab('komisi')">7. KOMISI</button></div>
@@ -43,7 +45,6 @@ label.field{font-size:11px;font-weight:700;color:#374151;display:block;margin:10
 <div id="listPusat">Memuat...</div>
 </div>
 
-<!-- 7. KOMISI - REKAP + BAYAR -->
 <div class="card"><p class="card-title">7. KOMISI - REKAP PER SALES OTOMATIS</p><p class="card-sub">Komisi Rp 25.000 / data disetujui. Terakhir Aktif otomatis dari data terakhir yang diinput Sales.</p><div id="rekapSales">Memuat...</div></div>
 <div class="card"><p class="card-title">7. KOMISI - BAYAR KOMISI CASH</p><p class="card-sub">Isi HP Sales, Sales akan liat DIBAYAR CASH di HP-nya.</p>
 <label class="field">HP Sales</label><input id="kom_hp" placeholder="HP Sales" autocomplete="off">
@@ -54,7 +55,6 @@ label.field{font-size:11px;font-weight:700;color:#374151;display:block;margin:10
 </div>
 </div>
 
-<!-- 3. ATURAN -->
 <div class="rule"><p><b>3. ATURAN - PERATURAN ZOPRESS — PUSAT:</b><br><br>
 <b>A. Ketentuan Umum</b><br>1. Pendaftaran mitra ZOPRESS GRATIS 100%. Dilarang memungut biaya dalam bentuk apapun.<br>2. Seluruh data mitra bersifat rahasia dan hanya dapat diakses oleh Pusat serta Sales yang mendaftarkan.<br>3. Persetujuan akhir sepenuhnya merupakan kewenangan Pusat.<br>4. Pusat berhak menonaktifkan akun yang melanggar peraturan.<br><br>
 <b>B. Peraturan Sales</b><br>1. Sales wajib mendaftarkan data sesuai identitas asli, KTP, dan foto yang diambil langsung di lokasi.<br>2. Dilarang mengarang data, menggunakan foto dari internet, atau mendaftarkan mitra fiktif.<br>3. Dilarang membagikan data pribadi mitra ke Grup WA. Hanya Rekap Jumlah Data yang diperbolehkan.<br>4. Data yang sudah DISETUJUI tidak dapat diubah / dihapus oleh Sales.<br>5. Tidak aktif selama 30 hari tanpa keterangan dapat dinonaktifkan oleh Pusat.<br>6. Pelanggaran pungli / penipuan: akun dinonaktifkan, komisi dan insentif hangus.<br><br>
@@ -62,7 +62,7 @@ label.field{font-size:11px;font-weight:700;color:#374151;display:block;margin:10
 <b>D. Peraturan Warung / Toko</b><br>1. Warung / Toko tidak wajib melampirkan KTP.<br>2. Wajib melampirkan Foto Tempat dari depan dan Foto Menu / Barang yang diambil di lokasi.<br>3. Komisi Mitra: 0% untuk 2 bulan pertama, 3% untuk mitra aktif, 5% untuk mitra berkembang. Penentuan sepenuhnya oleh Pusat.<br><br>
 <b>E. Komisi & Insentif Sales</b><br>1. Komisi: Rp 25.000 / data yang DISETUJUI Pusat.<br>2. Insentif Harian: Rp 10.000, apabila mencapai 5 data disetujui dalam 1 hari.<br>3. Insentif Mingguan: Rp 50.000, apabila mencapai 30 data disetujui dalam 1 minggu.<br>4. Insentif dihitung berdasarkan tanggal persetujuan Pusat, tidak dihitung ganda.<br>5. Pembayaran dilakukan Cash setiap Sabtu oleh Pusat, dengan membawa KTP dan menandatangani bukti terima.<br><br>
 <b>F. Standar Produktivitas</b><br>1. Standar Harian: 5 data terverifikasi / hari.<br>2. Standar Mingguan: 30 data terverifikasi / minggu (6 hari kerja).<br>3. Hanya data yang DISETUJUI setelah verifikasi Pusat yang dihitung sebagai capaian.<br><br>Terima kasih atas kerja sama Bapak / Ibu.</p></div>
-<div class="footer">© 2026 ZOPRESS PUSAT<br>Dokumen Internal — Jangan Dibagikan</div>
+<div class="footer">© 2026 ZOPRESS • Portal Pusat<br>CEPAT • AMAN • TERPERCAYA</div>
 </div></div>
 <script>
 var SUPABASE_URL='https://cgbmeqosbbpfigboirgm.supabase.co';
@@ -75,10 +75,11 @@ function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'
 function rp(n){return 'Rp '+(Number(n||0)).toLocaleString('id-ID')}
 function statusBadge(s){if(s==='DISETUJUI')return '<span class="status st-disetujui">DISETUJUI</span>';if(s==='DITOLAK')return '<span class="status st-ditolak">DITOLAK</span>';return '<span class="status st-menunggu">MENUNGGU</span>'}
 function tglTampil(t){try{if(!t)return '-';return new Date(t).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}catch(e){return '-'}}
+function togglePassPusat(){var e=$id('pinPusat');e.type=e.type==='password'?'text':'password'}
 function resetTimer(){lastAktif=Date.now()}
 document.addEventListener('click',resetTimer);document.addEventListener('keydown',resetTimer);document.addEventListener('scroll',resetTimer);
 setInterval(function(){if(!$id('mainPusat').classList.contains('hidden') && Date.now()-lastAktif>10*60*1000){alert('Sesi berakhir otomatis karena tidak aktif 10 menit.');logoutPusat()}},30000);
-function togglePrivacy(){privacyOn=!privacyOn;$id('privacyArea').classList.toggle('privacy-blur',privacyOn);$id('btnPrivacy').innerText=privacyOn?'👁️ Tampilkan Data':'👁️ Sembunyikan Data'}
+function togglePrivacy(){privacyOn=!privacyOn;$id('privacyArea').classList.toggle('privacy-blur',privacyOn);$id('btnPrivacy').innerText=privacyOn?'👁️ Tampilkan':'👁️ Sembunyikan'}
 function logoutPusat(){try{sessionStorage.removeItem('zopress_pusat_ok')}catch(e){}location.reload()}
 async function loginPusat(){
   if(Date.now()<lockSampai){var sisa=Math.ceil((lockSampai-Date.now())/1000);$id('loginInfo').innerText='Terkunci. Coba lagi dalam '+sisa+' detik.';return}
@@ -86,10 +87,10 @@ async function loginPusat(){
   $id('btnLoginPusat').disabled=true;$id('btnLoginPusat').innerText='Memverifikasi...';
   var pinBenar='8198';
   try{var res=await supabaseClient.from('pusat_config').select('pin_pusat').eq('id',1).single();if(res.data && res.data.pin_pusat) pinBenar=String(res.data.pin_pusat);}catch(e){}
-  if(pin!==pinBenar){gagalLogin++;if(gagalLogin>=3){lockSampai=Date.now()+60*1000;gagalLogin=0;alert('PIN salah 3x. Terkunci 1 menit.')}else{alert('PIN Pusat tidak sesuai. Kesempatan tersisa: '+(3-gagalLogin)+'x');}$id('btnLoginPusat').disabled=false;$id('btnLoginPusat').innerText='Masuk Pusat';return}
+  if(pin!==pinBenar){gagalLogin++;if(gagalLogin>=3){lockSampai=Date.now()+60*1000;gagalLogin=0;alert('PIN salah 3x. Terkunci 1 menit.')}else{alert('PIN Pusat tidak sesuai. Kesempatan tersisa: '+(3-gagalLogin)+'x');}$id('btnLoginPusat').disabled=false;$id('btnLoginPusat').innerText='Masuk ke Portal Pusat';return}
   try{sessionStorage.setItem('zopress_pusat_ok','1')}catch(e){}
   $id('lockPusat').classList.add('hidden');$id('mainPusat').classList.remove('hidden');resetTimer();loadSemua();
-  $id('btnLoginPusat').disabled=false;$id('btnLoginPusat').innerText='Masuk Pusat';
+  $id('btnLoginPusat').disabled=false;$id('btnLoginPusat').innerText='Masuk ke Portal Pusat';
 }
 function showTab(t){tabAktif=t;['S','D','W','T','K'].forEach(function(k){$id('tab'+k).className='tab-off'});var m={sales:'S',driver:'D',warung:'W',toko:'T',komisi:'K'};$id('tab'+m[t]).className='tab-active';renderPusat()}
 async function loadSemua(){
