@@ -21,12 +21,11 @@ img.foto{width:100%;border-radius:12px;margin-top:8px;border:1px solid #E5E7EB}
 .tab-row{display:flex;background:#F3F0FF;padding:4px;border-radius:14px;border:1px solid #EDE9FE}.tab-row button{flex:1;padding:12px;margin:0;border-radius:10px;font-size:12px;font-weight:800}.tab-active{background:#4C1D95!important;color:#fff!important}.tab-off{background:transparent!important;color:#6B7280!important;border:none!important}
 .pass-wrap{position:relative}.pass-wrap input{padding-right:48px}.eye-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px!important;padding:8px!important;margin:0!important;background:transparent!important;color:#6B7280!important;font-size:16px;border:none!important}
 .rule{background:#FFFBEB;border:1px solid #FDE68A;padding:20px;border-radius:16px;margin:16px 12px}.rule p{font-size:12.5px;line-height:1.9;color:#78350F;margin:0}
+.guide{background:#fff;border:1px solid #F1EFFA;padding:20px;border-radius:16px;margin:16px 12px}.guide h3{margin:0 0 8px;font-size:15px;color:#4C1D95}.guide p{font-size:12.5px;line-height:1.8;color:#374151;margin:0}.script-box{background:#F8F7FC;border:1px solid #EDE9FE;border-radius:14px;padding:14px;font-size:12.5px;line-height:1.8;color:#4C1D95;margin-top:12px}
 .footer{text-align:center;font-size:11px;color:#9CA3AF;margin:12px 0 20px;line-height:1.6}
 .bar-bg{background:#F1EFFA;height:10px;border-radius:999px;overflow:hidden}.bar-fill{height:100%;border-radius:999px}
 </style></head><body>
 <div class="wrap"><div class="header"><div class="logo">ZO<span>PRESS</span></div><div class="header-sub">CEPAT • AMAN • TERPERCAYA</div></div>
-
-<!-- LOGIN / DAFTAR -->
 <div id="lockScreen" class="card">
 <div class="tab-row"><button id="tabLogin" class="tab-active" onclick="showTabLogin()">MASUK</button><button id="tabDaftar" class="tab-off" onclick="showTabDaftar()">DAFTAR SALES</button></div>
 <div id="boxLogin"><p class="card-title">MASUK AKUN SALES</p><p class="card-sub">Selamat datang, Bapak / Ibu. Akun harus sudah disetujui Pusat terlebih dahulu.</p>
@@ -34,8 +33,7 @@ img.foto{width:100%;border-radius:12px;margin-top:8px;border:1px solid #E5E7EB}
 <label class="field">Nomor HP Sales</label><input id="loginHP" placeholder="Nomor HP Sales" inputmode="numeric">
 <label class="field">PIN Sales (4 Digit)</label><div class="pass-wrap"><input id="loginPIN" type="password" maxlength="4" placeholder="PIN Sales" inputmode="numeric"><button class="eye-btn" onclick="togglePass('loginPIN',this)">👁️</button></div>
 <button onclick="loginSales()" id="btnLogin">Masuk ke Portal Sales</button>
-<button onclick="lupaPIN()" class="btn-white">Lupa PIN? Reset PIN</button>
-<p id="loginInfo" style="font-size:11px;color:#6B7280;text-align:center">Belum punya akun? Tekan tab DAFTAR SALES di atas.</p></div>
+<button onclick="lupaPIN()" class="btn-white">Lupa PIN? Reset PIN</button></div>
 <div id="boxDaftar" class="hidden"><p class="card-title">DAFTAR MENJADI SALES ZOPRESS</p><p class="card-sub">Setelah mendaftar, mohon menunggu persetujuan dari Pusat.</p>
 <label class="field">Nama Lengkap (Sesuai KTP)</label><input id="regNama" placeholder="Nama Lengkap">
 <label class="field">Nomor HP / WA</label><input id="regHP" placeholder="Nomor HP / WA" inputmode="numeric">
@@ -45,25 +43,19 @@ img.foto{width:100%;border-radius:12px;margin-top:8px;border:1px solid #E5E7EB}
 <label class="field">Buat PIN Sales (4 Digit)</label><div class="pass-wrap"><input id="regPIN" type="password" maxlength="4" placeholder="Buat PIN 4 Digit" inputmode="numeric"><button class="eye-btn" onclick="togglePass('regPIN',this)">👁️</button></div>
 <label class="field">Foto KTP Sales - Wajib</label><input id="regFotoKTP" type="file" accept="image/*"><img id="prevRegKTP" class="foto hidden">
 <button onclick="daftarSalesBaru()" class="btn-green" id="btnDaftarSales">Daftar Menjadi Sales</button></div></div>
-
-<!-- DASHBOARD -->
 <div id="mainApp" class="hidden">
 <div class="welcome"><div><small>SELAMAT DATANG, BAPAK / IBU</small><b id="namaTampil">Sales</b><div style="font-size:12px;color:#E9D5FF">HP: <span id="hpTampil">-</span> • SALES AKTIF</div></div><div style="text-align:center;font-size:10px;font-weight:700">PORTAL<br><b style="font-size:15px">SALES</b></div></div>
 <div style="margin:0 12px"><button onclick="syncSemuaDariPusat()" class="btn-white">🔄 Sinkron dari Pusat</button></div>
-
+<div id="notifSales" class="card" style="border:1px solid #BBF7D0;background:#F0FDF4;display:none"><p class="card-title" style="color:#166534">🔔 NOTIFIKASI DARI PUSAT</p><div id="isiNotifSales" style="font-size:12.5px;line-height:1.8;color:#166534"></div><button onclick="tutupNotifSales()" class="btn-white">Tutup Notifikasi</button></div>
 <div class="card"><p class="card-title">RINGKASAN KINERJA ANDA</p>
 <div class="kpi"><div><b id="totalDriverOk">0</b><span>Driver Disetujui</span></div><div><b id="totalWarungOk">0</b><span>Warung Disetujui</span></div><div><b id="totalTokoOk">0</b><span>Toko Disetujui</span></div></div>
 <p style="font-size:12px;line-height:1.8;margin-top:14px">Total Komisi: <b id="totalKomisi" style="color:#4C1D95">Rp 0</b> <span style="font-size:11px">(Rp 25.000 / disetujui)</span><br>Sudah Dibayar Cash: <b id="totalCashDibayar">Rp 0</b><br>Belum Dibayar: <b id="totalBelumDibayar" style="color:#DC2626">Rp 0</b></p>
 <button onclick="logout()" class="btn-red">Keluar Akun</button></div>
-
 <div class="card"><p class="card-title">🎯 TARGET KERJA ANDA</p><p class="card-sub">Hanya yang DISETUJUI Pusat yang dihitung.</p>
 <div style="font-size:12.5px;line-height:1.8"><div style="display:flex;justify-content:space-between"><span><b>Target Hari Ini</b> (5 Data)</span><b id="targetHariTeks">0 / 5</b></div><div class="bar-bg"><div id="targetHariBar" class="bar-fill" style="width:0%;background:#4C1D95"></div></div><div id="targetHariSisa" style="font-size:11px;color:#6B7280">Sisa 5 Data lagi</div>
 <div style="display:flex;justify-content:space-between;margin-top:12px"><span><b>Target Minggu Ini</b> (30 Data)</span><b id="targetMingguTeks">0 / 30</b></div><div class="bar-bg"><div id="targetMingguBar" class="bar-fill" style="width:0%;background:#16A34A"></div></div><div id="targetMingguSisa" style="font-size:11px;color:#6B7280">Sisa 30 Data lagi</div></div></div>
-
 <div class="card" style="background:#F0FDF4;border-color:#BBF7D0"><p class="card-title" style="color:#166534">🎁 BONUS TARGET ANDA</p>
 <div style="font-size:12.5px;line-height:1.9">Bonus Harian: <b id="bonusHarianTeks">Rp 0</b><br>Bonus Mingguan: <b id="bonusMingguanTeks">Rp 0</b><br>Total Bonus: <b id="bonusTotalTeks">Rp 0</b><br>Total Komisi + Bonus: <b id="bonusGrandTotalTeks">Rp 0</b></div></div>
-
-<!-- 1. DRIVER -->
 <div class="card"><p class="card-title">1. PENDAFTARAN DRIVER BARU</p><p class="card-sub">Data sesuai KTP dan SIM. Rahasia, hanya Sales + Pusat yang bisa lihat.</p>
 <label class="field">Nama Driver (Sesuai KTP)</label><input id="s_dNama" placeholder="Nama Driver">
 <label class="field">Nomor HP Driver</label><input id="s_dHP" placeholder="Nomor HP Driver" inputmode="numeric">
@@ -75,9 +67,7 @@ img.foto{width:100%;border-radius:12px;margin-top:8px;border:1px solid #E5E7EB}
 <label class="field">PIN Driver (4 Digit)</label><div class="pass-wrap"><input id="s_dPIN" type="password" maxlength="4" placeholder="PIN Driver" inputmode="numeric"><button class="eye-btn" onclick="togglePass('s_dPIN',this)">👁️</button></div>
 <label class="field">Foto KTP Driver</label><input id="s_dFotoKTP" type="file" accept="image/*"><img id="prevKTP" class="foto hidden">
 <label class="field">Foto SIM Driver</label><input id="s_dFotoSIM" type="file" accept="image/*"><img id="prevSIM" class="foto hidden">
-<input id="editDriverId" type="hidden"><button onclick="daftarDriverBySales()" class="btn-green" id="btnDriver">Daftarkan Driver</button><button onclick="batalEditDriver()" class="btn-white hidden" id="btnBatalDriver">Batalkan Perubahan</button><p id="hasilDaftarSales" style="font-size:12px;color:#16A34A"></p></div>
-
-<!-- 2. WARUNG -->
+<input id="editDriverId" type="hidden"><button onclick="daftarDriverBySales()" class="btn-green" id="btnDriver">Daftarkan Driver</button><button onclick="batalEditDriver()" class="btn-white hidden" id="btnBatalDriver">Batalkan Perubahan</button></div>
 <div class="card"><p class="card-title">2. PENDAFTARAN WARUNG - ZoFood</p><p class="card-sub">Tidak perlu KTP. Wajib Foto Tempat + Foto Menu.</p>
 <label class="field">Nama Warung / Restoran</label><input id="s_wNama" placeholder="Nama Warung">
 <label class="field">Nama Pemilik</label><input id="s_wPemilik" placeholder="Nama Pemilik">
@@ -88,8 +78,6 @@ img.foto{width:100%;border-radius:12px;margin-top:8px;border:1px solid #E5E7EB}
 <label class="field">Foto Menu / Etalase - Wajib</label><input id="s_wFotoMenu" type="file" accept="image/*"><img id="prevWarungMenu" class="foto hidden">
 <label class="field">Daftar Menu</label><div id="listMenuWarung"></div><button onclick="tambahMenuWarung()" class="btn-white">+ Tambah Menu</button>
 <input id="editWarungId" type="hidden"><button onclick="daftarWarungBySales()" class="btn-green" id="btnWarung">Daftarkan Warung</button><button onclick="batalEditWarung()" class="btn-white hidden" id="btnBatalWarung">Batalkan Perubahan</button></div>
-
-<!-- 3. TOKO -->
 <div class="card"><p class="card-title">3. PENDAFTARAN TOKO - ZoJastip</p><p class="card-sub">Tidak perlu KTP. Wajib Foto Tempat + Foto Barang.</p>
 <label class="field">Nama Toko</label><input id="s_tNama" placeholder="Nama Toko">
 <label class="field">Nama Pemilik Toko</label><input id="s_tPemilik" placeholder="Nama Pemilik Toko">
@@ -99,23 +87,18 @@ img.foto{width:100%;border-radius:12px;margin-top:8px;border:1px solid #E5E7EB}
 <label class="field">Foto Toko dari Depan - Wajib</label><input id="s_tFotoTempat" type="file" accept="image/*"><img id="prevTokoTempat" class="foto hidden">
 <label class="field">Foto Etalase / Barang - Wajib</label><input id="s_tFotoBarang" type="file" accept="image/*"><img id="prevTokoBarang" class="foto hidden">
 <input id="editTokoId" type="hidden"><button onclick="daftarTokoBySales()" class="btn-green" id="btnToko">Daftarkan Toko</button><button onclick="batalEditToko()" class="btn-white hidden" id="btnBatalToko">Batalkan Perubahan</button></div>
-
-<!-- 4. REKAP -->
 <div class="card"><p class="card-title">4. REKAP DATA — KIRIM KE GRUP WA</p><p class="card-sub">Hanya jumlah data. Tanpa nama, HP, alamat, KTP / SIM. Aman untuk Grup WA.</p>
 <label class="field">Periode Rekap</label><select id="rekapPeriode" onchange="renderRekap()"><option value="HARI INI">Hari Ini</option><option value="SEMUA">Semua Data</option></select>
 <p style="font-size:12.5px;line-height:1.9">Total: <b id="rekapTotalData">0</b> • Disetujui: <b id="rekapDisetujui">0</b> • Menunggu: <b id="rekapMenunggu">0</b> • Ditolak: <b id="rekapDitolak">0</b><br>Driver: <b id="rekapDriver">0 Data</b> • Warung: <b id="rekapWarung">0 Data</b> • Toko: <b id="rekapToko">0 Data</b><br>Komisi: <b id="rekapKomisi">Rp 0</b> • Bonus: <b id="rekapBonus">Rp 0</b><br>Sudah Dibayar: <b id="rekapDibayar">Rp 0</b> • Belum Dibayar: <b id="rekapBelum">Rp 0</b></p>
 <button onclick="renderRekap()" class="btn-white">Perbarui Rekap Data</button><button onclick="kirimRekapKeGrupWA()" class="btn-wa">Kirim Rekap ke Grup WA</button></div>
-
-<!-- DATA SAYA -->
+<div class="guide"><h3>Komisi per Toko - 0% / 3% / 5%</h3><p>0% untuk 2 bulan pertama, 3% mitra aktif, 5% mitra berkembang. Penentuan oleh Pusat.</p><div class="script-box">"Selamat siang, Bapak / Ibu. Mohon izin, perkenalkan saya dari Zopress. Untuk 2 bulan pertama, Bapak / Ibu tidak dikenakan komisi sama sekali, 0%. Setelah 2 bulan, apabila toko aktif, komisinya 3%. Apabila berkembang dan dinilai baik oleh Pusat, komisinya 5%. Terima kasih."</div><div style="margin-top:14px"><p style="font-weight:700">Daftar Komisi Per Toko Bapak / Ibu:</p><div id="listKomisiPerToko" style="font-size:12px;margin-top:8px">Belum ada toko terdaftar.</div></div></div>
+<div class="guide"><h3>Komisi per Warung - 0% / 3% / 5%</h3><p>0% untuk 2 bulan pertama, 3% mitra aktif, 5% mitra berkembang. Penentuan oleh Pusat.</p><div class="script-box">"Selamat siang, Bapak / Ibu. Mohon izin, perkenalkan saya dari Zopress. Untuk 2 bulan pertama, Bapak / Ibu tidak dikenakan komisi sama sekali, 0%. Setelah 2 bulan, apabila warung aktif, komisinya 3%. Apabila berkembang dan dinilai baik oleh Pusat, komisinya 5%. Terima kasih."</div><div style="margin-top:14px"><p style="font-weight:700">Daftar Komisi Per Warung Bapak / Ibu:</p><div id="listKomisiPerWarung" style="font-size:12px;margin-top:8px">Belum ada warung terdaftar.</div></div></div>
 <div class="card"><p class="card-title">DATA YANG TELAH BAPAK / IBU DAFTARKAN</p><p class="card-sub">Hanya data Bapak / Ibu sendiri. HP disensor. Status dari Pusat.</p>
 <input id="cariSaya" placeholder="Cari nama / plat / warung / toko..." oninput="renderAll()">
 <div style="display:flex;gap:6px;margin:10px 0"><button id="fSemua" class="btn-small" style="background:#4C1D95;color:#fff" onclick="setFilter('SEMUA')">Semua</button><button id="fMenunggu" class="btn-small btn-white" onclick="setFilter('MENUNGGU')">Menunggu</button><button id="fDisetujui" class="btn-small btn-white" onclick="setFilter('DISETUJUI')">Disetujui</button><button id="fDitolak" class="btn-small btn-white" onclick="setFilter('DITOLAK')">Ditolak</button></div>
 <div id="listSaya">Belum ada data.</div><button onclick="syncSemuaDariPusat()" class="btn-white">Perbarui Data dari Pusat</button></div>
-
 <div class="card"><p class="card-title">RINCIAN KOMISI — PEMBAYARAN CASH</p><p class="card-sub">Rp 25.000 / data disetujui + Bonus, dibayar Cash setiap Sabtu oleh Pusat.</p><div id="listKomisiSaya">Belum ada komisi.</div></div>
-
-<div class="rule"><p>
-<b>Ketentuan Sales:</b><br>
+<div class="rule"><p><b>Ketentuan Sales:</b><br>
 1. Pendaftaran GRATIS 100%. Sales dilarang pungut biaya apapun. Yang melanggar dinonaktifkan, komisi hangus.<br>
 2. Komisi Rp 25.000 / data DISETUJUI. Dibayar Cash setiap Sabtu, bawa KTP + tanda tangan bukti terima.<br>
 3. Bonus: 5 Data / hari = Rp 10.000. 30 Data / minggu = Rp 50.000. Per tanggal, tidak ganda.<br>
@@ -123,8 +106,7 @@ img.foto{width:100%;border-radius:12px;margin-top:8px;border:1px solid #E5E7EB}
 5. Sales hanya lihat data dia sendiri. Data pribadi dilarang dibagikan ke Grup WA. Hanya Rekap jumlah yang boleh dikirim.<br>
 6. Warung / Toko tidak perlu KTP, tidak wajib foto bersama pemilik.<br>
 7. Tidak aktif 30 hari tanpa keterangan bisa dinonaktifkan Pusat.<br>
-Terima kasih atas kerja sama Bapak / Ibu.
-</p></div>
+Terima kasih atas kerja sama Bapak / Ibu.</p></div>
 <div class="footer">© 2026 ZOPRESS • Portal Sales<br>CEPAT • AMAN • TERPERCAYA</div>
 </div></div>
 <script>
@@ -148,6 +130,7 @@ var fotoKTPData='',fotoSIMData='',fotoRegKTPData='',fotoWarungTempatData='',foto
 function showTabLogin(){$id('boxLogin').classList.remove('hidden');$id('boxDaftar').classList.add('hidden');$id('tabLogin').className='tab-active';$id('tabDaftar').className='tab-off'}
 function showTabDaftar(){$id('boxLogin').classList.add('hidden');$id('boxDaftar').classList.remove('hidden');$id('tabLogin').className='tab-off';$id('tabDaftar').className='tab-active'}
 function setFilter(s){filterStatus=s;renderAll()}
+function tutupNotifSales(){$id('notifSales').style.display='none'}
 function kompresFoto(dataUrl,cb){var img=new Image();img.onload=function(){var max=800,w=img.width,h=img.height;if(w>max||h>max){var r=Math.min(max/w,max/h);w=Math.round(w*r);h=Math.round(h*r)}var c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);try{cb(c.toDataURL('image/jpeg',0.65))}catch(e){cb(dataUrl)}};img.onerror=function(){cb(dataUrl)};img.src=dataUrl}
 function bacaFile(id,cb){var f=$id(id).files[0];if(!f){cb('');return}var r=new FileReader();r.onload=function(e){kompresFoto(e.target.result,cb)};r.readAsDataURL(f)}
 function pasangPreview(inputId,imgId,setter){$id(inputId).addEventListener('change',function(){bacaFile(inputId,function(d){setter(d);if(d){$id(imgId).src=d;$id(imgId).classList.remove('hidden')}})})}
@@ -254,6 +237,8 @@ $id('bonusHarianTeks').innerText=rp(bonus.harian);$id('bonusMingguanTeks').inner
 var today=new Date().toDateString(),dis=semuaDataSaya().filter(function(x){return x.status==='DISETUJUI'});var hariIni=dis.filter(function(x){return new Date(x.tanggal_daftar).toDateString()===today}).length;var now=new Date(),day=now.getDay(),diff=(day===0?6:day-1),senin=new Date(now);senin.setDate(now.getDate()-diff);senin.setHours(0,0,0,0);var mingguIni=dis.filter(function(x){try{var d=new Date(x.tanggal_daftar);return d>=senin&&d<=now}catch(e){return false}}).length;
 $id('targetHariTeks').innerText=hariIni+' / 5';$id('targetHariBar').style.width=Math.min(100,hariIni/5*100)+'%';$id('targetHariSisa').innerText=hariIni>=5?'🎉 Target Hari Ini TERCAPAI!':'Sisa '+(5-hariIni)+' Data lagi';
 $id('targetMingguTeks').innerText=mingguIni+' / 30';$id('targetMingguBar').style.width=Math.min(100,mingguIni/30*100)+'%';$id('targetMingguSisa').innerText=mingguIni>=30?'🎉 Target Minggu Ini TERCAPAI!':'Sisa '+(30-mingguIni)+' Data lagi';
+var ditolakList=semuaDataSaya().filter(function(x){return x.status==='DITOLAK'});
+if(ditolakList.length){$id('notifSales').style.display='block';$id('isiNotifSales').innerHTML='Ada '+ditolakList.length+' data DITOLAK Pusat:<br>'+ditolakList.map(function(x){return '• '+(x.nama||x.nama_warung||x.nama_toko)+' - '+(x.alasan_ditolak||'Hubungi Pusat')}).join('<br>')}else{$id('notifSales').style.display='none'}
 var cocok=function(txt){return !cari||String(txt||'').toLowerCase().indexOf(cari)>=0},cocokS=function(s){return filterStatus==='SEMUA'||s===filterStatus};
 var html='';
 html+=drivers.filter(function(d){return cocok(d.nama+' '+d.plat)&&cocokS(d.status)}).map(function(d){var locked=d.status==='DISETUJUI';return '<div class="item"><b>DRIVER - '+esc(d.nama)+'</b> • HP: '+esc(maskHP(d.hp))+' • '+esc(d.plat||'')+'<br>Tanggal: '+tglTampil(d.tanggal_daftar)+'<br>Status: '+statusBadge(d.status)+(d.status==='DITOLAK'?'<br>Alasan: '+esc(d.alasan_ditolak||'Hubungi Pusat'):'')+'<br>'+(locked?'<span style="color:#6B7280;font-size:11px">🔒 Sudah disetujui Pusat, tidak bisa diubah.</span>':'<button class="btn-small" style="background:#F59E0B" onclick="editDriver(\''+d.id+'\')">Edit</button><button class="btn-small" style="background:#DC2626;color:#fff" onclick="hapusDriver(\''+d.id+'\')">Hapus</button>')+'</div>'}).join('');
@@ -261,6 +246,8 @@ html+=warung.filter(function(w){return cocok(w.nama_warung+' '+w.pemilik)&&cocok
 html+=toko.filter(function(t){return cocok(t.nama_toko+' '+t.pemilik)&&cocokS(t.status)}).map(function(t){var locked=t.status==='DISETUJUI';return '<div class="item"><b>TOKO - '+esc(t.nama_toko)+'</b> • '+esc(t.pemilik)+' • WA: '+esc(maskHP(t.no_wa))+'<br>Tanggal: '+tglTampil(t.tanggal_daftar)+'<br>Status: '+statusBadge(t.status)+(t.status==='DITOLAK'?'<br>Alasan: '+esc(t.alasan_ditolak||'Hubungi Pusat'):'')+'<br>'+(locked?'<span style="color:#6B7280;font-size:11px">🔒 Sudah disetujui Pusat, tidak bisa diubah.</span>':'<button class="btn-small" style="background:#F59E0B" onclick="editToko(\''+t.id+'\')">Edit</button><button class="btn-small" style="background:#DC2626;color:#fff" onclick="hapusToko(\''+t.id+'\')">Hapus</button>')+'</div>'}).join('');
 $id('listSaya').innerHTML=html||'Belum ada data.';
 $id('listKomisiSaya').innerHTML=komisiList.length?komisiList.map(function(x){return '<div class="item"><b>'+esc(x.jenis||'').toUpperCase()+' - '+esc(x.nama||'')+'</b><br>Komisi: '+rp(x.komisi)+' • '+(x.status==='DIBAYAR CASH'?'✅ SUDAH DIBAYAR CASH':'⏳ BELUM DIBAYAR')+'<br>'+esc(x.waktu||'')+'</div>'}).join(''):'Belum ada komisi. Komisi dihitung otomatis: '+rp(totalKomisi);
+if($id('listKomisiPerToko'))$id('listKomisiPerToko').innerHTML=toko.length?toko.map(function(t){return '<div style="padding:8px 0;border-bottom:1px solid #F1EFFA">'+esc(t.nama_toko)+' - '+statusBadge(t.status)+' - Komisi: <b>0% / 3% / 5% (Pusat yang tentukan)</b></div>'}).join(''):'Belum ada toko terdaftar.';
+if($id('listKomisiPerWarung'))$id('listKomisiPerWarung').innerHTML=warung.length?warung.map(function(w){return '<div style="padding:8px 0;border-bottom:1px solid #F1EFFA">'+esc(w.nama_warung)+' - '+statusBadge(w.status)+' - Komisi: <b>0% / 3% / 5% (Pusat yang tentukan)</b></div>'}).join(''):'Belum ada warung terdaftar.';
 renderRekap();}
 window.addEventListener('load',async function(){resetMenuWarung();var u=ambil('zopress_user_sales',null);if(u){var res=await supabaseClient.from('sales_zopress').select('*').eq('hp',normalHP(u.hp)).single();if(res.data&&res.data.status==='DISETUJUI'){userSaya=u;$id('lockScreen').classList.add('hidden');$id('mainApp').classList.remove('hidden');await syncSemuaDariPusat();renderAll();}else{localStorage.removeItem('zopress_user_sales');}}});
 </script></body></html>
