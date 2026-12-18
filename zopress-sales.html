@@ -4,30 +4,31 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:'Inter',system-ui,Arial,sans-serif;background:#F6F7F9;color:#111827;padding-bottom:48px;-webkit-font-smoothing:antialiased}.wrap{max-width:520px;margin:0 auto}
-.header{background:#111827;color:#fff;padding:28px 22px 22px;text-align:center}.logo{font-size:32px;font-weight:800;letter-spacing:1px;line-height:1}.logo span{color:#22C55E}.header-sub{font-size:10px;font-weight:600;letter-spacing:3px;margin-top:8px;color:#9CA3AF}
-.welcome{background:#111827;color:#fff;padding:18px 20px;border-radius:14px;margin:14px 12px;display:flex;justify-content:space-between;align-items:center}.welcome small{font-size:11px;color:#9CA3AF;letter-spacing:.5px;text-transform:uppercase}.welcome b{font-size:18px;display:block;margin-top:2px}.welcome .hp{font-size:12px;color:#D1D5DB;margin-top:2px}.badge-poin{background:#1F2937;color:#fff;padding:10px 14px;border-radius:10px;text-align:center;font-size:10px;font-weight:700;letter-spacing:1px;line-height:1.4}.badge-poin b{font-size:14px}
-.card{background:#fff;padding:20px;border-radius:14px;margin:14px 12px;border:1px solid #E5E7EB}
-.card-title{font-size:12px;font-weight:800;margin:0 0 4px;color:#111827;letter-spacing:.6px;text-transform:uppercase}.card-sub{font-size:12.5px;color:#6B7280;margin:0 0 14px;line-height:1.65}
-.kpi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}.kpi div{background:#F9FAFB;border:1px solid #E5E7EB;border-radius:12px;padding:12px;text-align:center}.kpi b{font-size:18px;display:block;color:#111827}.kpi span{font-size:11px;color:#6B7280;line-height:1.3;display:block;margin-top:2px}.kpi-total{background:#F9FAFB;border:1px solid #E5E7EB;border-radius:12px;padding:14px;margin-top:10px;display:flex;justify-content:space-between;gap:10px;font-size:12px;line-height:1.6}.kpi-total b{color:#111827}
-.rekap-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.rekap-grid div{background:#F9FAFB;border:1px solid #E5E7EB;border-radius:12px;padding:14px;text-align:center}.rekap-grid div b{font-size:20px;display:block;color:#111827}.rekap-grid div span{font-size:11px;color:#6B7280}
-.rekap-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px}.rekap-row:last-child{border-bottom:none}.rekap-row b{color:#111827}
+*{box-sizing:border-box}body{margin:0;font-family:'Inter',system-ui,Arial,sans-serif;background:#F8F7FC;color:#1F2937;padding-bottom:90px;-webkit-font-smoothing:antialiased}.wrap{max-width:520px;margin:0 auto}
+.header{background:#5B21B6;color:#fff;padding:28px 22px 24px;border-radius:0 0 24px 24px;text-align:center;box-shadow:0 8px 24px rgba(91,33,182,.22)}.logo{font-size:36px;font-weight:800;letter-spacing:1px;line-height:1}.logo span{color:#4ADE80}.header-sub{font-size:10px;font-weight:700;letter-spacing:4px;margin-top:8px;color:#E9D5FF}
+.welcome{background:#4A1D8A;color:#fff;padding:18px 20px;border-radius:16px;margin:14px 12px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 6px 18px rgba(74,29,138,.18)}.welcome small{font-size:11px;color:#DDD6FE;letter-spacing:.5px;text-transform:uppercase}.welcome b{font-size:18px;display:block;margin-top:2px}.welcome .hp{font-size:12px;color:#E9D5FF;margin-top:2px}.badge-poin{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;padding:10px 14px;border-radius:12px;text-align:center;font-size:10px;font-weight:700;letter-spacing:1px;line-height:1.4}.badge-poin b{font-size:15px}
+.card{background:#fff;padding:20px;border-radius:16px;margin:14px 12px;border:1px solid #F1EFFA;box-shadow:0 2px 10px rgba(17,24,39,.04)}
+.card-title{font-size:12px;font-weight:800;margin:0 0 4px;color:#4A1D8A;letter-spacing:.8px;text-transform:uppercase}.card-sub{font-size:12.5px;color:#6B7280;margin:0 0 14px;line-height:1.65}
+.kpi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}.kpi div{background:#F8F7FC;border:1px solid #EDE9FE;border-radius:14px;padding:12px;text-align:center}.kpi b{font-size:18px;display:block;color:#4A1D8A}.kpi span{font-size:11px;color:#6B7280;line-height:1.3;display:block;margin-top:2px}.kpi-total{background:#F8F7FC;border:1px solid #EDE9FE;border-radius:14px;padding:14px;margin-top:10px;display:flex;justify-content:space-between;gap:10px;font-size:12px;line-height:1.6}.kpi-total b{color:#4A1D8A}
+.rekap-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.rekap-grid div{background:#F8F7FC;border:1px solid #EDE9FE;border-radius:14px;padding:14px;text-align:center}.rekap-grid div b{font-size:20px;display:block;color:#4A1D8A}.rekap-grid div span{font-size:11px;color:#6B7280}
+.rekap-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #F1EFFA;font-size:12.5px}.rekap-row:last-child{border-bottom:none}.rekap-row b{color:#4A1D8A}
 label.field{font-size:11px;font-weight:700;color:#374151;letter-spacing:.3px;display:block;margin:12px 0 4px}
-input,select{width:100%;padding:13px 14px;margin:0 0 4px;border:1.5px solid #E5E7EB;border-radius:10px;background:#F9FAFB;font-size:14px;outline:none;color:#111827;font-family:inherit}input:focus,select:focus{border-color:#111827;background:#fff}
-button{width:100%;padding:13px;margin:8px 0 0;border:none;border-radius:10px;background:#111827;color:#fff;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}button:active{transform:scale(.98)}button:disabled{opacity:.6;cursor:not-allowed}
-.btn-green{background:#16A34A}.btn-wa{background:#16A34A;color:#fff}.btn-red{background:#DC2626}.btn-white{background:#fff;color:#111827;border:1.5px solid #E5E7EB}.btn-kuning{background:#F59E0B;color:#111827}.btn-small{width:auto;padding:8px 14px;font-size:12px;border-radius:999px;margin:6px 6px 0 0}
-.filter-row{display:flex;gap:6px;margin:10px 0}.filter-row button{flex:1;padding:9px 4px;font-size:11px;margin:0;border-radius:999px}.filter-active{background:#111827!important;color:#fff!important}.filter-off{background:#F9FAFB!important;color:#111827!important;border:1.5px solid #E5E7EB!important}
-.item{border:1px solid #E5E7EB;padding:14px;border-radius:12px;margin:10px 0;font-size:12.5px;background:#F9FAFB;line-height:1.7}.hidden{display:none!important}
-img.foto{width:100%;border-radius:10px;margin-top:8px;border:1px solid #E5E7EB}
-label.lbl{font-size:11px;font-weight:800;color:#111827;text-transform:uppercase;letter-spacing:.5px;display:block;margin:12px 0 4px}
-.menu-row{display:flex;gap:6px;align-items:center}.menu-row input{flex:1}.menu-row input.harga{flex:0 0 115px}.btn-hapus-menu{width:auto;padding:11px 12px;background:#DC2626;border-radius:8px;font-size:12px;margin:0}
+input,select{width:100%;padding:13px 14px;margin:0 0 4px;border:1.5px solid #EDE9FE;border-radius:12px;background:#F9F8FF;font-size:14px;outline:none;color:#111827;font-family:inherit}input:focus,select:focus{border-color:#5B21B6;background:#fff;box-shadow:0 0 0 3px #EDE9FE}
+button{width:100%;padding:13px;margin:8px 0 0;border:none;border-radius:12px;background:#4A1D8A;color:#fff;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}button:active{transform:scale(.98)}button:disabled{opacity:.6;cursor:not-allowed}
+.btn-green{background:#16A34A}.btn-wa{background:#25D366;color:#fff}.btn-red{background:#DC2626}.btn-white{background:#fff;color:#4A1D8A;border:1.5px solid #DDD6FE}.btn-kuning{background:#F59E0B;color:#111827}.btn-small{width:auto;padding:8px 14px;font-size:12px;border-radius:999px;margin:6px 6px 0 0}
+.filter-row{display:flex;gap:6px;margin:10px 0}.filter-row button{flex:1;padding:9px 4px;font-size:11px;margin:0;border-radius:999px}.filter-active{background:#4A1D8A!important;color:#fff!important}.filter-off{background:#F8F7FC!important;color:#4A1D8A!important;border:1.5px solid #DDD6FE!important}
+.item{border:1px solid #EDE9FE;padding:14px;border-radius:14px;margin:10px 0;font-size:12.5px;background:#F9F8FF;line-height:1.7}.hidden{display:none!important}
+img.foto{width:100%;border-radius:12px;margin-top:8px;border:1px solid #E5E7EB}
+label.lbl{font-size:11px;font-weight:800;color:#4A1D8A;text-transform:uppercase;letter-spacing:.5px;display:block;margin:12px 0 4px}
+.menu-row{display:flex;gap:6px;align-items:center}.menu-row input{flex:1}.menu-row input.harga{flex:0 0 115px}.btn-hapus-menu{width:auto;padding:11px 12px;background:#DC2626;border-radius:10px;font-size:12px;margin:0}
 .status{padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700}.st-menunggu{background:#FEF3C7;color:#92400E}.st-disetujui{background:#DCFCE7;color:#166534}.st-ditolak{background:#FEE2E2;color:#991B1B}
-.rule{background:#FFFBEB;border:1px solid #FDE68A;padding:20px;border-radius:14px;margin:14px 12px}.rule h3{margin:0 0 10px;font-size:13px;color:#111827}.rule p{font-size:12.5px;line-height:1.9;color:#78350F;margin:0}
-.guide{background:#fff;border:1px solid #E5E7EB;padding:20px;border-radius:14px;margin:14px 12px}.guide h3{margin:0 0 8px;font-size:15px;color:#111827}.guide p{font-size:12.5px;line-height:1.8;color:#374151;margin:0}.script-box{background:#F9FAFB;border:1px solid #E5E7EB;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.8;color:#111827;margin-top:12px}
-.aman-box{background:#F0FDF4;border:1px solid #BBF7D0;border-radius:10px;padding:12px;font-size:12px;line-height:1.7;color:#166534;margin-top:10px}
-.tab-row{display:flex;gap:8px;margin-bottom:14px}.tab-row button{flex:1;padding:11px;margin:0;border-radius:10px}.tab-active{background:#111827!important;color:#fff!important}.tab-off{background:#F9FAFB!important;color:#111827!important;border:1.5px solid #E5E7EB!important}
+.rule{background:#FFFBEB;border:1px solid #FDE68A;padding:20px;border-radius:16px;margin:14px 12px}.rule h3{margin:0 0 10px;font-size:13px;color:#4A1D8A}.rule p{font-size:12.5px;line-height:1.9;color:#78350F;margin:0}
+.guide{background:#fff;border:1px solid #F1EFFA;padding:20px;border-radius:16px;margin:14px 12px;box-shadow:0 2px 10px rgba(17,24,39,.04)}.guide h3{margin:0 0 8px;font-size:15px;color:#4A1D8A}.guide h3 span{color:#22C55E}.guide p{font-size:12.5px;line-height:1.8;color:#374151;margin:0}.script-box{background:#F8F7FC;border:1px solid #EDE9FE;border-radius:14px;padding:14px;font-size:12.5px;line-height:1.8;color:#4A1D8A;margin-top:12px}
+.aman-box{background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:12px;font-size:12px;line-height:1.7;color:#166534;margin-top:10px}
+.tab-row{display:flex;gap:8px;margin-bottom:14px}.tab-row button{flex:1;padding:11px;margin:0;border-radius:12px}.tab-active{background:#4A1D8A!important;color:#fff!important}.tab-off{background:#F8F7FC!important;color:#4A1D8A!important;border:1.5px solid #DDD6FE!important}
 .footer{text-align:center;font-size:11px;color:#9CA3AF;margin:18px 0;line-height:1.6}
-.bar-bg{background:#F3F4F6;height:10px;border-radius:999px;overflow:hidden;margin:4px 0 2px}.bar-fill{height:100%;border-radius:999px}
+.bar-bg{background:#F1EFFA;height:10px;border-radius:999px;overflow:hidden;margin:4px 0 2px}.bar-fill{height:100%;border-radius:999px}
+.bottom-nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:496px;background:#fff;border:1px solid #EDE9FE;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.12);display:flex;justify-content:space-around;padding:10px 4px;z-index:99}.bottom-nav a{text-decoration:none;color:#6B7280;font-size:10px;font-weight:700;text-align:center;flex:1;line-height:1.4}.bottom-nav a.active{color:#4A1D8A}.bottom-nav a span{font-size:18px;display:block}
 </style></head><body>
 <div class="wrap"><div class="header"><div class="logo">ZO<span>PRESS</span></div><div class="header-sub">CEPAT &bull; AMAN &bull; TERPERCAYA</div></div>
 
@@ -57,33 +58,33 @@ label.lbl{font-size:11px;font-weight:800;color:#111827;text-transform:uppercase;
 </div>
 
 <div id="mainApp" class="hidden">
-<div class="welcome"><div><small>Selamat Datang</small><b id="namaTampil">Sales</b><div class="hp">HP: <span id="hpTampil">-</span> &bull; Status: <b style="display:inline;font-size:12px;color:#4ADE80">SALES AKTIF</b></div></div><div class="badge-poin">PORTAL<br><b>SALES</b></div></div>
-<div style="margin:0 12px"><button type="button" onclick="syncSemuaDariPusat()" class="btn-white">Sinkron dari Pusat</button></div>
+<div class="welcome"><div><small>Selamat Datang</small><b id="namaTampil">Sales</b><div class="hp">HP: <span id="hpTampil">-</span> &bull; Status: <b style="display:inline;font-size:12px;color:#A3E635">SALES AKTIF</b></div></div><div class="badge-poin">PORTAL<br><b>SALES</b></div></div>
+<div style="margin:0 12px"><button type="button" onclick="syncSemuaDariPusat()" class="btn-white">🔄 Sinkron dari Pusat</button></div>
 <div id="notifSales" class="card" style="border:1px solid #BBF7D0;background:#F0FDF4;display:none">
-<p class="card-title" style="color:#166534">Notifikasi Dari Pusat</p>
+<p class="card-title" style="color:#166534">🔔 Notifikasi Dari Pusat</p>
 <div id="isiNotifSales" style="font-size:12.5px;line-height:1.8;color:#166534"></div>
 <button type="button" onclick="tutupNotifSales()" class="btn-white">Tutup Notifikasi</button>
 </div>
 <div class="card"><p class="card-title">Ringkasan Kinerja Anda</p><p class="card-sub">Data yang sudah disetujui oleh Pusat.</p><div class="kpi"><div><b id="totalDriverOk">0</b><span>Driver<br>Disetujui</span></div><div><b id="totalWarungOk">0</b><span>Warung<br>Disetujui</span></div><div><b id="totalTokoOk">0</b><span>Toko<br>Disetujui</span></div></div><div class="kpi-total"><span>Total Komisi Anda<br><b id="totalKomisi" style="font-size:16px">Rp 0</b><br><span style="font-size:11px;color:#065F46">Rp 25.000 / data disetujui</span></span><span style="text-align:right">Sudah Dibayar Cash<br><b id="totalCashDibayar">Rp 0</b><br><span style="color:#991B1B">Belum Dibayar: <b id="totalBelumDibayar">Rp 0</b></span></span></div><button type="button" onclick="logout()" class="btn-red">Keluar Akun</button></div>
-<div class="card" style="border:1px solid #E5E7EB">
-<p class="card-title">Target Kerja Anda</p><p class="card-sub">Dihitung dari data DISETUJUI saja.</p>
+<div class="card" style="border:1px solid #DDD6FE">
+<p class="card-title">🎯 Target Kerja Anda</p><p class="card-sub">Dihitung dari data DISETUJUI saja.</p>
 <div style="font-size:12.5px;line-height:1.8">
-<div style="display:flex;justify-content:space-between"><span><b>Target Hari Ini</b> (5 Data)</span><b id="targetHariTeks" style="color:#111827">0 / 5</b></div>
-<div class="bar-bg"><div id="targetHariBar" class="bar-fill" style="width:0%;background:#111827"></div></div>
+<div style="display:flex;justify-content:space-between"><span><b>Target Hari Ini</b> (5 Data)</span><b id="targetHariTeks" style="color:#4A1D8A">0 / 5</b></div>
+<div class="bar-bg"><div id="targetHariBar" class="bar-fill" style="width:0%;background:#4A1D8A"></div></div>
 <div id="targetHariSisa" style="font-size:11px;color:#6B7280">Sisa 5 Data lagi hari ini</div>
-<div style="display:flex;justify-content:space-between;margin-top:12px"><span><b>Target Minggu Ini</b> (30 Data)</span><b id="targetMingguTeks" style="color:#111827">0 / 30</b></div>
+<div style="display:flex;justify-content:space-between;margin-top:12px"><span><b>Target Minggu Ini</b> (30 Data)</span><b id="targetMingguTeks" style="color:#4A1D8A">0 / 30</b></div>
 <div class="bar-bg"><div id="targetMingguBar" class="bar-fill" style="width:0%;background:#16A34A"></div></div>
 <div id="targetMingguSisa" style="font-size:11px;color:#6B7280">Sisa 30 Data lagi minggu ini</div>
 <div id="targetPesan" style="margin-top:10px;font-size:12px;color:#166534;background:#F0FDF4;border:1px solid #BBF7D0;padding:10px;border-radius:10px;display:none"></div>
 </div>
 </div>
 <div class="card" style="border:1px solid #BBF7D0;background:#F0FDF4">
-<p class="card-title" style="color:#166534">Bonus Target Anda</p>
+<p class="card-title" style="color:#166534">🎁 Bonus Target Anda</p>
 <div style="font-size:12.5px;line-height:1.9;color:#166534">
 <div style="display:flex;justify-content:space-between"><span>Bonus Harian (Rp 10.000 / hari capai 5)</span><b id="bonusHarianTeks">Rp 0</b></div>
 <div style="display:flex;justify-content:space-between"><span>Bonus Mingguan (Rp 50.000 / minggu capai 30)</span><b id="bonusMingguanTeks">Rp 0</b></div>
 <div style="display:flex;justify-content:space-between;border-top:1px solid #BBF7D0;margin-top:8px;padding-top:8px"><span><b>Total Bonus</b></span><b id="bonusTotalTeks">Rp 0</b></div>
-<div style="display:flex;justify-content:space-between;border-top:1px solid #BBF7D0;margin-top:8px;padding-top:8px"><span><b>Total Komisi + Bonus</b></span><b id="bonusGrandTotalTeks" style="color:#111827">Rp 0</b></div>
+<div style="display:flex;justify-content:space-between;border-top:1px solid #BBF7D0;margin-top:8px;padding-top:8px"><span><b>Total Komisi + Bonus</b></span><b id="bonusGrandTotalTeks" style="color:#4A1D8A">Rp 0</b></div>
 <div style="margin-top:8px;font-size:11px;color:#6B7280">Bonus dibayarkan Cash oleh Pusat bersamaan dengan komisi.</div>
 </div>
 </div>
@@ -130,12 +131,12 @@ label.lbl{font-size:11px;font-weight:800;color:#111827;text-transform:uppercase;
 <label class="field">Periode Rekap</label><select id="rekapPeriode" onchange="renderRekap()"><option value="HARI INI">Hari Ini</option><option value="SEMUA">Semua Data</option></select>
 <div class="rekap-grid"><div><b id="rekapTotalData">0</b><span>Total Data</span></div><div><b id="rekapDisetujui">0</b><span>Disetujui</span></div><div><b id="rekapMenunggu">0</b><span>Menunggu</span></div><div><b id="rekapDitolak">0</b><span>Ditolak</span></div></div>
 <div style="margin-top:12px"><div class="rekap-row"><span>Driver</span><b id="rekapDriver">0 Data</b></div><div class="rekap-row"><span>Warung / Restoran</span><b id="rekapWarung">0 Data</b></div><div class="rekap-row"><span>Toko</span><b id="rekapToko">0 Data</b></div><div class="rekap-row"><span>Total Komisi (Rp 25.000 / disetujui)</span><b id="rekapKomisi">Rp 0</b></div><div class="rekap-row"><span>Total Bonus Target</span><b id="rekapBonus">Rp 0</b></div><div class="rekap-row"><span>Sudah Dibayar Cash</span><b id="rekapDibayar" style="color:#16A34A">Rp 0</b></div><div class="rekap-row"><span>Belum Dibayar</span><b id="rekapBelum" style="color:#DC2626">Rp 0</b></div></div>
-<div class="aman-box">AMAN UNTUK GRUP WA<br>Rekap ini tidak memuat data pribadi apapun.</div>
+<div class="aman-box">✅ AMAN UNTUK GRUP WA<br>Rekap ini tidak memuat data pribadi apapun.</div>
 <button type="button" onclick="renderRekap()" class="btn-white">Perbarui Rekap Data</button>
 <button type="button" onclick="kirimRekapKeGrupWA()" class="btn-wa">Kirim Rekap ke Grup WA</button></div>
 
-<div class="guide"><h3>Komisi per Toko - 0% / 3% / 5%</h3><p>0% untuk 2 bulan pertama, 3% mitra aktif, 5% mitra berkembang. Penentuan oleh Pusat.</p><div class="script-box">"Selamat siang. Perkenalkan saya dari ZOPRESS. Untuk 2 bulan pertama, tidak dikenakan komisi sama sekali, 0%. Setelah 2 bulan, apabila toko aktif, komisinya 3%. Apabila berkembang dan dinilai baik oleh Pusat, komisinya 5%. Terima kasih."</div><div style="margin-top:14px"><p style="font-weight:700;color:#111827">Daftar Komisi Per Toko Anda:</p><div id="listKomisiPerToko" style="font-size:12px;margin-top:8px">Belum ada toko terdaftar.</div></div></div>
-<div class="guide"><h3>Komisi per Warung - 0% / 3% / 5%</h3><p>0% untuk 2 bulan pertama, 3% mitra aktif, 5% mitra berkembang. Penentuan oleh Pusat.</p><div class="script-box">"Selamat siang. Perkenalkan saya dari ZOPRESS. Untuk 2 bulan pertama, tidak dikenakan komisi sama sekali, 0%. Setelah 2 bulan, apabila warung aktif, komisinya 3%. Apabila berkembang dan dinilai baik oleh Pusat, komisinya 5%. Terima kasih."</div><div style="margin-top:14px"><p style="font-weight:700;color:#111827">Daftar Komisi Per Warung Anda:</p><div id="listKomisiPerWarung" style="font-size:12px;margin-top:8px">Belum ada warung terdaftar.</div></div></div>
+<div class="guide"><h3>Komisi per <span>Toko</span> - 0% / 3% / 5%</h3><p>0% untuk 2 bulan pertama, 3% mitra aktif, 5% mitra berkembang. Penentuan oleh Pusat.</p><div class="script-box">"Selamat siang. Perkenalkan saya dari ZOPRESS. Untuk 2 bulan pertama, tidak dikenakan komisi sama sekali, 0%. Setelah 2 bulan, apabila toko aktif, komisinya 3%. Apabila berkembang dan dinilai baik oleh Pusat, komisinya 5%. Terima kasih."</div><div style="margin-top:14px"><p style="font-weight:700;color:#111827">Daftar Komisi Per Toko Anda:</p><div id="listKomisiPerToko" style="font-size:12px;margin-top:8px">Belum ada toko terdaftar.</div></div></div>
+<div class="guide"><h3>Komisi per <span>Warung</span> - 0% / 3% / 5%</h3><p>0% untuk 2 bulan pertama, 3% mitra aktif, 5% mitra berkembang. Penentuan oleh Pusat.</p><div class="script-box">"Selamat siang. Perkenalkan saya dari ZOPRESS. Untuk 2 bulan pertama, tidak dikenakan komisi sama sekali, 0%. Setelah 2 bulan, apabila warung aktif, komisinya 3%. Apabila berkembang dan dinilai baik oleh Pusat, komisinya 5%. Terima kasih."</div><div style="margin-top:14px"><p style="font-weight:700;color:#111827">Daftar Komisi Per Warung Anda:</p><div id="listKomisiPerWarung" style="font-size:12px;margin-top:8px">Belum ada warung terdaftar.</div></div></div>
 
 <div class="card"><p class="card-title">Data Yang Telah Anda Daftarkan</p><p class="card-sub">Hanya data Anda. Nomor HP / WA disensor untuk keamanan.</p>
 <label class="field">Cari Data (Nama / Plat / Warung / Toko / ID)</label><input id="cariSaya" placeholder="Ketik nama, ID, atau plat..." oninput="renderAll()">
@@ -155,6 +156,16 @@ label.lbl{font-size:11px;font-weight:800;color:#111827;text-transform:uppercase;
 </p></div>
 <div class="footer">© 2026 ZOPRESS &bull; Portal Sales<br>CEPAT &bull; AMAN &bull; TERPERCAYA</div>
 </div></div>
+
+<div class="bottom-nav">
+<a href="#" onclick="return false"><span>🛵</span>Pelanggan</a>
+<a href="#" onclick="return false"><span>📝</span>Daftar</a>
+<a href="#" onclick="return false"><span>🧑‍✈️</span>Driver</a>
+<a href="#" onclick="return false"><span>🟣</span>Admin</a>
+<a href="#" onclick="return false"><span>👑</span>Pusat</a>
+<a href="#" onclick="return false"><span>🔴</span>Aturan</a>
+</div>
+
 <script>
 var SUPABASE_URL='https://cgbmeqosbbpfigboirgm.supabase.co';var SUPABASE_KEY='sb_publishable_HNTCFqm0xjAVgWwb1rELBg_eTzV7cd0';
 var supabaseClient=null;try{supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}catch(e){console.error('Supabase init gagal',e)}
