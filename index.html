@@ -1,322 +1,647 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
+<html lang="id"><head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#4A148C">
-<title>Pusat - ZOPRESS</title>
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="logo.png">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZOPRESS</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:Inter,Arial,sans-serif;background:#ECE9F5;color:#1F1B2E}
-.wrap{max-width:480px;margin:0 auto;padding:0 16px 36px}
-.header{background:linear-gradient(145deg,#5E1AA8,#4A148C);color:#fff;padding:26px 20px 46px;margin:0 -16px;border-radius:0 0 30px 30px;display:flex;align-items:center;gap:14px}
-.logo{width:58px;height:58px;border-radius:50%;flex-shrink:0;overflow:hidden;border:2.5px solid #63D65A;background:#4A148C}
-.logo img{width:100%;height:100%;object-fit:cover;display:block}
-.header h1{margin:0;font-size:29px;line-height:1}.header h1 span{color:#63D65A}
-.header p{margin:6px 0 0;font-size:10px;letter-spacing:3px;font-weight:700;color:#EDE7FA}
-.box{background:#fff;border-radius:22px;padding:22px;margin-top:14px;box-shadow:0 8px 24px rgba(74,20,140,.08)}
-.box.utama{margin-top:-30px;position:relative;z-index:2}
-.judul{color:#4A148C;font-weight:900;font-size:16px;margin:0 0 4px}
-.desc{color:#6B7280;font-size:13px;line-height:1.6;margin:0}
-.lbl{font-size:12px;font-weight:800;display:block;margin:16px 0 7px}
-input{width:100%;padding:15px;border:1.5px solid #DDD6EE;border-radius:15px;background:#F6F3FB;font-size:16px;outline:none;color:#1F1B2E}
-#pinPusat{text-align:center;letter-spacing:10px;font-weight:900}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;padding:15px;border:0;border-radius:15px;background:#4A148C;color:#fff;font-weight:800;font-size:14px;margin-top:10px;cursor:pointer;text-decoration:none}
-.g{background:linear-gradient(135deg,#12A83A,#0A8F2E)}.r{background:#D32F2F}.k{background:#F9A825;color:#1F1B2E}
-.w{background:#F6F3FB;color:#4A148C;border:1.5px solid #DDD6EE}
-.duo{display:flex;gap:10px}.duo .btn{flex:1}
-.angka{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:14px}
-.angka div{background:#F6F3FB;border-radius:16px;padding:14px;text-align:center}
-.angka b{display:block;color:#4A148C;font-size:17px}
-.angka small{color:#6B7280;font-size:10px;display:block;margin-top:3px}
-.tab{display:flex;background:#ECE9F5;border-radius:16px;padding:5px;gap:4px}
-.tab button{flex:1;padding:11px 1px;border:0;border-radius:12px;background:transparent;color:#6B7280;font-weight:900;font-size:11px;cursor:pointer}
-.tab button.on{background:#4A148C;color:#fff}
-.item{border:1.5px solid #DDD6EE;border-radius:18px;padding:16px;margin-top:12px;font-size:13px;line-height:1.7}
-.tag{display:inline-block;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:900;background:#4A148C;color:#fff}
-.tag.hijau{background:#E8F7E5;color:#0A8F2E}.tag.kuning{background:#FFF3E0;color:#8D6E00}.tag.merah{background:#FDECEC;color:#D32F2F}
-.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
-.menu a{background:#fff;border:1.5px solid #DDD6EE;border-radius:17px;padding:15px 4px;text-align:center;text-decoration:none;color:#1F1B2E;font-size:12px;font-weight:700}
-.menu a span{display:flex;align-items:center;justify-content:center;height:30px;font-size:22px;margin-bottom:5px}
-.menu a.aktif{border-color:#4A148C;color:#4A148C;background:#F6F3FB}
-.versi{text-align:center;color:#8B84A3;font-size:11px;margin:18px 0 0}
+:root{--ungu:#2b0a4a;--ungu2:#7c1d9e;--pink:#e91e8c;--bg:#f5f3fa;--teks:#1c1428;--abu:#6f6780;--garis:#e7e1f2;--hijau:#159947;--merah:#d92d20}
+*{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,sans-serif}
+body{margin:0;background:var(--bg);color:var(--teks)}
+button{cursor:pointer}
+input,select,textarea{width:100%;padding:12px 14px;margin:6px 0 12px;border:1px solid var(--garis);border-radius:12px;font-size:15px;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ungu2);box-shadow:0 0 0 3px #7c1d9e22}
+label{font-size:13px;font-weight:600;color:var(--abu)}
+.btn{width:100%;padding:13px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--ungu2),var(--pink));color:#fff;font-weight:700;font-size:15px}
+.btn.hijau{background:var(--hijau)}.btn.merah{background:var(--merah)}.btn.abu{background:#efeaf7;color:var(--ungu)}
+.btn.kecil{width:auto;padding:9px 14px;font-size:13px}
 .sembunyi{display:none}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#1F1B2E;color:#fff;padding:14px 18px;border-radius:16px;font-size:13px;font-weight:700;max-width:90vw;text-align:center;z-index:99;transition:.3s;opacity:0}
-#toast.tampil{transform:translateX(-50%);opacity:1}
-#toast.sukses{background:#0A8F2E}#toast.gagal{background:#D32F2F}
-</style>
-</head>
-<body>
-<div class="wrap">
-<div class="header">
-<div class="logo"><img src="logo.png" alt="ZOPRESS"></div>
-<div><h1>ZO<span>PRESS</span></h1><p>PUSAT • CEPAT • AMAN • TERPERCAYA</p></div>
-</div>
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(600px 400px at 20% 0%,#7c1d9e55,transparent),linear-gradient(160deg,#1c0533,#2b0a4a 55%,#4a0e6e)}
+.kotak{background:#fff;border-radius:24px;padding:34px 28px;width:100%;max-width:420px;box-shadow:0 24px 60px #0006;text-align:center}
+.kotak img{width:84px;height:84px;border-radius:20px}
+.kotak h1{margin:12px 0 2px;font-size:28px;letter-spacing:.5px}
+.kotak p{margin:0 0 20px;color:var(--abu);font-size:14px}
+.kiri{text-align:left}
+#pesan{color:var(--merah);font-size:14px;min-height:20px}
+.pemisah{display:flex;align-items:center;gap:12px;color:var(--abu);font-size:13px;margin:18px 0}
+.pemisah:before,.pemisah:after{content:'';flex:1;height:1px;background:var(--garis)}
+header{background:linear-gradient(120deg,var(--ungu),#4a0e6e);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header img{width:42px;height:42px;border-radius:11px;background:#fff}
+.judul{font-weight:800;font-size:18px}.sub{font-size:12px;opacity:.75}
+.kanan{margin-left:auto;display:flex;align-items:center;gap:12px}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--pink),#ff7ac3);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;flex:none}
+.keluar{background:#ffffff22;color:#fff;border:1px solid #ffffff44;padding:9px 16px;border-radius:10px;font-weight:600}
+nav{display:flex;gap:8px;overflow-x:auto;padding:14px 20px 4px;max-width:1100px;margin:auto}
+nav button{white-space:nowrap;padding:10px 18px;border-radius:99px;border:1px solid var(--garis);background:#fff;font-weight:600;color:var(--abu)}
+nav button.aktif{background:var(--ungu);color:#fff;border-color:var(--ungu)}
+main{padding:16px 20px 40px;max-width:1100px;margin:auto}
+h2.halaman{margin:10px 0 4px;font-size:24px}
+p.ket{margin:0 0 18px;color:var(--abu);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.stat{background:#fff;border:1px solid var(--garis);border-radius:18px;padding:18px}
+.stat .label{font-size:13px;color:var(--abu);font-weight:600}
+.stat .angka{font-size:25px;font-weight:800;margin-top:6px}
+.stat .ikon{width:40px;height:40px;border-radius:12px;background:#f3e8fb;display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:12px}
+.card{background:#fff;border:1px solid var(--garis);border-radius:18px;padding:20px;margin:14px 0}
+.card h3{margin:0 0 14px;font-size:17px}
+.item{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--garis);flex-wrap:wrap}
+.item:last-child{border-bottom:0}
+.info{flex:1;min-width:180px}.nama{font-weight:700}
+.detail{font-size:13px;color:var(--abu);margin-top:2px}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;background:#efeaf7;color:var(--ungu)}
+.badge.hijau{background:#e2f6e9;color:var(--hijau)}
+.badge.merah{background:#fde8e6;color:var(--merah)}
+.badge.kuning{background:#fff3d6;color:#9a6a00}
+.aksi{display:flex;gap:8px;flex-wrap:wrap}
+.kosong{text-align:center;color:var(--abu);padding:36px 0}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:34px;height:34px;border-radius:10px;border:1px solid var(--garis);background:#fff;font-size:17px;font-weight:700}
+@media(max-width:560px){header .sub{display:none}.stat .angka{font-size:20px}}
+</style></head><body>
 
-<div id="halLogin" class="box utama">
-<p class="judul">👑 Pusat ZOPRESS</p>
-<p class="desc">Masuk dengan PIN Pusat.</p>
-<label class="lbl">PIN Pusat 4 Digit</label>
-<input id="pinPusat" type="password" placeholder="••••" inputmode="numeric" maxlength="4">
-<button class="btn g" onclick="login()">Masuk Pusat →</button>
-<p class="desc" style="margin-top:10px">Halaman ini hanya untuk Pusat.</p>
+<div id="login"><div class="kotak">
+<img src="logo.png" onerror="this.style.display='none'">
+<h1>ZOPRESS</h1><p>Antar makanan dan belanja, cepat sampai</p>
+<button class="btn" onclick="masukCustomer()">Pesan Sekarang</button>
+<div class="pemisah">masuk sebagai tim</div>
+<div class="kiri">
+<label>Nomor HP</label><input id="hp" inputmode="numeric" placeholder="08xxxxxxxxxx">
+<label>PIN</label><input id="pin" inputmode="numeric" type="password" placeholder="••••">
 </div>
+<button class="btn abu" onclick="masukTim()">Masuk Tim</button>
+<p id="pesan"></p>
+</div></div>
 
-<div id="halApp" class="sembunyi">
-<div class="box utama" style="background:#4A148C;color:#fff">
-<p class="judul" style="color:#fff;font-size:20px">Halo, Pusat 👑</p>
-<p class="desc" style="color:#EDE7FA">Driver 85% • Pusat 15%</p>
-<div class="angka">
-<div><b id="totalOrder">0</b><small>Total Order</small></div>
-<div><b id="totalDriver">0</b><small>Driver Aktif</small></div>
-<div><b id="omzet">Rp0</b><small>Omzet Selesai</small></div>
-<div><b id="bagianPusat">Rp0</b><small>Pusat 15%</small></div>
-</div>
-<button class="btn g" id="btnBunyi" onclick="aktifkanBunyi()">🔔 Aktifkan Bunyi Order Baru</button>
-</div>
-
-<div class="box">
-<div class="tab">
-<button id="tabOrder" class="on" onclick="bukaTab('order')">🧾 Order</button>
-<button id="tabDriver" onclick="bukaTab('driver')">👮 Driver</button>
-<button id="tabSetoran" onclick="bukaTab('setoran')">💰 Setoran</button>
-<button id="tabMitra" onclick="bukaTab('mitra')">🍔 Mitra</button>
-<button id="tabAtur" onclick="bukaTab('atur')">⚙️ Atur</button>
-</div>
-<div id="isiTab"></div>
-<button class="btn w" onclick="muatSemua()">🔄 Perbarui Data</button>
-</div>
-
-<button class="btn r" onclick="keluar()">Keluar dari Pusat</button>
-</div>
-
-<div class="menu">
-<a href="index.html"><span>🛵</span>Pelanggan</a>
-<a href="app-driver.html"><span>👮</span>Driver</a>
-<a class="aktif" href="pusat.html"><span>👑</span>Pusat</a>
-<a href="zopress-sales.html"><span>🤝</span>Sales</a>
-</div>
-<p class="versi">ZOPRESS Pusat 3.1 • Driver 85% • Pusat 15%</p>
-</div>
-<div id="toast"></div>
+<div id="app" class="sembunyi">
+<header>
+<img src="logo.png" onerror="this.style.display='none'">
+<div><div class="judul">ZOPRESS</div><div class="sub" id="peranLabel"></div></div>
+<div class="kanan">
+<div style="text-align:right"><div id="siapa" style="font-weight:700;font-size:14px"></div>
+<div class="sub" id="peranKecil"></div></div>
+<div class="avatar" id="avatar">Z</div>
+<button class="keluar" onclick="location.reload()">Keluar</button>
+</div></header>
+<nav id="menu"></nav>
+<main id="isi"></main></div>
 
 <script>
-var sb=supabase.createClient('https://cgbmeqosbbpfigboirgm.supabase.co','sb_publishable_HNTCFqm0xjAVgWwb1rELBg_eTzV7cd0');
-function $id(i){return document.getElementById(i)}
-function ambil(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
-function simpan(k,v){localStorage.setItem(k,JSON.stringify(v))}
-function rp(n){return 'Rp'+Number(n||0).toLocaleString('id-ID')}
-function st(s){return String(s||'').trim().toUpperCase()}
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-var toastTimer;
-function toast(p,tipe){var t=$id('toast');t.textContent=p;t.className='tampil '+(tipe||'');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.className=''},3200)}
-var masuk=sessionStorage.getItem('zopress_pusat')==='1';
-var orders=[],drivers=[],warung=[],toko=[],tab='order';
-var orderDikenal={},pertama=true,bunyiAktif=false,audioCtx=null;
+const db=supabase.createClient(
+'https://cgbmeqosbbpfigboirgm.supabase.co',
+'sb_publishable_HNTCFqm0xjAVgWwb1rELBg_eTzV7cd0');
+let saya=null,peran=null,keranjang={},merchantPilih=null;
+const rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
+const tgl=t=>t?new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+const wa=(n,p)=>'https://wa.me/62'+(n||'').replace(/^0/,'')+'?text='+encodeURIComponent(p);
+const pinBaru=()=>String(Math.floor(1000+Math.random()*9000));
+function kepala(j,k){return `<h2 class="halaman">${j}</h2><p class="ket">${k}</p>`;}
+function badge(s){const k=['SELESAI','AKTIF'].includes(s)?'hijau':
+['BATAL','NONAKTIF'].includes(s)?'merah':['MENUNGGU','BARU'].includes(s)?'kuning':'';
+return `<span class="badge ${k}">${s||'-'}</span>`;}
+async function catat(aksi,detail=''){
+  if(saya)await db.from('audit_log').insert(
+  {aktor:saya.nama+' ('+peran+')',aksi,detail});}
+function tampil(nama,label){
+  login.style.display='none';app.classList.remove('sembunyi');
+  siapa.textContent=nama;peranLabel.textContent=label;peranKecil.textContent=label;
+  avatar.textContent=(nama||'Z')[0].toUpperCase();}
+function buatMenu(daftar){
+  menu.innerHTML=daftar.map(([id,label])=>
+  `<button id="tab-${id}" onclick="buka('${id}')">${label}</button>`).join('');}
+const HALAMAN={};
+function buka(n){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('aktif'));
+  document.getElementById('tab-'+n)?.classList.add('aktif');
+  HALAMAN[n]();}
+function barisOrder(o,aksi=''){
+  return `<div class="item"><div class="info">
+  <div class="nama">${o.kode||o.id} ${badge(o.status)}</div>
+  <div class="detail">${o.merchant||'-'} ke ${o.nama_customer||'-'} ${o.hp_customer||''}</div>
+  <div class="detail">${o.detail||''}</div>
+  <div class="detail">Driver: ${o.driver||'belum ada'} • ${rp(o.total)} • ${tgl(o.dibuat_pada)}</div>
+  </div>${aksi}</div>`;}
 
-function login(){
- var pin=$id('pinPusat').value.trim();
- if(pin!=='8198')return toast('PIN Pusat salah.','gagal');
- masuk=true;sessionStorage.setItem('zopress_pusat','1');tampil();
-}
-function keluar(){masuk=false;sessionStorage.removeItem('zopress_pusat');tampil()}
-function tampil(){
- $id('halLogin').classList.toggle('sembunyi',masuk);
- $id('halApp').classList.toggle('sembunyi',!masuk);
- if(masuk)muatSemua();
-}
-function aktifkanBunyi(){
- bunyiAktif=true;
- try{audioCtx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
- bunyi();
- $id('btnBunyi').textContent='🔔 Bunyi Order Baru Aktif';
- toast('Bunyi order baru aktif.','sukses');
-}
-function bunyi(){
- if(navigator.vibrate)navigator.vibrate([300,100,300,100,500]);
- if(!bunyiAktif||!audioCtx)return;
- [0,0.35,0.7].forEach(function(jeda){
-  var o=audioCtx.createOscillator(),g=audioCtx.createGain();
-  o.frequency.value=880;o.connect(g);g.connect(audioCtx.destination);
-  g.gain.value=0.25;
-  o.start(audioCtx.currentTime+jeda);
-  o.stop(audioCtx.currentTime+jeda+0.25);
- });
-}
-async function muatSemua(){
- var r1=await sb.from('orders').select('*').order('created_at',{ascending:false}).limit(100);
- orders=(!r1.error&&r1.data)?r1.data:[STRIPPED]
- var r2=await sb.from('drivers').select('*').order('created_at',{ascending:false}).limit(100);
- drivers=(!r2.error&&r2.data)?r2.data:[STRIPPED]
- var r3=await sb.from('warung_zopress').select('*').eq('status','MENUNGGU').limit(50);
- warung=(!r3.error&&r3.data)?r3.data:[STRIPPED]
- var r4=await sb.from('toko_zopress').select('*').eq('status','MENUNGGU').limit(50);
- toko=(!r4.error&&r4.data)?r4.data:[STRIPPED]
- orders.forEach(function(o){
-  if(!pertama&&!orderDikenal[o.id]&&st(o.status)==='MENUNGGU DRIVER'){
-   bunyi();toast('Order baru: '+o.layanan+' '+rp(o.harga),'sukses');
-  }
-  orderDikenal[o.id]=1;
- });
- pertama=false;
- var selesai=orders.filter(function(o){return st(o.status)==='SELESAI'});
- var omzet=selesai.reduce(function(a,o){return a+(Number(o.harga)||0)},0);
- $id('totalOrder').textContent=orders.length;
- $id('totalDriver').textContent=drivers.filter(function(d){return st(d.status)==='AKTIF'||st(d.status)==='DISETUJUI'}).length;
- $id('omzet').textContent=rp(omzet);
- $id('bagianPusat').textContent=rp(Math.round(omzet*0.15));
- tampilTab();
-}
-function bukaTab(nama){
- tab=nama;
- ['Order','Driver','Setoran','Mitra','Atur'].forEach(function(x){
-  $id('tab'+x).classList.toggle('on',x.toLowerCase()===nama);
- });
- tampilTab();
-}
-function tagStatus(s){
- s=st(s);
- var k=s==='SELESAI'||s==='AKTIF'||s==='DISETUJUI'?'hijau':s==='MENUNGGU'||s==='MENUNGGU DRIVER'||s==='SUSPEND'?'kuning':s==='DITOLAK'||s==='DIBLOKIR'||s==='DIBATALKAN'?'merah':'';
- return '<span class="tag '+k+'">'+esc(s||'-')+'</span>';
-}
-function wa(hp,pesan){
- window.open('https://wa.me/'+String(hp).replace(/\D/g,'').replace(/^0/,'62')+'?text='+encodeURIComponent(pesan),'_blank');
-}
-function tampilTab(){
- if(tab==='driver')return tampilDriver();
- if(tab==='setoran')return tampilSetoran();
- if(tab==='mitra')return tampilMitra();
- if(tab==='atur')return tampilAtur();
- $id('isiTab').innerHTML=orders.length?orders.slice(0,30).map(function(o){
-  return '<div class="item"><b>'+esc(o.layanan)+'</b> '+tagStatus(o.status)
-  +'<br>'+esc(o.nama)+' • '+esc(o.hp)
-  +'<br>📍 '+esc(o.dari)+'<br>🏁 '+esc(o.ke)
-  +(o.catatan?'<br>📝 '+esc(o.catatan):'')
-  +'<br><b>'+rp(o.harga)+'</b> • Driver 85%: '+rp(Math.round((o.harga||0)*0.85))
-  +' • Pusat 15%: '+rp(Math.round((o.harga||0)*0.15))
-  +(o.driver?'<br>Driver: <b>'+esc(o.driver)+'</b>':'')
-  +'<button class="btn w" onclick="wa(\''+esc(o.hp)+'\',\'Halo '+esc(o.nama)+', saya Pusat ZOPRESS.\')">💬 WA Pelanggan</button>'
-  +'</div>';
- }).join(''):'<p class="desc" style="margin-top:14px">Belum ada order.</p>';
-}
-function tampilDriver(){
- var menunggu=drivers.filter(function(d){return st(d.status)==='MENUNGGU'});
- var lain=drivers.filter(function(d){return st(d.status)!=='MENUNGGU'});
- var html='<p class="judul" style="margin-top:16px">Menunggu Persetujuan ('+menunggu.length+')</p>';
- html+=menunggu.length?menunggu.map(function(d){return kartuDriver(d,true)}).join(''):'<p class="desc">Tidak ada driver menunggu.</p>';
- html+='<p class="judul" style="margin-top:20px">Semua Driver ('+lain.length+')</p>';
- html+=lain.length?lain.map(function(d){return kartuDriver(d,false)}).join(''):'<p class="desc">Belum ada driver.</p>';
- $id('isiTab').innerHTML=html;
-}
-function kartuDriver(d,menunggu){
- var html='<div class="item"><b>'+esc(d.nama)+'</b> '+tagStatus(d.status)
- +'<br>'+esc(d.hp)+' • '+esc(d.layanan||'ZoRide')+' • '+esc(d.plat||'-')
- +(d.online?' • <b style="color:#0A8F2E">● ONLINE</b>':' • Offline')
- +(d.kode?'<br>Kode Driver: <b>'+esc(d.kode)+'</b>':'')
- +'<br>Penalti: <b style="color:#D32F2F">'+Number(d.penalti||0)+'</b> poin'
- +(d.foto_ktp?'<br><a href="'+esc(d.foto_ktp)+'" target="_blank">Lihat Foto KTP</a>':'')
- +(d.foto_sim?' • <a href="'+esc(d.foto_sim)+'" target="_blank">Lihat Foto SIM</a>':'')
- +'<button class="btn w" onclick="wa(\''+esc(d.hp)+'\',\'Halo '+esc(d.nama)+', saya Pusat ZOPRESS.\')">💬 WA Driver</button>';
- if(menunggu){
-  html+='<div class="duo"><button class="btn r" onclick="ubahDriver(\''+esc(d.hp)+'\',\'DITOLAK\')">Tolak</button>'
-  +'<button class="btn g" onclick="ubahDriver(\''+esc(d.hp)+'\',\'AKTIF\')">Setujui, Aktifkan</button></div>';
- }else if(st(d.status)==='AKTIF'||st(d.status)==='DISETUJUI'){
-  html+='<div class="duo"><button class="btn k" onclick="tambahPenalti(\''+esc(d.hp)+'\','+Number(d.penalti||0)+')">⚠️ Penalti +1</button>'
-  +'<button class="btn w" onclick="resetPenalti(\''+esc(d.hp)+'\')">Reset Penalti</button></div>'
-  +'<div class="duo"><button class="btn k" onclick="ubahDriver(\''+esc(d.hp)+'\',\'SUSPEND\')">Suspend</button>'
-  +'<button class="btn r" onclick="ubahDriver(\''+esc(d.hp)+'\',\'DIBLOKIR\')">Blokir</button></div>';
- }else{
-  html+='<button class="btn g" onclick="ubahDriver(\''+esc(d.hp)+'\',\'AKTIF\')">Aktifkan Kembali</button>';
- }
- return html+'</div>';
-}
-async function ubahDriver(hp,status){
- if(!confirm('Ubah status driver ini jadi '+status+'?'))return;
- var r=await sb.from('drivers').update({status:status,online:false}).eq('hp',hp);
- if(r.error)return toast(r.error.message,'gagal');
- toast('Status driver jadi '+status+'.','sukses');muatSemua();
-}
-async function tambahPenalti(hp,penalti){
- if(!confirm('Tambah penalti driver ini?'))return;
- var r=await sb.from('drivers').update({penalti:penalti+1}).eq('hp',hp);
- if(r.error)return toast('Gagal penalti: '+r.error.message,'gagal');
- toast('Penalti jadi '+(penalti+1)+'.','sukses');muatSemua();
-}
-async function resetPenalti(hp){
- var r=await sb.from('drivers').update({penalti:0}).eq('hp',hp);
- if(r.error)return toast(r.error.message,'gagal');
- toast('Penalti direset.','sukses');muatSemua();
-}
-function tampilSetoran(){
- var selesai=orders.filter(function(o){return st(o.status)==='SELESAI'&&o.driver});
- if(!selesai.length){
-  $id('isiTab').innerHTML='<p class="desc" style="margin-top:14px">Belum ada order selesai, setoran masih kosong.</p>';
-  return;
- }
- var per={};
- selesai.forEach(function(o){
-  if(!per[o.driver])per[o.driver]={order:0,omzet:0};
-  per[o.driver].order++;per[o.driver].omzet+=Number(o.harga)||0;
- });
- $id('isiTab').innerHTML='<p class="judul" style="margin-top:16px">Setoran Per Driver</p>'
- +Object.keys(per).map(function(nama){
-  var d=per[nama];
-  var driver=drivers.find(function(x){return x.nama===nama});
-  return '<div class="item"><b>'+esc(nama)+'</b>'
-  +'<br>'+d.order+' order selesai • Omzet '+rp(d.omzet)
-  +'<br>Driver 85%: <b>'+rp(Math.round(d.omzet*0.85))+'</b>'
-  +'<br>Pusat 15%: <b style="color:#4A148C">'+rp(Math.round(d.omzet*0.15))+'</b>'
-  +(driver?'<button class="btn w" onclick="wa(\''+esc(driver.hp)+'\',\'Halo '+esc(nama)+', setoran Pusat 15% kamu '+rp(Math.round(d.omzet*0.15))+' dari '+d.order+' order selesai.\')">💬 WA Tagih Setoran</button>':'')
-  +'</div>';
- }).join('');
-}
-function tampilMitra(){
- var html='<p class="judul" style="margin-top:16px">Warung ZoFood Menunggu ('+warung.length+')</p>';
- html+=warung.length?warung.map(function(w){
-  return '<div class="item"><b>'+esc(w.nama_warung)+'</b><br>'+esc(w.pemilik||'')+' • '+esc(w.no_wa||'')
-  +'<div class="duo"><button class="btn r" onclick="ubahMitra(\'warung_zopress\','+w.id+',\'DITOLAK\')">Tolak</button>'
-  +'<button class="btn g" onclick="ubahMitra(\'warung_zopress\','+w.id+',\'AKTIF\')">Setujui</button></div></div>';
- }).join(''):'<p class="desc">Tidak ada warung menunggu.</p>';
- html+='<p class="judul" style="margin-top:20px">Toko ZoJastip Menunggu ('+toko.length+')</p>';
- html+=toko.length?toko.map(function(w){
-  return '<div class="item"><b>'+esc(w.nama_toko)+'</b><br>'+esc(w.pemilik||'')+' • '+esc(w.no_wa||'')
-  +'<div class="duo"><button class="btn r" onclick="ubahMitra(\'toko_zopress\','+w.id+',\'DITOLAK\')">Tolak</button>'
-  +'<button class="btn g" onclick="ubahMitra(\'toko_zopress\','+w.id+',\'AKTIF\')">Setujui</button></div></div>';
- }).join(''):'<p class="desc">Tidak ada toko menunggu.</p>';
- $id('isiTab').innerHTML=html;
-}
-async function ubahMitra(tabel,id,status){
- var r=await sb.from(tabel).update({status:status}).eq('id',id);
- if(r.error)return toast(r.error.message,'gagal');
- toast('Mitra jadi '+status+'.','sukses');muatSemua();
-}
-function tampilAtur(){
- var nib=ambil('zopress_nib','');
- var waPusat=ambil('zopress_admin_wa','');
- $id('isiTab').innerHTML=
- '<label class="lbl">Nomor WA Pusat</label>'
- +'<input id="waPusat" placeholder="08xxxxxxxxxx" inputmode="numeric" value="'+esc(waPusat)+'">'
- +'<button class="btn g" onclick="simpanWa()">Simpan Nomor WA</button>'
- +'<label class="lbl">NIB ZOPRESS</label>'
- +'<input id="nib" placeholder="Nomor NIB" value="'+esc(nib)+'">'
- +'<button class="btn g" onclick="simpanNib()">Simpan NIB</button>'
- +'<p class="desc" style="margin-top:14px">Bagi hasil fix: Driver 85%, Pusat 15%.</p>';
-}
-function simpanWa(){
- var waPusat=$id('waPusat').value.trim().replace(/\D/g,'');
- if(waPusat.length<10)return toast('Nomor WA belum valid.','gagal');
- simpan('zopress_admin_wa',waPusat);toast('Nomor WA Pusat disimpan.','sukses');
-}
-function simpanNib(){
- var nib=$id('nib').value.trim();
- if(!nib)return toast('NIB belum diisi.','gagal');
- simpan('zopress_nib',nib);toast('NIB disimpan.','sukses');
-}
-tampil();
-setInterval(function(){if(masuk)muatSemua()},15000);
-</script>
-</body>
-</html>
+/* ===== LOGIN ===== */
+async function masukTim(){
+  pesan.textContent='Memeriksa...';
+  const h=hp.value.trim(),p=pin.value.trim();
+  let {data}=await db.from('admins').select('*').eq('hp',h).eq('pin',p)
+    .eq('aktif',true).maybeSingle();
+  if(data){saya=data;peran=data.jabatan;
+    tampil(data.nama,{PUSAT:'Panel Pusat',ADMIN1:'Admin 1 • Operasional',
+    ADMIN2:'Admin 2 • Keuangan',SALES:'Panel Sales'}[peran]);mulaiTim();return;}
+  ({data}=await db.from('drivers').select('*').eq('hp',h).eq('pin',p)
+    .eq('status','AKTIF').maybeSingle());
+  if(data){saya=data;peran='DRIVER';tampil(data.nama,'Panel Driver');mulaiDriver();return;}
+  ({data}=await db.from('merchants').select('*').eq('hp',h).eq('pin',p)
+    .eq('status','AKTIF').maybeSingle());
+  if(data){saya=data;peran='MERCHANT';tampil(data.nama,'Panel Merchant');mulaiMerchant();return;}
+  pesan.textContent='HP / PIN salah, atau akun belum aktif';}
+pin.addEventListener('keydown',e=>{if(e.key==='Enter')masukTim();});
+function masukCustomer(){
+  peran='CUSTOMER';tampil('Customer','Pesan makanan');
+  buatMenu([['toko','Merchant'],['lacak','Lacak Order']]);
+  HALAMAN.toko=halToko;HALAMAN.lacak=halLacak;buka('toko');}
+
+/* ===== CUSTOMER ===== */
+async function halToko(){
+  isi.innerHTML=kepala('Merchant','Pilih merchant untuk mulai pesan')+'<p>Memuat...</p>';
+  const {data}=await db.from('merchants').select('*')
+    .eq('status','AKTIF').eq('buka',true).order('nama');
+  isi.innerHTML=kepala('Merchant','Pilih merchant untuk mulai pesan')+
+  `<div class="card">`+(data&&data.length?data.map(m=>`
+  <div class="item"><div class="avatar">${(m.nama||'?')[0].toUpperCase()}</div>
+  <div class="info"><div class="nama">${m.nama}</div>
+  <div class="detail">${m.alamat||''}</div></div>
+  <button class="btn kecil" onclick="halProduk(${m.id},'${m.nama}')">Lihat Menu</button>
+  </div>`).join(''):'<div class="kosong">Belum ada merchant buka</div>')+'</div>';}
+async function halProduk(id,nama){
+  merchantPilih={id,nama};keranjang={};
+  isi.innerHTML=kepala(nama,'Pilih menu')+'<p>Memuat...</p>';
+  const {data}=await db.from('produk').select('*')
+    .eq('merchant_id',id).eq('tersedia',true).order('nama');
+  window._produk=data||[];
+  isi.innerHTML=kepala(nama,'Pilih menu')+`<div class="card">`+
+  (window._produk.length?window._produk.map(p=>`
+  <div class="item"><div class="info"><div class="nama">${p.nama}</div>
+  <div class="detail">${p.deskripsi||''}</div><b>${rp(p.harga)}</b></div>
+  <div class="qty"><button onclick="ubahQty(${p.id},-1)">-</button>
+  <b id="qty-${p.id}">0</b>
+  <button onclick="ubahQty(${p.id},1)">+</button></div></div>`).join('')
+  :'<div class="kosong">Menu belum ada</div>')+`</div>
+  <div class="card"><h3>Data pengantaran</h3>
+  <label>Nama</label><input id="cNama" placeholder="Nama kamu">
+  <label>Nomor HP</label><input id="cHp" inputmode="numeric" placeholder="08xxxxxxxxxx">
+  <label>Alamat antar</label><textarea id="cAlamat" rows="2"></textarea>
+  <label>Catatan</label><input id="cCatatan" placeholder="Opsional">
+  <p>Subtotal: <b id="subtotal">Rp0</b> • Ongkir dihitung saat order</p>
+  <button class="btn hijau" onclick="buatOrder()">Buat Order</button>
+  <p id="cPesan"></p></div>
+  <button class="btn abu" onclick="halToko()">Kembali</button>`;}
+function ubahQty(id,d){
+  keranjang[id]=Math.max(0,(keranjang[id]||0)+d);
+  document.getElementById('qty-'+id).textContent=keranjang[id];
+  subtotal.textContent=rp(window._produk.reduce(
+    (s,p)=>s+p.harga*(keranjang[p.id]||0),0));}
+async function buatOrder(){
+  const dipilih=window._produk.filter(p=>keranjang[p.id]>0);
+  if(!dipilih.length){cPesan.textContent='Pilih menu dulu';return;}
+  if(!cNama.value.trim()||cHp.value.trim().length<10||!cAlamat.value.trim()){
+    cPesan.textContent='Nama, HP, alamat wajib diisi';return;}
+  const {data:t}=await db.from('tarif').select('*').eq('id',1).maybeSingle();
+  const ongkir=t?t.minimum:10000;
+  const sub=dipilih.reduce((s,p)=>s+p.harga*keranjang[p.id],0);
+  const kode='ZP'+Date.now().toString().slice(-6);
+  const {error}=await db.from('orders').insert({kode,
+    nama_customer:cNama.value.trim(),hp_customer:cHp.value.trim(),
+    merchant:merchantPilih.nama,merchant_id:merchantPilih.id,
+    detail:dipilih.map(p=>p.nama+' x'+keranjang[p.id]).join(', '),
+    alamat_antar:cAlamat.value.trim(),catatan:cCatatan.value.trim(),
+    total:sub+ongkir,ongkir,komisi:Math.round(sub*(t?t.komisi_persen:10)/100),
+    status:'BARU'});
+  if(error){cPesan.textContent='Gagal: '+error.message;return;}
+  isi.innerHTML=kepala('Order terkirim','Simpan kode order kamu')+
+  `<div class="card" style="text-align:center">
+  <div style="font-size:44px">✅</div><h3>${kode}</h3>
+  <p>Total bayar: <b>${rp(sub+ongkir)}</b></p>
+  <button class="btn" onclick="buka('lacak')">Lacak Order</button></div>`;}
+function halLacak(){
+  isi.innerHTML=kepala('Lacak Order','Masukkan kode order atau HP')+
+  `<div class="card"><label>Kode order / HP</label>
+  <input id="kata" placeholder="ZP123456 / 08xxxxxxxxxx">
+  <button class="btn" onclick="cariLacak()">Lacak</button></div><div id="hasil"></div>`;}
+async function cariLacak(){
+  const k=kata.value.trim();if(!k)return;
+  const {data}=await db.from('orders').select('*')
+    .or(`kode.ilike.%${k}%,hp_customer.eq.${k}`)
+    .order('dibuat_pada',{ascending:false}).limit(10);
+  hasil.innerHTML='<div class="card">'+(data&&data.length?
+    data.map(o=>barisOrder(o)).join(''):'<div class="kosong">Tidak ketemu</div>')+'</div>';}
+
+/* ===== TIM: PUSAT / ADMIN / SALES ===== */
+function mulaiTim(){
+  if(peran==='PUSAT'){
+    buatMenu([['dash','Dashboard'],['tim','Akun Tim'],['tarif','Tarif'],
+      ['order','Semua Order'],['aktivitas','Aktivitas']]);
+    Object.assign(HALAMAN,{dash:halDash,tim:halTim,tarif:halTarif,
+      order:halSemuaOrder,aktivitas:halAktivitas});buka('dash');}
+  if(peran==='ADMIN1'){
+    buatMenu([['driver','Tim Driver'],['merchant','Tim Merchant'],
+      ['cari','Cari Order'],['berjalan','Order Berjalan'],
+      ['masalah','Order Bermasalah'],['keluhan','Keluhan Customer']]);
+    Object.assign(HALAMAN,{driver:()=>halKelola('drivers','Driver'),
+      merchant:()=>halKelola('merchants','Merchant'),cari:halCari,
+      berjalan:halBerjalan,masalah:halMasalah,keluhan:halKeluhan});
+    buka('driver');}
+  if(peran==='ADMIN2'){
+    buatMenu([['keuangan','Keuangan'],['penagihan','Penagihan'],
+      ['refund','Refund'],['laporan','Laporan']]);
+    Object.assign(HALAMAN,{keuangan:halKeuangan,penagihan:halPenagihan,
+      refund:halRefund,laporan:halLaporan});buka('keuangan');}
+  if(peran==='SALES'){
+    buatMenu([['hasil','Hasil Saya'],['daftarDriver','Daftarkan Driver'],
+      ['daftarMerchant','Daftarkan Merchant']]);
+    Object.assign(HALAMAN,{hasil:halHasil,
+      daftarDriver:()=>halDaftar('drivers'),
+      daftarMerchant:()=>halDaftar('merchants')});buka('hasil');}}
+async function ambilOrder(limit=500){
+  const {data}=await db.from('orders').select('*')
+    .order('dibuat_pada',{ascending:false}).limit(limit);return data||[];}
+function stat(ikon,label,angka){return `<div class="stat"><div class="ikon">${ikon}</div>
+  <div class="label">${label}</div><div class="angka">${angka}</div></div>`;}
+
+/* Pusat */
+async function halDash(){
+  isi.innerHTML=kepala('Dashboard','Ringkasan operasional')+'<p>Memuat...</p>';
+  const [orders,d,m]=await Promise.all([ambilOrder(),
+    db.from('drivers').select('*'),db.from('merchants').select('*')]);
+  const selesai=orders.filter(o=>o.status==='SELESAI');
+  const hari=orders.filter(o=>new Date(o.dibuat_pada).toDateString()===new Date().toDateString());
+  isi.innerHTML=kepala('Dashboard','Ringkasan operasional')+`<div class="grid">
+  ${stat('🧾','Order hari ini',hari.length)}
+  ${stat('✅','Order selesai',selesai.length)}
+  ${stat('💰','Omzet',rp(selesai.reduce((s,o)=>s+ +o.total,0)))}
+  ${stat('📈','Komisi',rp(selesai.reduce((s,o)=>s+ +(o.komisi||0),0)))}
+  ${stat('🛵','Driver aktif',(d.data||[]).filter(x=>x.status==='AKTIF').length)}
+  ${stat('🏪','Merchant aktif',(m.data||[]).filter(x=>x.status==='AKTIF').length)}
+  </div><div class="card"><h3>Order terbaru</h3>
+  ${orders.length?orders.slice(0,5).map(o=>barisOrder(o)).join('')
+  :'<div class="kosong">Belum ada order</div>'}</div>
+  <button class="btn abu" onclick="halDash()">Refresh</button>`;}
+async function halTim(){
+  isi.innerHTML=kepala('Akun Tim','Pusat, Admin, dan Sales')+'<p>Memuat...</p>';
+  const {data}=await db.from('admins').select('*').order('jabatan');
+  isi.innerHTML=kepala('Akun Tim','Pusat, Admin, dan Sales')+
+  `<div class="card"><h3>Buat akun baru</h3>
+  <label>Nama</label><input id="tNama">
+  <label>Nomor HP</label><input id="tHp" inputmode="numeric">
+  <label>PIN (khusus Sales)</label><input id="tPin" inputmode="numeric">
+  <label>Jabatan</label><select id="tJabatan"><option>SALES</option>
+  <option>ADMIN1</option><option>ADMIN2</option><option>PUSAT</option></select>
+  <button class="btn hijau" onclick="buatAkun()">Buat Akun</button><p id="tPesan"></p></div>
+  <div class="card"><h3>Semua akun (${(data||[]).length})</h3>`+
+  (data||[]).map(a=>`<div class="item">
+  <div class="avatar">${(a.nama||'?')[0].toUpperCase()}</div>
+  <div class="info"><div class="nama">${a.nama} <span class="badge">${a.jabatan}</span>
+  ${badge(a.aktif?'AKTIF':'NONAKTIF')}</div><div class="detail">${a.hp}</div></div>
+  <div class="aksi">
+  <button class="btn abu kecil" onclick="toggleAkun(${a.id},${!a.aktif})">${a.aktif?'Nonaktifkan':'Aktifkan'}</button>
+  ${a.jabatan==='SALES'?`<button class="btn kecil" onclick="resetPinTim(${a.id})">Reset PIN</button>`:''}
+  </div></div>`).join('')+'</div>';}
+async function buatAkun(){
+  const tetap={PUSAT:'8198',ADMIN1:'8913',ADMIN2:'2468'};
+  const p=tetap[tJabatan.value]||tPin.value.trim();
+  if(!tNama.value.trim()||tHp.value.trim().length<10||p.length<4){
+    tPesan.textContent='Nama, HP, PIN wajib benar';return;}
+  const {error}=await db.from('admins').insert({nama:tNama.value.trim(),
+    hp:tHp.value.trim(),pin:p,jabatan:tJabatan.value,aktif:true});
+  if(error){tPesan.textContent='Gagal: '+error.message;return;}
+  await catat('Buat akun',tJabatan.value+' '+tNama.value);halTim();}
+async function toggleAkun(id,aktif){
+  await db.from('admins').update({aktif}).eq('id',id);
+  await catat(aktif?'Aktifkan akun':'Nonaktifkan akun','ID '+id);halTim();}
+async function resetPinTim(id){
+  const p=pinBaru();
+  await db.from('admins').update({pin:p}).eq('id',id).eq('jabatan','SALES');
+  await catat('Reset PIN Sales','ID '+id);alert('PIN baru: '+p);}
+async function halTarif(){
+  const {data}=await db.from('tarif').select('*').eq('id',1).maybeSingle();
+  const t=data||{dasar:8000,per_km:2000,minimum:10000,komisi_persen:10};
+  isi.innerHTML=kepala('Tarif','Ongkir dan komisi')+`<div class="card">
+  <label>Ongkir dasar (Rp)</label><input id="tfDasar" type="number" value="${t.dasar}">
+  <label>Tambahan per km (Rp)</label><input id="tfKm" type="number" value="${t.per_km}">
+  <label>Ongkir minimum (Rp)</label><input id="tfMin" type="number" value="${t.minimum}">
+  <label>Komisi merchant (%)</label><input id="tfKomisi" type="number" value="${t.komisi_persen}">
+  <button class="btn hijau" onclick="simpanTarif()">Simpan Tarif</button>
+  <p id="tfPesan"></p></div>`;}
+async function simpanTarif(){
+  const {error}=await db.from('tarif').upsert({id:1,dasar:+tfDasar.value,
+    per_km:+tfKm.value,minimum:+tfMin.value,komisi_persen:+tfKomisi.value});
+  tfPesan.textContent=error?'Gagal: '+error.message:'Tarif tersimpan';
+  if(!error)await catat('Ubah tarif','Minimum '+tfMin.value);}
+async function halSemuaOrder(){
+  const orders=await ambilOrder(100);
+  isi.innerHTML=kepala('Semua Order','100 order terakhir')+
+  `<div class="card">${orders.length?orders.map(o=>barisOrder(o)).join('')
+  :'<div class="kosong">Belum ada order</div>'}</div>
+  <button class="btn abu" onclick="halSemuaOrder()">Refresh</button>`;}
+async function halAktivitas(){
+  const {data}=await db.from('audit_log').select('*')
+    .order('dibuat_pada',{ascending:false}).limit(100);
+  isi.innerHTML=kepala('Aktivitas','Catatan tindakan tim')+`<div class="card">`+
+  (data&&data.length?data.map(a=>`<div class="item"><div class="info">
+  <div class="nama">${a.aktor}</div>
+  <div class="detail">${a.aksi} ${a.detail||''}</div></div>
+  <span class="detail">${tgl(a.dibuat_pada)}</span></div>`).join('')
+  :'<div class="kosong">Belum ada aktivitas</div>')+'</div>';}
+
+/* Admin 1 */
+async function halKelola(tabel,label){
+  isi.innerHTML=kepala('Tim '+label,'Aktifkan dan kelola')+'<p>Memuat...</p>';
+  const {data}=await db.from(tabel).select('*').order('dibuat_pada',{ascending:false});
+  const list=data||[];
+  isi.innerHTML=kepala('Tim '+label,'Aktifkan dan kelola')+
+  `<div class="card"><h3>Semua ${label.toLowerCase()} (${list.length})</h3>`+
+  (list.length?list.map(d=>`<div class="item">
+  <div class="avatar">${(d.nama||'?')[0].toUpperCase()}</div>
+  <div class="info"><div class="nama">${d.nama||'-'} ${badge(d.status)}</div>
+  <div class="detail">${d.hp||''} ${d.plat?'• '+d.plat:''} ${d.kode?'• Kode '+d.kode:''}</div>
+  <div class="detail">${d.alamat||''} • Sales: ${d.sales_hp||'-'}</div></div>
+  <div class="aksi">
+  ${d.status!=='AKTIF'?`<button class="btn hijau kecil" onclick="aktifkan('${tabel}',${d.id})">Aktifkan</button>`:''}
+  <button class="btn kecil" onclick="resetPinMitra('${tabel}',${d.id},'${d.hp}','${d.nama}')">Reset PIN</button>
+  <button class="btn abu kecil" onclick="window.open('${wa(d.hp,'Halo '+d.nama+', ini Admin ZOPRESS.')}')">WA</button>
+  ${d.status==='AKTIF'?`<button class="btn merah kecil" onclick="nonaktifMitra('${tabel}',${d.id})">Nonaktifkan</button>`:''}
+  </div></div>`).join(''):'<div class="kosong">Belum ada data</div>')+'</div>';}
+async function aktifkan(tabel,id){
+  const p=pinBaru();let ubah={status:'AKTIF',pin:p};
+  if(tabel==='merchants')ubah.kode='M'+String(id).padStart(4,'0');
+  const {data}=await db.from(tabel).update(ubah).eq('id',id).select().single();
+  await catat('Aktifkan '+tabel,data.nama+' '+data.hp);
+  alert('Aktif.\nPIN: '+p+(ubah.kode?'\nKode: '+ubah.kode:''));
+  window.open(wa(data.hp,'Halo '+data.nama+', akun ZOPRESS sudah aktif. Login HP '+data.hp+' PIN '+p));
+  halKelola(tabel,tabel==='drivers'?'Driver':'Merchant');}
+async function resetPinMitra(tabel,id,nomor,nama){
+  const p=pinBaru();
+  await db.from(tabel).update({pin:p}).eq('id',id);
+  await catat('Reset PIN '+tabel,nama+' '+nomor);
+  alert('PIN baru: '+p);
+  window.open(wa(nomor,'Halo '+nama+', PIN ZOPRESS diganti jadi '+p));}
+async function nonaktifMitra(tabel,id){
+  if(!confirm('Nonaktifkan akun ini?'))return;
+  await db.from(tabel).update({status:'NONAKTIF'}).eq('id',id);
+  await catat('Nonaktifkan '+tabel,'ID '+id);
+  halKelola(tabel,tabel==='drivers'?'Driver':'Merchant');}
+function halCari(){
+  isi.innerHTML=kepala('Cari Order','Kode, nama, atau HP customer')+
+  `<div class="card"><label>Kata kunci</label><input id="kata">
+  <button class="btn" onclick="cariOrder()">Cari</button></div><div id="hasil"></div>`;}
+async function cariOrder(){
+  const k=kata.value.trim();if(!k)return;
+  const {data}=await db.from('orders').select('*')
+    .or(`kode.ilike.%${k}%,nama_customer.ilike.%${k}%,hp_customer.ilike.%${k}%`)
+    .order('dibuat_pada',{ascending:false}).limit(30);
+  hasil.innerHTML='<div class="card">'+(data&&data.length?
+    data.map(o=>barisOrder(o)).join(''):'<div class="kosong">Tidak ketemu</div>')+'</div>';}
+async function halBerjalan(){
+  const {data}=await db.from('orders').select('*')
+    .not('status','in','("SELESAI","BATAL")')
+    .order('dibuat_pada',{ascending:false}).limit(50);
+  isi.innerHTML=kepala('Order Berjalan','Belum selesai')+
+  `<div class="card"><h3>Berjalan (${data?.length||0})</h3>`+
+  (data&&data.length?data.map(o=>barisOrder(o)).join('')
+  :'<div class="kosong">Tidak ada order berjalan</div>')+
+  `</div><button class="btn abu" onclick="halBerjalan()">Refresh</button>`;}
+async function halMasalah(){
+  const batas=new Date(Date.now()-30*60000).toISOString();
+  const {data}=await db.from('orders').select('*')
+    .not('status','in','("SELESAI","BATAL")').lt('dibuat_pada',batas)
+    .order('dibuat_pada',{ascending:true}).limit(50);
+  isi.innerHTML=kepala('Order Bermasalah','Belum selesai lebih dari 30 menit')+
+  `<div class="card"><h3>Bermasalah (${data?.length||0})</h3>`+
+  (data&&data.length?data.map(o=>barisOrder(o,`<div class="aksi">
+  <button class="btn merah kecil" onclick="ubahOrder(${o.id},'BATAL')">Batalkan</button>
+  <button class="btn hijau kecil" onclick="ubahOrder(${o.id},'SELESAI')">Tandai Selesai</button>
+  </div>`)).join(''):'<div class="kosong">Aman</div>')+'</div>';}
+async function ubahOrder(id,status){
+  if(!confirm('Ubah order jadi '+status+'?'))return;
+  await db.from('orders').update({status}).eq('id',id);
+  await catat('Ubah order',id+' jadi '+status);halMasalah();}
+async function halKeluhan(){
+  const {data}=await db.from('keluhan').select('*')
+    .order('dibuat_pada',{ascending:false}).limit(50);
+  isi.innerHTML=kepala('Keluhan Customer','Catat dan tangani')+
+  `<div class="card"><h3>Catat keluhan</h3>
+  <label>Nama</label><input id="kNama">
+  <label>HP</label><input id="kHp" inputmode="numeric">
+  <label>Kode order</label><input id="kKode">
+  <label>Isi keluhan</label><textarea id="kIsi" rows="3"></textarea>
+  <button class="btn hijau" onclick="simpanKeluhan()">Simpan</button></div>
+  <div class="card"><h3>Semua keluhan (${data?.length||0})</h3>`+
+  (data&&data.length?data.map(k=>`<div class="item"><div class="info">
+  <div class="nama">${k.nama||'-'} ${badge(k.status)}</div>
+  <div class="detail">${k.hp||''} ${k.kode_order?'• '+k.kode_order:''} • ${tgl(k.dibuat_pada)}</div>
+  <div class="detail">${k.isi||''}</div></div>
+  ${k.status!=='SELESAI'?`<div class="aksi">
+  <button class="btn kecil" onclick="ubahKeluhan(${k.id},'DITANGANI')">Saya Tangani</button>
+  <button class="btn hijau kecil" onclick="ubahKeluhan(${k.id},'SELESAI')">Selesai</button>
+  </div>`:''}</div>`).join(''):'<div class="kosong">Belum ada keluhan</div>')+'</div>';}
+async function simpanKeluhan(){
+  if(!kIsi.value.trim()){alert('Isi keluhan wajib');return;}
+  await db.from('keluhan').insert({nama:kNama.value.trim(),hp:kHp.value.trim(),
+    kode_order:kKode.value.trim(),isi:kIsi.value.trim(),status:'BARU'});
+  await catat('Catat keluhan',kNama.value);halKeluhan();}
+async function ubahKeluhan(id,status){
+  await db.from('keluhan').update({status,ditangani:saya.nama}).eq('id',id);
+  await catat('Keluhan '+status,'ID '+id);halKeluhan();}
+
+/* Admin 2 */
+async function halKeuangan(){
+  const orders=await ambilOrder();
+  const selesai=orders.filter(o=>o.status==='SELESAI');
+  const hari=selesai.filter(o=>new Date(o.dibuat_pada).toDateString()===new Date().toDateString());
+  const sum=(l,f)=>l.reduce((s,o)=>s+Number(o[f]||0),0);
+  isi.innerHTML=kepala('Keuangan','Omzet dan komisi')+`<div class="grid">
+  ${stat('💰','Omzet hari ini',rp(sum(hari,'total')))}
+  ${stat('📈','Komisi hari ini',rp(sum(hari,'komisi')))}
+  ${stat('🧾','Omzet total',rp(sum(selesai,'total')))}
+  ${stat('📊','Komisi total',rp(sum(selesai,'komisi')))}
+  ${stat('⏳','Komisi belum dibayar',rp(sum(selesai.filter(o=>!o.dibayar),'komisi')))}
+  ${stat('✅','Komisi sudah dibayar',rp(sum(selesai.filter(o=>o.dibayar),'komisi')))}
+  </div><br><button class="btn abu" onclick="halKeuangan()">Refresh</button>`;}
+async function halPenagihan(){
+  const [orders,m]=await Promise.all([ambilOrder(),db.from('merchants').select('*')]);
+  const per={};
+  orders.filter(o=>o.status==='SELESAI'&&!o.dibayar&&o.komisi>0)
+    .forEach(o=>per[o.merchant]=(per[o.merchant]||0)+ +o.komisi);
+  const daftar=Object.entries(per);
+  isi.innerHTML=kepala('Penagihan','Komisi merchant belum lunas')+`<div class="card">`+
+  (daftar.length?daftar.map(([nama,jumlah])=>{
+    const mer=(m.data||[]).find(x=>x.nama===nama);
+    return `<div class="item"><div class="info">
+    <div class="nama">${nama||'-'}</div>
+    <div class="detail">Tagihan: <b>${rp(jumlah)}</b></div></div>
+    <div class="aksi">
+    ${mer?`<button class="btn abu kecil" onclick="window.open('${wa(mer.hp,'Halo '+nama+', tagihan komisi ZOPRESS '+rp(jumlah)+'. Mohon dilunasi ya.')}')">Tagih WA</button>`:''}
+    <button class="btn hijau kecil" onclick="tandaiLunas('${nama}')">Sudah Lunas</button>
+    </div></div>`;}).join(''):'<div class="kosong">Tidak ada tagihan</div>')+'</div>';}
+async function tandaiLunas(merchant){
+  if(!confirm('Komisi '+merchant+' sudah lunas?'))return;
+  await db.from('orders').update({dibayar:true}).eq('merchant',merchant)
+    .eq('status','SELESAI').eq('dibayar',false);
+  await catat('Komisi lunas',merchant);halPenagihan();}
+async function halRefund(){
+  const orders=await ambilOrder();
+  const list=orders.filter(o=>o.status==='BATAL'&&!o.refund);
+  isi.innerHTML=kepala('Refund','Order batal belum refund')+`<div class="card">`+
+  (list.length?list.map(o=>barisOrder(o,`<div class="aksi">
+  <button class="btn abu kecil" onclick="window.open('${wa(o.hp_customer,'Halo '+o.nama_customer+', refund '+(o.kode||o.id)+' '+rp(o.total)+' diproses.')}')">WA</button>
+  <button class="btn hijau kecil" onclick="tandaiRefund(${o.id})">Refund Selesai</button>
+  </div>`)).join(''):'<div class="kosong">Tidak ada refund</div>')+'</div>';}
+async function tandaiRefund(id){
+  await db.from('orders').update({refund:true}).eq('id',id);
+  await catat('Refund selesai','Order '+id);halRefund();}
+async function halLaporan(){
+  window._orders=await ambilOrder();
+  isi.innerHTML=kepala('Laporan','Unduh dan lihat order')+
+  `<button class="btn hijau" onclick="unduhCsv()">Unduh CSV</button>
+  <div class="card">`+window._orders.slice(0,50).map(o=>barisOrder(o)).join('')+'</div>';}
+function unduhCsv(){
+  const baris=[['Kode','Tanggal','Merchant','Customer','Driver','Status','Total','Komisi','Dibayar'],
+  ...window._orders.map(o=>[o.kode||o.id,o.dibuat_pada,o.merchant,o.nama_customer,
+  o.driver,o.status,o.total,o.komisi,o.dibayar?'YA':'BELUM'])];
+  const csv=baris.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download='laporan-zopress.csv';a.click();catat('Unduh laporan','CSV');}
+
+/* Sales */
+async function halHasil(){
+  const [d,m]=await Promise.all([
+    db.from('drivers').select('*').eq('sales_hp',saya.hp),
+    db.from('merchants').select('*').eq('sales_hp',saya.hp)]);
+  const drivers=d.data||[],merchants=m.data||[];
+  isi.innerHTML=kepala('Hasil Saya','Driver dan merchant dari kamu')+`<div class="grid">
+  ${stat('🛵','Driver didaftarkan',drivers.length)}
+  ${stat('✅','Driver aktif',drivers.filter(x=>x.status==='AKTIF').length)}
+  ${stat('🏪','Merchant didaftarkan',merchants.length)}
+  ${stat('✅','Merchant aktif',merchants.filter(x=>x.status==='AKTIF').length)}
+  </div>
+  <div class="card"><h3>Driver saya</h3>${drivers.length?drivers.map(x=>`
+  <div class="item"><div class="info"><div class="nama">${x.nama} ${badge(x.status)}</div>
+  <div class="detail">${x.hp}</div></div></div>`).join('')
+  :'<div class="kosong">Belum ada</div>'}</div>
+  <div class="card"><h3>Merchant saya</h3>${merchants.length?merchants.map(x=>`
+  <div class="item"><div class="info"><div class="nama">${x.nama} ${badge(x.status)}</div>
+  <div class="detail">${x.hp} • ${x.alamat||''}</div></div></div>`).join('')
+  :'<div class="kosong">Belum ada</div>'}</div>`;}
+function halDaftar(tabel){
+  const driver=tabel==='drivers';
+  isi.innerHTML=kepala(driver?'Daftarkan Driver':'Daftarkan Merchant',
+  'Data masuk ke Admin 1 untuk diaktifkan')+`<div class="card">
+  <label>${driver?'Nama driver':'Nama merchant'}</label><input id="dNama">
+  ${driver?'':'<label>Nama pemilik</label><input id="dPemilik">'}
+  <label>Nomor HP</label><input id="dHp" inputmode="numeric">
+  ${driver?`<label>Kendaraan</label><input id="dKendaraan" placeholder="Motor / mobil">
+  <label>Plat nomor</label><input id="dPlat">`:''}
+  <label>Alamat</label><textarea id="dAlamat" rows="2"></textarea>
+  <button class="btn hijau" onclick="simpanDaftar('${tabel}')">Kirim Pendaftaran</button>
+  <p id="dPesan"></p></div>`;}
+async function simpanDaftar(tabel){
+  if(!dNama.value.trim()||dHp.value.trim().length<10){
+    dPesan.textContent='Nama dan HP wajib benar';return;}
+  let data={nama:dNama.value.trim(),hp:dHp.value.trim(),
+    alamat:dAlamat.value.trim(),status:'MENUNGGU',sales_hp:saya.hp};
+  if(tabel==='drivers'){data.kendaraan=dKendaraan.value.trim();data.plat=dPlat.value.trim();}
+  else data.pemilik=dPemilik.value.trim();
+  const {error}=await db.from(tabel).insert(data);
+  if(error){dPesan.textContent='Gagal: '+error.message;return;}
+  await catat('Daftarkan '+tabel,data.nama+' '+data.hp);
+  dPesan.textContent='Terkirim, menunggu Admin 1 mengaktifkan';
+  dNama.value=dHp.value=dAlamat.value='';}
+
+/* Driver */
+function mulaiDriver(){
+  buatMenu([['orderMasuk','Order Masuk'],['orderSaya','Order Saya'],
+    ['penghasilan','Penghasilan']]);
+  Object.assign(HALAMAN,{orderMasuk:halOrderMasuk,orderSaya:halOrderSaya,
+    penghasilan:halPenghasilan});buka('orderMasuk');}
+async function halOrderMasuk(){
+  const {data}=await db.from('orders').select('*').eq('status','BARU')
+    .order('dibuat_pada',{ascending:true}).limit(30);
+  isi.innerHTML=kepala('Order Masuk','Ambil order yang siap')+
+  `<div class="card"><h3>Menunggu driver (${data?.length||0})</h3>`+
+  (data&&data.length?data.map(o=>barisOrder(o,
+  `<button class="btn hijau kecil" onclick="ambilOrder(${o.id})">Ambil</button>`)).join('')
+  :'<div class="kosong">Belum ada order</div>')+
+  `</div><button class="btn abu" onclick="halOrderMasuk()">Refresh</button>`;}
+async function ambilOrder(id){
+  const {error}=await db.from('orders')
+    .update({status:'DIANTAR',driver:saya.nama,driver_hp:saya.hp})
+    .eq('id',id).eq('status','BARU');
+  if(error){alert('Gagal: '+error.message);return;}
+  await catat('Ambil order','ID '+id);buka('orderSaya');}
+async function halOrderSaya(){
+  const {data}=await db.from('orders').select('*').eq('driver_hp',saya.hp)
+    .order('dibuat_pada',{ascending:false}).limit(50);
+  isi.innerHTML=kepala('Order Saya','Order yang kamu ambil')+`<div class="card">`+
+  (data&&data.length?data.map(o=>barisOrder(o,o.status==='DIANTAR'?`<div class="aksi">
+  <button class="btn abu kecil" onclick="window.open('${wa(o.hp_customer,'Halo '+o.nama_customer+', saya driver ZOPRESS, order '+(o.kode||o.id)+' sedang diantar.')}')">WA Customer</button>
+  <button class="btn hijau kecil" onclick="selesaiAntar(${o.id})">Selesai Antar</button>
+  </div>`:'')).join(''):'<div class="kosong">Belum ada order</div>')+'</div>';}
+async function selesaiAntar(id){
+  if(!confirm('Order sudah sampai?'))return;
+  await db.from('orders').update({status:'SELESAI'}).eq('id',id);
+  await catat('Selesai antar','Order '+id);halOrderSaya();}
+async function halPenghasilan(){
+  const {data}=await db.from('orders').select('*').eq('driver_hp',saya.hp)
+    .eq('status','SELESAI');
+  const list=data||[];
+  const hari=list.filter(o=>new Date(o.dibuat_pada).toDateString()===new Date().toDateString());
+  isi.innerHTML=kepala('Penghasilan','Dari ongkir order selesai')+`<div class="grid">
+  ${stat('🛵','Order hari ini',hari.length)}
+  ${stat('💰','Ongkir hari ini',rp(hari.reduce((s,o)=>s+ +(o.ongkir||0),0)))}
+  ${stat('✅','Total order',list.length)}
+  ${stat('📈','Total ongkir',rp(list.reduce((s,o)=>s+ +(o.ongkir||0),0)))}
+  </div>`;}
+
+/* Merchant */
+function mulaiMerchant(){
+  buatMenu([['orderMerchant','Order Masuk'],['menuSaya','Menu Saya'],
+    ['penjualan','Penjualan']]);
+  Object.assign(HALAMAN,{orderMerchant:halOrderMerchant,menuSaya:halMenuSaya,
+    penjualan:halPenjualan});buka('orderMerchant');}
+async function halOrderMerchant(){
+  const {data}=await db.from('orders').select('*').eq('merchant_id',saya.id)
+    .order('dibuat_pada',{ascending:false}).limit(50);
+  isi.innerHTML=kepala('Order Masuk','Order dari customer')+
+  `<div class="card"><h3>Semua order (${data?.length||0})</h3>`+
+  (data&&data.length?data.map(o=>barisOrder(o,o.status==='BARU'?
+  `<button class="btn hijau kecil" onclick="siapkanOrder(${o.id})">Siapkan</button>`:'')).join('')
+  :'<div class="kosong">Belum ada order</div>')+
+  `</div><button class="btn abu" onclick="halOrderMerchant()">Refresh</button>`;}
+async function siapkanOrder(id){
+  await db.from('orders').update({status:'DISIAPKAN'}).eq('id',id);
+  await catat('Siapkan order','ID '+id);halOrderMerchant();}
+async function halMenuSaya(){
+  const {data}=await db.from('produk').select('*')
+    .eq('merchant_id',saya.id).order('nama');
+  isi.innerHTML=kepala('Menu Saya','Tambah dan atur menu')+
+  `<div class="card"><h3>Tambah menu</h3>
+  <label>Nama menu</label><input id="pNama">
+  <label>Harga</label><input id="pHarga" type="number">
+  <label>Deskripsi</label><input id="pDeskripsi">
+  <button class="btn hijau" onclick="tambahProduk()">Tambah Menu</button>
+  <p id="pPesan"></p></div>
+  <div class="card"><h3>Menu (${data?.length||0})</h3>`+
+  (data&&data.length?data.map(p=>`<div class="item"><div class="info">
+  <div class="nama">${p.nama} ${badge(p.tersedia?'AKTIF':'NONAKTIF')}</div>
+  <div class="detail">${p.deskripsi||''} • ${rp(p.harga)}</div></div>
+  <div class="aksi">
+  <button class="btn abu kecil" onclick="toggleProduk(${p.id},${!p.tersedia})">${p.tersedia?'Sembunyikan':'Tampilkan'}</button>
+  <button class="btn merah kecil" onclick="hapusProduk(${p.id})">Hapus</button>
+  </div></div>`).join(''):'<div class="kosong">Menu belum ada</div>')+'</div>';}
+async function tambahProduk(){
+  if(!pNama.value.trim()||!pHarga.value){pPesan.textContent='Nama dan harga wajib';return;}
+  const {error}=await db.from('produk').insert({merchant_id:saya.id,
+    nama:pNama.value.trim(),harga:+pHarga.value,
+    deskripsi:pDeskripsi.value.trim(),tersedia:true});
+  if(error){pPesan.textContent='Gagal: '+error.message;return;}
+  await catat('Tambah menu',pNama.value);halMenuSaya();}
+async function toggleProduk(id,tersedia){
+  await db.from('produk').update({tersedia}).eq('id',id);halMenuSaya();}
+async function hapusProduk(id){
+  if(!confirm('Hapus menu ini?'))return;
+  await db.from('produk').delete().eq('id',id);halMenuSaya();}
+async function halPenjualan(){
+  const {data}=await db.from('orders').select('*').eq('merchant_id',saya.id)
+    .eq('status','SELESAI');
+  const list=data||[];
+  const hari=list.filter(o=>new Date(o.dibuat_pada).toDateString()===new Date().toDateString());
+  isi.innerHTML=kepala('Penjualan','Order selesai')+`<div class="grid">
+  ${stat('🧾','Order hari ini',hari.length)}
+  ${stat('💰','Penjualan hari ini',rp(hari.reduce((s,o)=>s+ +o.total,0)))}
+  ${stat('✅','Total order',list.length)}
+  ${stat('📈','Total penjualan',rp(list.reduce((s,o)=>s+ +o.total,0)))}
+  </div>`;}
+</script></body></html>
