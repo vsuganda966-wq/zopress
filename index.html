@@ -3,26 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pusat & Admin - Profesional</title>
+<title>ZOPRESS - Pusat & Admin</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#f4f4f4}
+body{font-family:Arial,sans-serif;margin:0;background:linear-gradient(180deg,#2b004f,#4a0072);min-height:100vh}
 .box{max-width:520px;margin:auto;padding:16px}
-.card{background:#fff;border-radius:12px;padding:16px;margin:12px 0}
-input,select,button{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #ccc;box-sizing:border-box}
-button{background:#0a7d2c;color:#fff;border:0;font-weight:bold}
+.card{background:#fff;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+h2,h3{color:#2b004f}
+input,select,button{width:100%;padding:13px;margin:6px 0;border-radius:12px;border:1px solid #ddd;box-sizing:border-box}
+button{background:linear-gradient(90deg,#7b1fa2,#e91e8c);color:#fff;border:0;font-weight:bold}
 .menu{display:flex;gap:6px;flex-wrap:wrap}
-.menu button{width:auto;flex:1;padding:10px 4px;font-size:13px;background:#222}
+.menu button{width:auto;flex:1;padding:10px 4px;font-size:13px;background:#3d0066}
 .hide{display:none}
-.angka{font-size:26px;font-weight:bold}
-.badge{background:#e8f5e9;padding:3px 8px;border-radius:20px;font-size:12px}
+.angka{font-size:26px;font-weight:bold;color:#7b1fa2}
+.badge{background:#e8f5e9;color:#1b7a2e;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:bold}
 </style>
 </head>
 <body>
 <div class="box">
 
 <div id="loginView" class="card">
-<h2>Login Pusat, Admin & Sales</h2>
+<h2>ZOPRESS</h2>
+<p style="color:#666;margin-top:-8px">Masuk sebagai tim</p>
 <input id="hp" placeholder="Nomor HP" inputmode="tel">
 <input id="pin" placeholder="PIN" type="password" inputmode="numeric">
 <button onclick="login()">Masuk</button>
@@ -136,7 +138,7 @@ button{background:#0a7d2c;color:#fff;border:0;font-weight:bold}
 </div>
 
 <script>
-const SUPABASE_URL = "https://cgbmeqosbbpfigboirgm.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://cgbmeqosbbpfigboirgm.supabase.co";
 const SUPABASE_KEY = "sb_publishable_HNTCFqm0xjAVgWwb1rELBg_eTzV7cd0";
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let sesi = null, daftarDriver = [];
@@ -310,7 +312,6 @@ async function loadLaporan(){
   omzetBulan.textContent=rp(jumlah(bulan)); orderBulan.textContent=bulan.length+' order';
   totalKomisi.textContent=rp(jumlah(bulan)*persen/100);
   infoKomisi.textContent=persen+'% dari omzet bulan ini';
-
   const belum=(data||[]).filter(o=>o.status==='selesai' && !o.setor);
   listBelumSetor.innerHTML=!belum.length?'Tidak ada yang belum setor.':
     belum.map(o=>`<p><b>#${o.id}</b> ${o.driver_nama||'-'}<br>${rp(o.total)}
