@@ -4,76 +4,98 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>App Driver - ZOPRESS</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="logo.png">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:Inter,Arial,sans-serif;background:#ECE9F5;color:#1F1B2E}
-.wrap{max-width:480px;margin:0 auto;padding:0 16px 32px}
-.header{background:linear-gradient(145deg,#5E1AA8,#4A148C 55%,#380D6B);color:#fff;text-align:center;padding:40px 20px 52px;margin:0 -16px;border-radius:0 0 34px 34px;box-shadow:0 16px 36px rgba(74,20,140,.32)}
-.logo{width:60px;height:60px;margin:0 auto 14px;border-radius:19px;background:rgba(255,255,255,.12);border:1.5px solid rgba(99,214,90,.7);display:flex;align-items:center;justify-content:center;font-size:30px}
-.header h1{margin:0;font-size:38px;line-height:1}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px 36px}
+.header{background:linear-gradient(145deg,#5E1AA8,#4A148C);color:#fff;
+padding:26px 20px 46px;margin:0 -16px;border-radius:0 0 30px 30px;
+display:flex;align-items:center;gap:14px}
+.logo{width:58px;height:58px;border-radius:50%;flex-shrink:0;overflow:hidden;
+border:2.5px solid #63D65A;background:#4A148C}
+.logo img,.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.header h1{margin:0;font-size:29px;line-height:1}
 .header h1 span{color:#63D65A}
-.header p{margin:11px 0 0;font-size:11px;letter-spacing:5px;font-weight:700;color:#EDE7FA}
-.garis{width:54px;height:4px;border-radius:4px;background:#63D65A;margin:16px auto 0}
-.box{background:#fff;border-radius:24px;padding:24px 20px;margin-top:16px;box-shadow:0 10px 30px rgba(74,20,140,.10)}
-.box.utama{margin-top:-32px;position:relative;z-index:2}
-.judul{color:#4A148C;font-weight:900;font-size:17px;margin:0 0 5px}
+.header p{margin:6px 0 0;font-size:10px;letter-spacing:3px;font-weight:700;color:#EDE7FA}
+.box{background:#fff;border-radius:22px;padding:22px;margin-top:14px;
+box-shadow:0 8px 24px rgba(74,20,140,.08)}
+.box.utama{margin-top:-30px;position:relative;z-index:2}
+.judul{color:#4A148C;font-weight:900;font-size:16px;margin:0 0 4px}
 .desc{color:#6B7280;font-size:13px;line-height:1.6;margin:0}
 .lbl{font-size:12px;font-weight:800;display:block;margin:16px 0 7px}
-input,select{width:100%;padding:16px;border:1.5px solid #DDD6EE;border-radius:16px;background:#F6F3FB;font-size:16px;outline:none;color:#1F1B2E}
-input:focus,select:focus{border-color:#4A148C;background:#fff;box-shadow:0 0 0 4px rgba(74,20,140,.10)}
+input,select{width:100%;padding:15px;border:1.5px solid #DDD6EE;border-radius:15px;
+background:#F6F3FB;font-size:16px;outline:none;color:#1F1B2E}
+input:focus,select:focus{border-color:#4A148C;background:#fff}
 #kode{text-transform:uppercase;letter-spacing:3px;font-weight:900;text-align:center}
 #pin{text-align:center;letter-spacing:10px;font-weight:900}
-.cek{display:flex;align-items:center;gap:10px;font-size:14px;margin:16px 0 4px}
-.cek input{width:23px;height:23px;accent-color:#4A148C}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;padding:15px;border:0;border-radius:16px;background:#4A148C;color:#fff;font-weight:800;font-size:14px;margin-top:11px;cursor:pointer;text-decoration:none}
+.cek{display:flex;align-items:center;gap:10px;font-size:14px;margin:16px 0 2px}
+.cek input{width:22px;height:22px;accent-color:#4A148C}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;
+padding:15px;border:0;border-radius:15px;background:#4A148C;color:#fff;
+font-weight:800;font-size:14px;margin-top:10px;cursor:pointer;text-decoration:none}
 .btn:active{transform:scale(.98)}
 .g{background:linear-gradient(135deg,#12A83A,#0A8F2E)}
 .r{background:#D32F2F}
 .w{background:#F6F3FB;color:#4A148C;border:1.5px solid #DDD6EE}
 .duo{display:flex;gap:10px}.duo .btn{flex:1}
-.profil{text-align:center}
-.avatar{width:88px;height:88px;margin:0 auto;border-radius:50%;background:linear-gradient(145deg,#5E1AA8,#4A148C);border:5px solid #63D65A;display:flex;align-items:center;justify-content:center;font-size:40px}
-.badge{display:inline-block;padding:7px 15px;border-radius:20px;font-size:12px;font-weight:900;margin-top:11px;background:#ECE9F5;color:#6B7280}
+.profil{display:flex;align-items:center;gap:15px}
+.avatar{width:66px;height:66px;border-radius:50%;flex-shrink:0;overflow:hidden;
+border:4px solid #63D65A;background:#4A148C}
+.profil h2{margin:0;font-size:20px;line-height:1.25}
+.badge{display:inline-block;padding:5px 11px;border-radius:20px;font-size:11px;
+font-weight:900;margin-top:7px;background:#ECE9F5;color:#6B7280}
 .badge.on{background:#E8F7E5;color:#0A8F2E}
 .angka{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}
-.angka div{background:#F6F3FB;border:1.5px solid #DDD6EE;border-radius:17px;padding:15px 4px;text-align:center}
-.angka b{display:block;color:#4A148C;font-size:16px;word-break:break-word}
+.angka div{background:#F6F3FB;border-radius:16px;padding:14px 4px;text-align:center}
+.angka b{display:block;color:#4A148C;font-size:16px}
 .angka small{color:#6B7280;font-size:10px;display:block;margin-top:3px}
-.tab{display:flex;background:#ECE9F5;border-radius:16px;padding:5px;gap:5px}
-.tab button{flex:1;padding:12px 2px;border:0;border-radius:12px;background:transparent;color:#6B7280;font-weight:900;font-size:12px;cursor:pointer}
-.tab button.on{background:#4A148C;color:#fff}
-.toggle{display:flex;background:#ECE9F5;border-radius:40px;padding:5px;margin-top:16px}
-.toggle button{flex:1;padding:14px 4px;border:0;border-radius:36px;background:transparent;color:#6B7280;font-weight:900;font-size:14px;cursor:pointer}
-.toggle button.on{background:#4A148C;color:#fff}
+.toggle,.tab{display:flex;background:#ECE9F5;border-radius:16px;padding:5px;gap:5px;margin-top:16px}
+.toggle button,.tab button{flex:1;padding:12px 2px;border:0;border-radius:12px;
+background:transparent;color:#6B7280;font-weight:900;font-size:13px;cursor:pointer}
+.toggle button.on,.tab button.on{background:#4A148C;color:#fff}
 .toggle button.on.hijau{background:#0A8F2E}
-.toggle button.on.kuning{background:#F9A825;color:#fff}
-.item{border:1.5px solid #DDD6EE;border-radius:18px;padding:17px;margin-top:13px;font-size:13px;line-height:1.7;background:#fff}
-.item.baru{border:2px solid #63D65A;background:#F7FCF6}
-.item.aktif{border:2px solid #4A148C}
+.toggle button.on.kuning{background:#F9A825}
+.sub{text-align:center;margin-top:11px}
+.item{border:1.5px solid #DDD6EE;border-radius:18px;padding:17px;margin-top:13px;
+font-size:13px;line-height:1.7}
+.item.baru{border-color:#63D65A;background:#F7FCF6}
+.item.aktif{border-color:#4A148C}
 .atas{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .harga{font-size:19px;font-weight:900;color:#4A148C;white-space:nowrap}
-.badge2{display:inline-block;padding:5px 10px;border-radius:20px;font-size:10px;font-weight:900;background:#4A148C;color:#fff}
-.badge2.hijau{background:#E8F7E5;color:#0A8F2E}
-.badge2.kuning{background:#FFF3E0;color:#8D6E00}
+.tag{display:inline-block;padding:4px 10px;border-radius:20px;font-size:10px;
+font-weight:900;background:#4A148C;color:#fff;margin-bottom:5px}
+.tag.hijau{background:#E8F7E5;color:#0A8F2E}
+.tag.kuning{background:#FFF3E0;color:#8D6E00}
 .rute{background:#F6F3FB;border-radius:14px;padding:12px 14px;margin:11px 0;line-height:1.65}
 .kecil{color:#6B7280;font-size:12px}
-.row{display:flex;align-items:center;gap:13px;padding:16px 0;border-bottom:1px solid #ECE9F5;cursor:pointer;font-size:15px}
+.kosong{text-align:center;padding:28px 10px;color:#6B7280;font-size:13px;line-height:1.7}
+.kosong img{width:72px;height:72px;border-radius:50%;display:block;margin:0 auto 10px}
+.row{display:flex;align-items:center;gap:13px;padding:15px 0;
+border-bottom:1px solid #ECE9F5;cursor:pointer;font-size:15px}
 .row:last-child{border-bottom:0}
-.ikon{width:45px;height:45px;border-radius:14px;background:#F6F3FB;border:1.5px solid #DDD6EE;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
+.ikon{width:44px;height:44px;border-radius:14px;background:#F6F3FB;flex-shrink:0;
+display:flex;align-items:center;justify-content:center;font-size:19px;overflow:hidden}
 .row small{display:block;color:#6B7280;font-size:12px;margin-top:2px}
 .kanan{margin-left:auto;color:#B9B3C7;font-size:21px}
 .nilai{margin-left:auto;font-weight:900;color:#4A148C}
-.switch{width:54px;height:31px;background:#E5E7EB;border-radius:20px;position:relative;flex-shrink:0;margin-left:auto;cursor:pointer}
-.switch:after{content:"";position:absolute;top:3px;left:3px;width:25px;height:25px;background:#fff;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:.2s}
+.switch{width:52px;height:30px;background:#E5E7EB;border-radius:20px;
+position:relative;flex-shrink:0;margin-left:auto;cursor:pointer}
+.switch:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;
+background:#fff;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:.2s}
 .switch.on{background:#63D65A}
-.switch.on:after{left:26px}
-.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
-.menu a{background:#fff;border:1.5px solid #DDD6EE;border-radius:18px;padding:17px 4px;text-align:center;text-decoration:none;color:#1F1B2E;font-size:12px;font-weight:700}
-.menu a span{display:block;font-size:24px;margin-bottom:6px}
+.switch.on:after{left:25px}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+.menu a{background:#fff;border:1.5px solid #DDD6EE;border-radius:17px;
+padding:15px 4px;text-align:center;text-decoration:none;
+color:#1F1B2E;font-size:12px;font-weight:700;overflow:hidden}
+.menu a span{display:flex;align-items:center;justify-content:center;
+height:30px;font-size:22px;line-height:1;margin-bottom:5px}
 .menu a.aktif{border-color:#4A148C;color:#4A148C;background:#F6F3FB}
 .menu a.aturan{border-color:#D32F2F;color:#D32F2F}
-.versi{text-align:center;color:#8B84A3;font-size:11px;margin:20px 0 0}
+.versi{text-align:center;color:#8B84A3;font-size:11px;margin:18px 0 0}
 .sembunyi{display:none}
 </style>
 </head>
@@ -81,13 +103,13 @@ input:focus,select:focus{border-color:#4A148C;background:#fff;box-shadow:0 0 0 4
 <div class="wrap">
 
 <div class="header">
-<div class="logo">🛵</div>
+<div class="logo"><img src="logo.png" alt="ZOPRESS"></div>
+<div>
 <h1>ZO<span>PRESS</span></h1>
 <p>CEPAT • AMAN • TERPERCAYA</p>
-<div class="garis"></div>
+</div>
 </div>
 
-<!-- LOGIN -->
 <div id="halLogin" class="box utama">
 <p class="judul">Selamat Datang, Driver</p>
 <p class="desc">Masuk untuk mulai menerima order.</p>
@@ -97,7 +119,7 @@ input:focus,select:focus{border-color:#4A148C;background:#fff;box-shadow:0 0 0 4
 <input id="kode" placeholder="ZD123456">
 <label class="lbl">PIN 4 Digit</label>
 <input id="pin" type="password" placeholder="••••" inputmode="numeric" maxlength="4">
-<p class="desc" style="margin-top:8px">Belum punya PIN? Buat PIN baru.</p>
+<p class="desc" style="margin-top:7px">Belum punya PIN? Buat PIN baru.</p>
 <label class="cek"><input type="checkbox" id="ingat" checked> Ingat Nomor HP saya</label>
 <button class="btn g" id="btnLogin" onclick="login()">Login Driver →</button>
 <button class="btn w" onclick="lupaKode()">Lupa Kode / PIN?</button>
@@ -105,36 +127,37 @@ input:focus,select:focus{border-color:#4A148C;background:#fff;box-shadow:0 0 0 4
 <div id="hasilLogin"></div>
 </div>
 
-<!-- APP DRIVER -->
 <div id="halApp" class="sembunyi">
-
-<div class="box utama profil">
-<div class="avatar">🛵</div>
-<h2 id="namaDriver" style="margin:15px 0 4px;font-size:23px">Driver</h2>
+<div class="box utama">
+<div class="profil">
+<div class="avatar"><img src="logo.png" alt="Driver ZOPRESS"></div>
+<div>
+<h2 id="namaDriver">Driver</h2>
 <p class="desc" id="detailDriver">ZoRide • -</p>
 <span class="badge" id="badgeStatus">OFFLINE</span>
+</div>
+</div>
 <div class="angka">
 <div><b id="saldo">Rp0</b><small>Saldo 85%</small></div>
 <div><b id="rating">5.0</b><small>Rating</small></div>
-<div><b id="penalti">0</b><small>Poin Penalti</small></div>
+<div><b id="penalti">0</b><small>Penalti</small></div>
 </div>
 <div class="toggle">
 <button id="btnOffline" class="on" onclick="setStatus('OFFLINE')">Offline</button>
 <button id="btnOnline" onclick="setStatus('ONLINE')">Online</button>
 <button id="btnIstirahat" onclick="setStatus('ISTIRAHAT')">Istirahat</button>
 </div>
-<p class="desc" id="subStatus" style="margin-top:12px">Kamu Offline.</p>
+<p class="desc sub" id="subStatus">Kamu Offline.</p>
 </div>
 
 <div class="box">
-<div class="tab">
+<div class="tab" style="margin-top:0">
 <button id="tabRadar" class="on" onclick="bukaTab('radar')">🗺️ Radar</button>
 <button id="tabRiwayat" onclick="bukaTab('riwayat')">🧾 Riwayat</button>
 <button id="tabMenu" onclick="bukaTab('menu')">☰ Menu</button>
 </div>
 <div id="isiTab"></div>
 </div>
-
 </div>
 
 <div class="menu">
@@ -146,7 +169,7 @@ input:focus,select:focus{border-color:#4A148C;background:#fff;box-shadow:0 0 0 4
 <a class="aturan" href="aturan.html"><span>🔴</span>Aturan</a>
 </div>
 
-<p class="versi">ZOPRESS App Driver versi 2.0 • Driver 85% • ZOPRESS 15%</p>
+<p class="versi">ZOPRESS App Driver 2.0 • Driver 85% • ZOPRESS 15%</p>
 </div>
 
 <script>
@@ -164,7 +187,6 @@ function acakPin(pin,hp){
  for(var i=0;i<s.length;i++)h=((h<<5)-h+s.charCodeAt(i))|0;
  return String(h);
 }
-
 var sesi=ambil('zopress_driver_sesi',null);
 var driver=(sesi&&sesi.driver&&sesi.sampai>Date.now())?sesi.driver:null;
 if(!driver){
@@ -174,10 +196,8 @@ if(!driver){
 var orders=[],tab='radar';
 var pengaturan=ambil('zopress_status_kerja',{
  status:driver&&driver.online?'ONLINE':'OFFLINE',
- auto:true,searah:false,area:'Pondok Gede',radius:'5',
- layanan:{ZoRide:true,ZoCar:false,ZoFood:true,ZoJastip:true,ZoSend:true}
+ auto:true,area:'Pondok Gede'
 });
-
 function tampil(){
  $id('halLogin').classList.toggle('sembunyi',!!driver);
  $id('halApp').classList.toggle('sembunyi',!driver);
@@ -188,21 +208,20 @@ function tampil(){
  }
  $id('namaDriver').textContent=driver.nama||'Driver';
  $id('detailDriver').textContent=
-  (driver.layanan||'ZoRide')+' • '+(driver.plat||'-')+' • '+(driver.kendaraan||'-');
+  (driver.layanan||'ZoRide')+' • '+(driver.plat||'-');
  tampilStatus();tampilAngka();tampilTab();muatOrder();
 }
 function tampilStatus(){
- var s=pengaturan.status;
- var b=$id('badgeStatus');
+ var s=pengaturan.status,b=$id('badgeStatus');
  b.className='badge'+(s==='ONLINE'?' on':'');
  b.textContent=s==='ONLINE'?'● ONLINE':s;
  $id('btnOffline').className=s==='OFFLINE'?'on':'';
  $id('btnOnline').className=s==='ONLINE'?'on hijau':'';
  $id('btnIstirahat').className=s==='ISTIRAHAT'?'on kuning':'';
  $id('subStatus').textContent=
-  s==='ONLINE'?'Kamu Online di '+pengaturan.area+', mencari order...':
-  s==='ISTIRAHAT'?'Kamu Istirahat, order berhenti sementara.':
-  'Kamu Offline, order tidak masuk.';
+  s==='ONLINE'?'Online di '+pengaturan.area+', mencari order...':
+  s==='ISTIRAHAT'?'Istirahat, order berhenti sementara.':
+  'Offline, order tidak masuk.';
 }
 function tampilAngka(){
  var selesai=orders.filter(o=>o.driver===driver.nama&&st(o.status)==='SELESAI');
@@ -281,6 +300,7 @@ function gps(){
    lat:p.coords.latitude,lng:p.coords.longitude,
    waktu:new Date().toLocaleString('id-ID')});
   simpan('zopress_gps',g);
+  alert('📍 GPS aktif.');
  },function(){alert('GPS belum diizinkan. Aktifkan lokasi HP.')});
 }
 async function muatOrder(){
@@ -303,36 +323,35 @@ function tampilTab(){
  if(tab==='riwayat'){
   var riwayat=orders.filter(o=>o.driver===driver.nama);
   $id('isiTab').innerHTML=riwayat.length
-   ?riwayat.map(o=>kartu(o,false)).join('')
-   :'<p class="desc" style="margin-top:16px">Belum ada riwayat order.</p>';
+   ?riwayat.map(o=>kartu(o)).join('')
+   :'<div class="kosong"><img src="logo.png">Belum ada riwayat order.</div>';
   return;
  }
  var aktif=orders.filter(o=>o.driver===driver.nama&&
   ['DITERIMA DRIVER','MENUJU PENJEMPUTAN','DALAM PERJALANAN'].includes(st(o.status)));
  var masuk=orders.filter(o=>
   ['MENUNGGU DRIVER','DISETUJUI ADMIN 1'].includes(st(o.status)));
- var html='<button class="btn w" onclick="muatOrder()">🔄 Perbarui Order</button>';
- if(aktif.length)html+='<p class="judul" style="margin-top:18px">Order Aktif</p>'+
-  aktif.map(o=>kartu(o,true)).join('');
- html+='<p class="judul" style="margin-top:18px">Order Masuk</p>';
- if(pengaturan.status!=='ONLINE')
-  html+='<p class="desc">Tekan <b>Online</b> untuk terima order.</p>';
- else html+=masuk.length?masuk.map(o=>kartu(o,false,true)).join('')
-  :'<p class="desc">Belum ada order masuk. Tunggu ya...</p>';
+ var html='';
+ if(aktif.length)html+=aktif.map(o=>kartu(o,true)).join('');
+ else if(pengaturan.status!=='ONLINE')
+  html='<div class="kosong"><img src="logo.png">Kamu Offline.<br>Tekan <b>Online</b> untuk terima order.</div>';
+ else html=masuk.length?masuk.map(o=>kartu(o,false,true)).join('')
+  :'<div class="kosong"><img src="logo.png">Mencari order di '+pengaturan.area+'...<br>Belum ada order masuk.</div>';
+ html+='<button class="btn w" onclick="muatOrder()">🔄 Perbarui Order</button>';
  $id('isiTab').innerHTML=html;
 }
 function kartu(o,aktif,baru){
  var html=`
  <div class="item ${aktif?'aktif':baru?'baru':''}">
   <div class="atas">
-   <div><span class="badge2">${o.layanan}</span><br>
-   <span class="badge2 ${st(o.status)==='SELESAI'?'hijau':'kuning'}">${o.status}</span></div>
+   <div><span class="tag">${o.layanan}</span><br>
+   <span class="tag ${st(o.status)==='SELESAI'?'hijau':'kuning'}">${o.status}</span></div>
    <div class="harga">${rp(o.harga)}</div>
   </div>
   <div class="rute">📍 <b>${o.dari}</b><br>🏁 <b>${o.ke}</b>
   ${o.catatan?'<br>📝 '+o.catatan:''}</div>
   👤 ${o.nama} • ${o.hp}<br>
-  <span class="kecil">ID ${o.id} • ${o.km||'-'} KM • Kamu terima 85%: <b>${rp(Math.round((o.harga||0)*.85))}</b></span>`;
+  <span class="kecil">${o.km||'-'} KM • Kamu terima <b>${rp(Math.round((o.harga||0)*.85))}</b></span>`;
  if(baru)html+=`
   <div class="duo">
    <button class="btn r" onclick="tolak('${o.id}')">Tolak</button>
@@ -344,13 +363,13 @@ function kartu(o,aktif,baru){
    <button class="btn w" onclick="wa('${o.hp}','Halo ${o.nama}, saya Driver ZOPRESS ${driver.nama} (${driver.plat||'-'}).')">💬 WA</button>
    <button class="btn w" onclick="navigasi('${encodeURIComponent(o.dari)}')">🧭 Jemput</button>
   </div>
-  <button class="btn" onclick="navigasi('${encodeURIComponent(o.ke)}')">🧭 Navigasi ke Tujuan</button>`;
+  <button class="btn" onclick="navigasi('${encodeURIComponent(o.ke)}')">🧭 Ke Tujuan</button>`;
   if(st(o.status)==='DITERIMA DRIVER')
    html+=`<button class="btn g" onclick="ubahOrder('${o.id}','MENUJU PENJEMPUTAN')">Menuju Penjemputan</button>`;
   if(st(o.status)==='MENUJU PENJEMPUTAN')
    html+=`<button class="btn g" onclick="ubahOrder('${o.id}','DALAM PERJALANAN')">Sudah Naik / Paket Diambil</button>`;
   if(st(o.status)==='DALAM PERJALANAN')
-   html+=`<input id="kode-${o.id}" placeholder="Kode Pelanggan 4 Digit" inputmode="numeric" maxlength="4" style="margin-top:11px;text-align:center;letter-spacing:6px;font-weight:900">
+   html+=`<input id="kode-${o.id}" placeholder="Kode Pelanggan" inputmode="numeric" maxlength="4" style="margin-top:10px;text-align:center;letter-spacing:6px;font-weight:900">
    <button class="btn g" onclick="selesai('${o.id}')">Selesaikan Order</button>`;
  }
  return html+'</div>';
@@ -386,18 +405,18 @@ async function selesai(id){
 }
 function tampilMenu(){
  $id('isiTab').innerHTML=`
- <div class="row"><span class="ikon">💰</span><span>Saldo Driver<small>Bagi hasil 85%</small></span><span class="nilai" id="menuSaldo">${$id('saldo').textContent}</span></div>
- <div class="row" onclick="bukaTab('riwayat')"><span class="ikon">🧾</span><span>Riwayat Order<small>Selesai dan batal</small></span><span class="kanan">›</span></div>
- <div class="row"><span class="ikon">⚠️</span><span>Poin Penalti<small>Pelanggaran dan sanksi</small></span><span class="nilai" style="color:#D32F2F">${$id('penalti').textContent}</span></div>
- <div class="row"><span class="ikon">🤖</span><span>AUTO Terima Order<small>Order masuk otomatis</small></span><span class="switch ${pengaturan.auto?'on':''}" onclick="toggleAuto(this)"></span></div>
+ <div class="row"><span class="ikon">💰</span><span>Saldo<small>Bagi hasil 85%</small></span><span class="nilai">${$id('saldo').textContent}</span></div>
+ <div class="row" onclick="bukaTab('riwayat')"><span class="ikon">🧾</span><span>Riwayat<small>Order selesai</small></span><span class="kanan">›</span></div>
+ <div class="row"><span class="ikon">⚠️</span><span>Penalti<small>Pelanggaran</small></span><span class="nilai" style="color:#D32F2F">${$id('penalti').textContent}</span></div>
+ <div class="row"><span class="ikon">🤖</span><span>AUTO Order<small>Masuk otomatis</small></span><span class="switch ${pengaturan.auto?'on':''}" onclick="toggleAuto(this)"></span></div>
  <label class="lbl">Area Kerja</label>
  <select id="area" onchange="simpanArea()">
   ${['Pondok Gede','Bekasi','Jakarta Timur','Jakarta Selatan','Jakarta Pusat','Depok','Bogor']
    .map(a=>'<option '+(pengaturan.area===a?'selected':'')+'>'+a+'</option>').join('')}
  </select>
- <button class="btn w" onclick="gps()">📍 Cek GPS Saya</button>
+ <button class="btn w" onclick="gps()">📍 Cek GPS</button>
  <button class="btn w" onclick="hubungiAdmin()">💬 Hubungi Admin</button>
- <a class="btn w" href="aturan.html" style="color:#D32F2F;border-color:#D32F2F">🔴 Aturan ZOPRESS</a>
+ <a class="btn w" href="aturan.html" style="color:#D32F2F;border-color:#D32F2F">🔴 Aturan</a>
  <button class="btn r" onclick="logout()">Keluar / Logout</button>`;
 }
 function toggleAuto(el){
@@ -420,8 +439,8 @@ function wa(hp,pesan){
  String(hp).replace(/\D/g,'').replace(/^0/,'62')+
  '?text='+encodeURIComponent(pesan),'_blank');
 }
-function navigasi(tujuan){
- window.open('https://www.google.com/maps/dir/?api=1&destination='+tujuan,'_blank');
+function navigasi(t){
+ window.open('https://www.google.com/maps/dir/?api=1&destination='+t,'_blank');
 }
 async function logout(){
  if(!confirm('Keluar dari App Driver?'))return;
