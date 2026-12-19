@@ -75,7 +75,7 @@ input:focus,select:focus{border-color:#663BB6;background:#fff}
 <p class="desc" style="color:#fff" id="peranPusat">Driver 85% • Pusat 15%</p>
 <div class="angka">
 <div><b id="totalOrder">0</b><small>Total Order</small></div>
-<div><b id="totalDriver">0</b><small>Driver Aktif</small></div>
+<div><b id="totalDriver">0</b><small>Total Driver</small></div>
 <div><b id="omzet">Rp0</b><small>Omzet Selesai</small></div>
 <div><b id="bagianPusat">Rp0</b><small>Pusat 15%</small></div>
 <div><b id="driverOnline">0</b><small>Driver Online</small></div>
@@ -121,7 +121,7 @@ input:focus,select:focus{border-color:#663BB6;background:#fff}
 <a class="aktif" href="pusat.html"><span>👑</span>Pusat</a>
 <a href="zopress-sales.html"><span>🤝</span>Sales</a>
 </div>
-<p class="versi">ZOPRESS Pusat 3.7 Profesional<br>Owner • Admin 1 • Admin 2</p>
+<p class="versi">ZOPRESS Pusat 3.8 Profesional<br>Owner • Admin 1 • Admin 2</p>
 </div>
 <div id="toast"></div>
 
@@ -167,7 +167,8 @@ async function muatSemua(){
  orders.forEach(function(o){if(!pertama&&!orderDikenal[o.id]&&st(o.status)==='MENUNGGU DRIVER'){bunyi();toast('Order baru: '+o.layanan+' '+rp(o.harga),'sukses')}orderDikenal[o.id]=1});
  pertama=false;
  var selesai=orders.filter(function(o){return st(o.status)==='SELESAI'}),omzet=selesai.reduce(function(a,o){return a+(Number(o.harga)||0)},0);
- $id('totalOrder').textContent=orders.length;$id('totalDriver').textContent=drivers.filter(function(d){return disetujui(d.status)}).length;
+ $id('totalOrder').textContent=orders.length;
+ $id('totalDriver').textContent=drivers.length;
  $id('omzet').textContent=rp(omzet);$id('bagianPusat').textContent=rp(Math.round(omzet*0.15));
  $id('driverOnline').textContent=drivers.filter(function(d){return d.online}).length;
  $id('menunggu').textContent=drivers.concat(warung).concat(toko).concat(salesList).filter(function(x){return st(x.status)==='MENUNGGU'}).length;
