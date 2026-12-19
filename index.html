@@ -6,22 +6,22 @@
 <title>PUSAT - ADMIN - ZOPRESS</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:linear-gradient(180deg,#2B0066,#3D0A9E);min-height:100vh}
+body{font-family:Arial,sans-serif;margin:0;background:linear-gradient(180deg,#5B12C4,#7B2FF7);min-height:100vh}
 .box{max-width:520px;margin:auto;padding:16px}
 .card{background:#fff;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 4px 16px rgba(0,0,0,.25)}
-h2,h3{color:#3D0A9E}
-input,select,button{width:100%;padding:13px;margin:6px 0;border-radius:14px;border:1px solid #D9D0F5;box-sizing:border-box;background:#F5F2FF}
-button{background:#0A8A2A;color:#fff;border:0;font-weight:bold}
+h2,h3{color:#6A1FD6}
+input,select,button{width:100%;padding:13px;margin:6px 0;border-radius:14px;border:1px solid #D9C8FF;box-sizing:border-box;background:#F3EEFF}
+button{background:#2FBF33;color:#fff;border:0;font-weight:bold}
 .menu{display:flex;gap:6px;flex-wrap:wrap}
-.menu button{width:auto;flex:1;padding:10px 4px;font-size:13px;background:#4A0FB8;color:#fff}
-.hide{display:none}.angka{font-size:26px;font-weight:bold;color:#3D0A9E}
-.badge{background:#E8F5E9;color:#0A8A2A;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:bold}
+.menu button{width:auto;flex:1;padding:10px 4px;font-size:13px;background:#6A1FD6;color:#fff}
+.hide{display:none}.angka{font-size:26px;font-weight:bold;color:#6A1FD6}
+.badge{background:#E3F8E4;color:#1FA52A;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:bold}
 .logo{text-align:center;margin-bottom:16px}
-.logo .nama{font-size:32px;font-weight:900;color:#3D0A9E;letter-spacing:1px}
-.logo .sub{font-size:13px;font-weight:bold;color:#0A8A2A;letter-spacing:3px}
+.logo .nama{font-size:32px;font-weight:900;color:#6A1FD6;letter-spacing:1px}
+.logo .sub{font-size:13px;font-weight:bold;color:#1FA52A;letter-spacing:3px}
 .logo .ket{font-size:12px;color:#888;margin-top:6px}
-.btn-ungu{background:#3D0A9E}
-.detail{background:#F5F2FF;border-radius:14px;padding:12px;font-size:14px;white-space:pre-wrap}
+.btn-ungu{background:#6A1FD6}
+.detail{background:#F3EEFF;border-radius:14px;padding:12px;font-size:14px;white-space:pre-wrap}
 </style>
 </head>
 <body><div class="box">
@@ -35,7 +35,7 @@ button{background:#0A8A2A;color:#fff;border:0;font-weight:bold}
 <div id="appView" class="hide">
 <div class="card"><div class="logo"><div class="nama">ZOPRESS</div><div class="sub">PUSAT - ADMIN</div></div>
 <b id="siapa"></b><div id="tugas" style="color:#555;font-size:14px"></div>
-<div id="notif" style="color:#0A8A2A;font-weight:bold;margin-top:8px"></div>
+<div id="notif" style="color:#1FA52A;font-weight:bold;margin-top:8px"></div>
 <button onclick="logout()">Keluar</button></div>
 
 <div class="menu">
@@ -55,7 +55,7 @@ button{background:#0A8A2A;color:#fff;border:0;font-weight:bold}
 
 <div id="monitoring" class="view hide">
 <div class="card"><div class="logo"><div class="nama">ZOPRESS</div><div class="sub">MONITORING OPERASIONAL</div><div class="ket">Order, Driver, Merchant & Keuangan</div></div></div>
-<div class="card">Order Berjalan<div class="angka" id="monOrder">0</div><span id="monOrderKet" style="color:#0A8A2A;font-weight:bold"></span></div>
+<div class="card">Order Berjalan<div class="angka" id="monOrder">0</div><span id="monOrderKet" style="color:#1FA52A;font-weight:bold"></span></div>
 <div class="card">Belum Ada Driver<div class="angka" id="monKosong">0</div></div>
 <div class="card">Driver Aktif<div class="angka" id="monDriver">0</div></div>
 <div class="card">Merchant Aktif<div class="angka" id="monMerchant">0</div></div>
@@ -179,8 +179,8 @@ async function loadDashboard(){
 async function loadVerifikasi(){
  const m=await db.from('merchants').select('*').eq('status','pending').order('id',{ascending:false});
  const d=await db.from('drivers').select('*').eq('status','pending').order('id',{ascending:false});
- listVerifMerchant.innerHTML=!m.data?.length?'Tidak ada Merchant menunggu.':m.data.map(x=>`<p><b style="color:#3D0A9E">${x.nama_toko||'-'}</b> <span class="badge">Menunggu Verifikasi</span><br>${sensorHp(x.hp)}<br>${x.alamat||''}</p><button onclick="verifikasi('merchants',${Number(x.id)},true)">Setujui</button><button class="btn-ungu" onclick="verifikasi('merchants',${Number(x.id)},false)">Tolak</button><hr>`).join('');
- listVerifDriver.innerHTML=!d.data?.length?'Tidak ada Driver menunggu.':d.data.map(x=>`<p><b style="color:#3D0A9E">${x.nama||'-'}</b> <span class="badge">Menunggu Verifikasi</span><br>${sensorHp(x.hp)}<br>${x.alamat||''}</p><button onclick="verifikasi('drivers',${Number(x.id)},true)">Setujui</button><button class="btn-ungu" onclick="verifikasi('drivers',${Number(x.id)},false)">Tolak</button><hr>`).join('');
+ listVerifMerchant.innerHTML=!m.data?.length?'Tidak ada Merchant menunggu.':m.data.map(x=>`<p><b style="color:#6A1FD6">${x.nama_toko||'-'}</b> <span class="badge">Menunggu Verifikasi</span><br>${sensorHp(x.hp)}<br>${x.alamat||''}</p><button onclick="verifikasi('merchants',${Number(x.id)},true)">Setujui</button><button class="btn-ungu" onclick="verifikasi('merchants',${Number(x.id)},false)">Tolak</button><hr>`).join('');
+ listVerifDriver.innerHTML=!d.data?.length?'Tidak ada Driver menunggu.':d.data.map(x=>`<p><b style="color:#6A1FD6">${x.nama||'-'}</b> <span class="badge">Menunggu Verifikasi</span><br>${sensorHp(x.hp)}<br>${x.alamat||''}</p><button onclick="verifikasi('drivers',${Number(x.id)},true)">Setujui</button><button class="btn-ungu" onclick="verifikasi('drivers',${Number(x.id)},false)">Tolak</button><hr>`).join('');
 }
 async function verifikasi(tabel,id,setuju){
  if(sesi.role!=='pusat')return alert('Cuma Pusat yang boleh verifikasi.');
