@@ -128,14 +128,15 @@ const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let sesi=null,daftarDriver=[],pendingTerakhir=-1,menuAktif='monitoring';
 const rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
 const MENU_BOLEH={pusat:['monitoring','dashboard','verifikasi','order','tim','merchant','driver','tarif','laporan','promo','pengaturan','aktivitas'],admin1:['monitoring','dashboard','order','merchant','driver','aktivitas'],admin2:['monitoring','dashboard','order','merchant','driver','laporan','aktivitas']};
-const TUGAS={pusat:'Owner / Super Admin',admin1:'Operasional & Dispatch: cari dan bagi order ke driver',admin2:'Finance & Data Control: keuangan, rekap, komisi, belum setor'};
+const TUGAS={pusat:'Super Admin',admin1:'Operasional & Dispatch: cari dan bagi order ke driver',admin2:'Finance & Data Control: keuangan, rekap, komisi, belum setor'};
 function sensorHp(nomor){if(!nomor)return '-';const n=String(nomor);if(!sesi||sesi.role==='pusat')return n;if(n.length<=8)return n.slice(0,2)+'****';return n.slice(0,4)+'****'+n.slice(-4);}
-async function catat(aksi){if(sesi)await db.from('aktivitas').insert({aktor:sesi.nama+" ("+sesi.role+")",aksi});}
+async function catat(aksi){if(sesi)await db.from('aktivitas').insert({aktor:(sesi.role==='pusat'?'OWNER - PUSAT':sesi.nama+" ("+sesi.role+")"),aksi});}
 async function login(){
  const{data,error}=await db.from('admins').select('*').eq('hp',hp.value.trim()).eq('pin',pin.value.trim()).eq('aktif',true).maybeSingle();
  if(error||!data||!MENU_BOLEH[data.role]){loginError.textContent='Nomor atau PIN salah.';return;}
  sesi=data;loginView.classList.add('hide');appView.classList.remove('hide');
- siapa.textContent=sesi.nama+" - "+sesi.role.toUpperCase();tugas.textContent=TUGAS[sesi.role];
+ siapa.textContent=sesi.role==='pusat'?'OWNER - PUSAT':sesi.nama+" - "+sesi.role.toUpperCase();
+ tugas.textContent=TUGAS[sesi.role];
  document.querySelectorAll('[data-menu]').forEach(b=>{if(!MENU_BOLEH[sesi.role].includes(b.dataset.menu))b.classList.add('hide');});
  await catat('Login');buka('monitoring');cekNotif();
  setInterval(()=>{cekNotif();if(menuAktif==='monitoring')loadMonitoring();},30000);
@@ -183,7 +184,7 @@ async function loadVerifikasi(){
  listVerifDriver.innerHTML=!d.data?.length?'Tidak ada Driver menunggu.':d.data.map(x=>`<p><b style="color:#6A1FD6">${x.nama||'-'}</b> <span class="badge">Menunggu Verifikasi</span><br>${sensorHp(x.hp)}<br>${x.alamat||''}</p><button onclick="verifikasi('drivers',${Number(x.id)},true)">Setujui</button><button class="btn-ungu" onclick="verifikasi('drivers',${Number(x.id)},false)">Tolak</button><hr>`).join('');
 }
 async function verifikasi(tabel,id,setuju){
- if(sesi.role!=='pusat')return alert('Cuma Pusat yang boleh verifikasi.');
+ if(sesi.role!=='pusat')return alert('Cuma OWNER - PUSAT yang boleh verifikasi.');
  const{error}=await db.from(tabel).update({aktif:setuju,status:setuju?'aktif':'ditolak'}).eq('id',id);
  if(error)return alert('Gagal: '+error.message);
  await catat((setuju?'Setujui ':'Tolak ')+tabel+' #'+id);alert(setuju?'Disetujui, sekarang aktif.':'Ditolak.');loadVerifikasi();cekNotif();
@@ -207,7 +208,7 @@ async function dispatchOrder(id){
  await catat('Dispatch order #'+id+' ke '+driver.nama);alert('Order sudah dibagi ke '+driver.nama);loadOrder();
 }
 async function buatTim(){
- if(sesi.role!=='pusat')return alert('Cuma Pusat yang boleh buat akun.');
+ if(sesi.role!=='pusat')return alert('Cuma OWNER - PUSAT yang boleh buat akun.');
  if(!timNama.value.trim()||!timHp.value.trim()||!timPin.value.trim())return alert('Isi nama, HP, dan PIN dulu.');
  const{error}=await db.from('admins').insert({nama:timNama.value.trim(),hp:timHp.value.trim(),pin:timPin.value.trim(),role:timRole.value,aktif:true});
  if(error)return alert('Gagal: '+error.message);
@@ -215,7 +216,7 @@ async function buatTim(){
 }
 async function loadTim(){
  const{data}=await db.from('admins').select('id,nama,hp,role,aktif').neq('role','sales').order('id');
- listTim.innerHTML=(data||[]).map(a=>`<p><b>${a.nama}</b> (${a.role})<br>${sensorHp(a.hp)}<br><small>${TUGAS[a.role]||''}</small></p>${sesi.role==='pusat'&&a.role!=='pusat'?`<button onclick="resetPin(${Number(a.id)})">Reset PIN</button><button class="btn-ungu" onclick="toggleTim(${Number(a.id)},${!!a.aktif})">${a.aktif?'Nonaktifkan':'Aktifkan'}</button>`:''}<hr>`).join('')||'Kosong.';
+ listTim.innerHTML=(data||[]).map(a=>`<p><b>${a.role==='pusat'?'OWNER - PUSAT':a.nama}</b> (${a.role==='pusat'?'Super Admin':a.role})<br>${sensorHp(a.hp)}<br><small>${TUGAS[a.role]||''}</small></p>${sesi.role==='pusat'&&a.role!=='pusat'?`<button onclick="resetPin(${Number(a.id)})">Reset PIN</button><button class="btn-ungu" onclick="toggleTim(${Number(a.id)},${!!a.aktif})">${a.aktif?'Nonaktifkan':'Aktifkan'}</button>`:''}<hr>`).join('')||'Kosong.';
 }
 async function resetPin(id){const p=prompt('PIN baru:');if(!p)return;const{error}=await db.from('admins').update({pin:p.trim()}).eq('id',id);if(error)return alert('Gagal: '+error.message);await catat('Reset PIN akun #'+id);alert('PIN sudah diganti.');}
 async function toggleTim(id,aktif){const{error}=await db.from('admins').update({aktif:!aktif}).eq('id',id);if(error)return alert('Gagal: '+error.message);await catat((!aktif?'Aktifkan':'Nonaktifkan')+' akun tim #'+id);loadTim();}
@@ -230,7 +231,7 @@ async function tambahDriver(){
  if(error)return alert('Gagal: '+error.message);await catat('Tambah driver '+driverNama.value);alert('Driver tersimpan.');loadDriver();
 }
 async function editData(tabel,id){
- if(sesi.role!=='pusat')return alert('Cuma Pusat yang boleh edit data.');
+ if(sesi.role!=='pusat')return alert('Cuma OWNER - PUSAT yang boleh edit data.');
  const nama=prompt('Nama baru:');if(!nama)return;const hpBaru=prompt('Nomor HP baru:');if(!hpBaru)return;
  const isi=tabel==='merchants'?{nama_toko:nama.trim(),hp:hpBaru.trim()}:{nama:nama.trim(),hp:hpBaru.trim()};
  const{error}=await db.from(tabel).update(isi).eq('id',id);if(error)return alert('Gagal: '+error.message);
@@ -252,7 +253,7 @@ async function loadDriver(){
  listDriver.innerHTML=!data.length?'Belum ada Driver.':data.map(d=>`<p><b>${d.nama||'-'}</b><br>${sensorHp(d.hp)} - ${d.status||(d.aktif?'Aktif':'Nonaktif')}</p><button onclick="editData('drivers',${Number(d.id)})">Edit</button><button class="btn-ungu" onclick="toggleAktif('drivers',${Number(d.id)},${!!d.aktif})">${d.aktif?'Nonaktifkan':'Aktifkan'}</button><hr>`).join('');
 }
 async function loadSetting(){const{data}=await db.from('pengaturan').select('*');(data||[]).forEach(p=>{const el=document.getElementById(p.kunci);if(el)el.value=p.nilai;});}
-async function simpanSetting(list,aksi){if(sesi.role!=='pusat')return alert('Cuma Pusat yang boleh ubah ini.');for(const kunci of list)await db.from('pengaturan').upsert({kunci,nilai:document.getElementById(kunci).value},{onConflict:'kunci'});await catat(aksi);alert('Tersimpan.');}
+async function simpanSetting(list,aksi){if(sesi.role!=='pusat')return alert('Cuma OWNER - PUSAT yang boleh ubah ini.');for(const kunci of list)await db.from('pengaturan').upsert({kunci,nilai:document.getElementById(kunci).value},{onConflict:'kunci'});await catat(aksi);alert('Tersimpan.');}
 async function loadLaporan(){
  const s=await db.from('pengaturan').select('*').eq('kunci','komisi_persen').maybeSingle();const persen=Number(s.data?.nilai||10);
  const{data}=await db.from('orders').select('*').order('id',{ascending:false});const now=new Date();
@@ -265,9 +266,9 @@ async function loadLaporan(){
  const belum=(data||[]).filter(o=>o.status==='selesai'&&!o.setor);
  listBelumSetor.innerHTML=!belum.length?'Tidak ada yang belum setor.':belum.map(o=>`<p><b>#${o.id}</b> ${o.driver_nama||'-'}<br>${rp(o.total)}<button onclick="tandaiSetor(${Number(o.id)})">Tandai Sudah Setor</button></p><hr>`).join('');
 }
-async function tandaiSetor(id){if(!['pusat','admin2'].includes(sesi.role))return alert('Cuma Pusat dan Admin 2.');const{error}=await db.from('orders').update({setor:true}).eq('id',id);if(error)return alert('Gagal: '+error.message);await catat('Tandai setor order #'+id);loadLaporan();}
+async function tandaiSetor(id){if(!['pusat','admin2'].includes(sesi.role))return alert('Cuma OWNER - PUSAT dan Admin 2.');const{error}=await db.from('orders').update({setor:true}).eq('id',id);if(error)return alert('Gagal: '+error.message);await catat('Tandai setor order #'+id);loadLaporan();}
 async function buatPromo(){
- if(sesi.role!=='pusat')return alert('Cuma Pusat yang boleh buat promo.');
+ if(sesi.role!=='pusat')return alert('Cuma OWNER - PUSAT yang boleh buat promo.');
  const kode=promoKode.value.trim().toUpperCase(),diskon=Number(promoDiskon.value||0);
  if(!kode||!diskon)return alert('Isi kode dan diskon dulu.');
  const{error}=await db.from('promo').insert({kode,diskon,aktif:true});if(error)return alert('Gagal: '+error.message);
