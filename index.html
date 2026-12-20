@@ -12,15 +12,15 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#F5F5F7;min-height:100vh;color:#1F1B2E;padding-bottom:86px}
-.top{color:#fff;background:#663BB6;padding:22px 18px 52px;display:flex;align-items:center;gap:13px}
-.logo{width:56px;height:56px;border-radius:50%;overflow:hidden;border:2.5px solid #fff;flex-shrink:0;background:#663BB6}
+body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:linear-gradient(168deg,#663BB6 58%,#43A047 58%);background-attachment:fixed;min-height:100vh;color:#1F1B2E;padding-bottom:86px}
+.top{color:#fff;padding:22px 18px 52px;display:flex;align-items:center;gap:13px}
+.logo{width:56px;height:56px;border-radius:50%;overflow:hidden;border:2.5px solid #43A047;flex-shrink:0;background:#663BB6}
 .logo img{width:100%;height:100%;object-fit:cover;display:block}
-.top h1{margin:0;font-size:29px;line-height:1}.top h1 span{color:#A5D6A7}
-.top p{margin:6px 0 0;font-size:10px;letter-spacing:2.5px;font-weight:800;color:#EDE7F6}
+.top h1{margin:0;font-size:29px;line-height:1}.top h1 span{color:#43A047}
+.top p{margin:6px 0 0;font-size:10px;letter-spacing:2.5px;font-weight:800}
 .wrap{max-width:760px;margin:-34px auto 0;padding:0 16px 30px;position:relative;z-index:2}
 .box{background:#fff;border:1px solid #E5E7EB;border-radius:18px;padding:22px;margin-top:16px}
-.ungu{background:#663BB6;color:#fff;border-color:#663BB6}
+.ungu{background:linear-gradient(160deg,#663BB6 72%,#43A047 72%);color:#fff;border-color:#663BB6}
 h2.judul{margin:4px 0;font-size:22px;color:#663BB6}.ungu h2.judul{color:#fff}
 .desc{color:#6B7280;font-size:13px;line-height:1.6;margin:0}.ungu .desc{color:#EDE7F6}
 .lbl{font-size:13px;font-weight:800;display:flex;align-items:center;gap:7px;margin:18px 0 8px;color:#374151}
@@ -30,6 +30,7 @@ textarea{min-height:82px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:#663BB6}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border:0;border-radius:14px;background:#663BB6;color:#fff;font-weight:800;font-size:15px;margin-top:12px;cursor:pointer;text-decoration:none}
 .btn:disabled{background:#D1D5DB;cursor:not-allowed}
+.g{background:#43A047}
 .r{background:#fff;color:#D32F2F;border:1.5px solid #FECACA}.w{background:#F3F0FA;color:#663BB6;border:1.5px solid #DDD3F3}
 .layanan{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
 .layanan button{background:#fff;border:1.5px solid #E5E7EB;border-radius:16px;padding:16px 4px;font-size:12px;font-weight:800;color:#374151;cursor:pointer}
@@ -47,8 +48,8 @@ input:focus,select:focus,textarea:focus{border-color:#663BB6}
 .item img{width:100%;border-radius:12px;margin-top:8px}
 .item .ic{width:16px;height:16px;vertical-align:-3px;color:#663BB6}
 .tag{display:inline-block;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:900;background:#F3F0FA;color:#663BB6}
-.tag.hijau{background:#E8F5E9;color:#2E7D32}.tag.kuning{background:#FFFBEB;color:#92400E}.tag.merah{background:#FEF2F2;color:#D32F2F}
-.harga{background:#F9FAFB;border:1px dashed #C5B3E6;border-radius:14px;padding:16px;margin-top:16px;text-align:center}
+.tag.hijau{background:#E8F5E9;color:#43A047}.tag.kuning{background:#FFFBEB;color:#92400E}.tag.merah{background:#FEF2F2;color:#D32F2F}
+.harga{background:#F9FAFB;border:1px dashed #663BB6;border-radius:14px;padding:16px;margin-top:16px;text-align:center}
 .harga small{color:#6B7280;font-weight:700}.harga b{display:block;font-size:28px;color:#663BB6;margin-top:4px}
 .kode{background:#FFFBEB;border:1px dashed #F59E0B;border-radius:14px;padding:14px;margin-top:12px;text-align:center}
 .kode small{color:#92400E;font-weight:700}.kode b{display:block;font-size:32px;letter-spacing:8px;color:#1F1B2E;margin-top:4px}
@@ -61,11 +62,11 @@ input:focus,select:focus,textarea:focus{border-color:#663BB6}
 .nav button span{display:flex;justify-content:center;margin-bottom:3px}
 .nav button span .ic{width:23px;height:23px}
 .nav button.on{color:#663BB6}
-.sembunyi{display:none!important}.versi{text-align:center;color:#9CA3AF;font-size:11px;margin:20px 0 0;font-weight:700}
+.sembunyi{display:none!important}.versi{text-align:center;color:#fff;font-size:11px;margin:20px 0 0;font-weight:700}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(80px);background:#1F1B2E;color:#fff;padding:14px 18px;border-radius:14px;font-size:13px;font-weight:700;max-width:90vw;text-align:center;z-index:99;transition:.3s;opacity:0;pointer-events:none}
-#toast.tampil{transform:translateX(-50%);opacity:1}#toast.sukses{background:#2E7D32}#toast.gagal{background:#D32F2F}
-.driverLive{background:#F0FDF4;border:1px solid #86EFAC;border-radius:14px;padding:14px;margin-top:12px}
-.pemisah{text-align:center;color:#9CA3AF;font-weight:800;font-size:12px;margin:20px 0 0;letter-spacing:1px}
+#toast.tampil{transform:translateX(-50%);opacity:1}#toast.sukses{background:#43A047}#toast.gagal{background:#D32F2F}
+.driverLive{background:#E8F5E9;border:1px solid #43A047;border-radius:14px;padding:14px;margin-top:12px}
+.pemisah{text-align:center;color:#fff;font-weight:800;font-size:12px;margin:20px 0 0;letter-spacing:1px}
 .menu{display:flex;align-items:center;gap:10px;width:100%;padding:16px;border:1px solid #E5E7EB;border-radius:14px;background:#fff;color:#1F1B2E;font-weight:800;font-size:15px;margin-top:12px;cursor:pointer;font-family:inherit;text-align:left}
 .menu .ic{color:#663BB6;flex-shrink:0}
 .menu b{flex:1;font-weight:800}
@@ -107,11 +108,11 @@ input:focus,select:focus,textarea:focus{border-color:#663BB6}
   <label class="lbl">Nama Lengkap</label><input id="nama" placeholder="Nama lengkap">
   <label class="lbl">Nomor WhatsApp</label><input id="hp" placeholder="08xxxxxxxxxx" inputmode="numeric">
   <label class="setuju"><input type="checkbox" id="setuju"><span>Saya menyatakan nomor WhatsApp tersebut adalah milik saya dan saya menyetujui Syarat dan Ketentuan Pelanggan ZOPRESS.</span></label>
-  <button class="btn" onclick="simpanAkun()">Daftar</button>
+  <button class="btn g" onclick="simpanAkun()">Daftar</button>
   <button class="menu" onclick="bukaSyarat()"><svg class="ic"><use href="#i-doc"/></svg><b>Syarat dan Ketentuan Pelanggan</b><span>›</span></button></div>
  <p class="pemisah">— ATAU —</p>
  <div class="box ungu"><h2 class="judul">Daftar Mitra Driver</h2><p class="desc">Bagi Anda yang memiliki kendaraan motor atau mobil dan ingin menerima pesanan ZOPRESS, silakan daftar sebagai mitra driver. Pendaftaran mitra driver tidak memerlukan pendaftaran pelanggan.</p>
-  <a class="btn w" href="app-driver.html"><svg class="ic"><use href="#i-motor"/></svg>Daftar Mitra Driver</a></div>
+  <a class="btn g" href="app-driver.html"><svg class="ic"><use href="#i-motor"/></svg>Daftar Mitra Driver</a></div>
 </div>
 
 <div id="halDalam" class="sembunyi">
@@ -136,7 +137,7 @@ input:focus,select:focus,textarea:focus{border-color:#663BB6}
   <label class="lbl">Catatan</label><textarea id="catatan" placeholder="Catatan tambahan untuk driver"></textarea>
   <label class="lbl">Kode Voucher (apabila tersedia)</label><input id="voucher" placeholder="Kode voucher" oninput="hitung()">
   <div class="harga"><small>Perkiraan Tarif</small><b id="hargaTampil">Rp0</b><small id="hargaRinci">Tentukan titik pada peta</small></div>
-  <button class="btn" id="btnOrder" onclick="buatOrder()" disabled>Buat Pesanan</button></div>
+  <button class="btn g" id="btnOrder" onclick="buatOrder()" disabled>Buat Pesanan</button></div>
 </div>
 <div id="halRiwayat" class="sembunyi"><div class="box"><h2 class="judul">Riwayat Pesanan</h2><p class="desc">Pesanan dari nomor WhatsApp Anda.</p><div id="isiRiwayat"></div><button class="btn w" onclick="muatRiwayat(true)"><svg class="ic"><use href="#i-refresh"/></svg>Perbarui</button></div></div>
 <div id="halPromo" class="sembunyi">
@@ -147,12 +148,12 @@ input:focus,select:focus,textarea:focus{border-color:#663BB6}
  <div class="box"><h2 class="judul">Akun Saya</h2>
   <label class="lbl">Nama Lengkap</label><input id="editNama" placeholder="Nama lengkap">
   <label class="lbl">Nomor WhatsApp</label><input id="editHp" placeholder="08xxxxxxxxxx" inputmode="numeric">
-  <button class="btn" onclick="simpanEditAkun()">Simpan Perubahan</button>
+  <button class="btn g" onclick="simpanEditAkun()">Simpan Perubahan</button>
   <button class="menu" onclick="bukaAlamat()"><svg class="ic"><use href="#i-pin"/></svg><b>Alamat Tersimpan</b><span>›</span></button>
   <div id="boxAlamat" class="sembunyi">
    <label class="lbl"><svg class="ic"><use href="#i-home"/></svg>Rumah</label><input id="alamatRumah" placeholder="Alamat rumah">
    <label class="lbl"><svg class="ic"><use href="#i-building"/></svg>Kantor</label><input id="alamatKantor" placeholder="Alamat kantor">
-   <button class="btn" onclick="simpanAlamat()">Simpan Alamat</button>
+   <button class="btn g" onclick="simpanAlamat()">Simpan Alamat</button>
   </div>
   <button class="menu" onclick="bantuanWa()"><svg class="ic"><use href="#i-headset"/></svg><b>Pusat Bantuan</b><span>›</span></button>
   <button class="menu" onclick="bukaSyarat()"><svg class="ic"><use href="#i-doc"/></svg><b>Syarat dan Ketentuan Pelanggan</b><span>›</span></button>
@@ -175,7 +176,7 @@ input:focus,select:focus,textarea:focus{border-color:#663BB6}
   <button class="btn w" onclick="tutupSyarat()">Tutup</button>
 </div></div>
 
-<p class="versi">ZOPRESS Pelanggan 2.6 • Cepat • Aman • Terpercaya</p>
+<p class="versi">ZOPRESS Pelanggan 2.8 • Cepat • Aman • Terpercaya</p>
 </div>
 <nav class="nav sembunyi" id="navBawah">
 <button data-nav="beranda" class="on" onclick="bukaHal('beranda')"><span><svg class="ic"><use href="#i-home"/></svg></span>Beranda</button>
@@ -300,7 +301,7 @@ function hitung(){var h=hitungHarga();$id('hargaTampil').textContent=rp(h.akhir)
 function renderLayanan(){$id('layanan').innerHTML=DAFTAR.map(function(l){return '<button class="'+(l.nama===layananPilih?'on':'')+'" onclick="pilihLayanan(\''+l.nama+'\')"><span>'+ikon(l.ikon)+'</span>'+l.nama+'</button>'}).join('');$id('boxWarung').classList.toggle('sembunyi',layananPilih!=='ZoFood')}
 function pilihLayanan(nama){layananPilih=nama;if(nama!=='ZoFood')menuPilih=null;renderLayanan();renderWarung();hitung()}
 async function muatWarung(){if(!sb)return;try{var a=await sb.from('warung_zopress').select('*').limit(100),b=await sb.from('menu_warung').select('*').limit(300);warungList=((a.data)||[]).filter(function(w){return disetujui(w.status)});menuList=(b.data)||[]}catch(e){}renderWarung()}
-function renderWarung(){if(layananPilih!=='ZoFood')return;$id('isiWarung').innerHTML=warungList.length?warungList.map(function(w){var menus=menuList.filter(function(m){return String(m.warung_id)===String(w.id)});return '<div class="item"><b>'+esc(w.nama_warung)+'</b>'+(w.alamat?'<br>'+esc(w.alamat):'')+(menus.length?menus.map(function(m){var on=menuPilih&&String(menuPilih.id)===String(m.id);return '<button class="btn '+(on?'':'w')+'" onclick="pilihMenu(\''+esc(m.id)+'\')">'+esc(m.nama_menu)+' • '+rp(m.harga)+(on?' ✓':'')+'</button>'}).join(''):'<p class="desc" style="margin-top:8px">Menu belum tersedia, silakan tulis pesanan pada catatan.</p>')+'</div>'}).join(''):'<p class="desc">Belum terdapat warung aktif. Silakan tulis pesanan pada catatan.</p>'}
+function renderWarung(){if(layananPilih!=='ZoFood')return;$id('isiWarung').innerHTML=warungList.length?warungList.map(function(w){var menus=menuList.filter(function(m){return String(m.warung_id)===String(w.id)});return '<div class="item"><b>'+esc(w.nama_warung)+'</b>'+(w.alamat?'<br>'+esc(w.alamat):'')+(menus.length?menus.map(function(m){var on=menuPilih&&String(menuPilih.id)===String(m.id);return '<button class="btn '+(on?'g':'w')+'" onclick="pilihMenu(\''+esc(m.id)+'\')">'+esc(m.nama_menu)+' • '+rp(m.harga)+(on?' ✓':'')+'</button>'}).join(''):'<p class="desc" style="margin-top:8px">Menu belum tersedia, silakan tulis pesanan pada catatan.</p>')+'</div>'}).join(''):'<p class="desc">Belum terdapat warung aktif. Silakan tulis pesanan pada catatan.</p>'}
 function pilihMenu(id){var m=menuList.find(function(x){return String(x.id)===String(id)});menuPilih=(menuPilih&&String(menuPilih.id)===String(id))?null:m;if(menuPilih){var w=warungList.find(function(x){return String(x.id)===String(menuPilih.warung_id)});if(w&&w.nama_warung)$id('dari').value=w.nama_warung+(w.alamat?', '+w.alamat:'')}renderWarung();hitung()}
 function chipAlamat(m){var c='';if(alamatTersimpan.rumah)c+='<button onclick="pakaiAlamat(\'rumah\',\''+m+'\')">'+ikon('home')+'Rumah</button>';if(alamatTersimpan.kantor)c+='<button onclick="pakaiAlamat(\'kantor\',\''+m+'\')">'+ikon('building')+'Kantor</button>';return c}
 function renderAkun(){
@@ -394,13 +395,13 @@ function waNomor(hp,pesan){var n=String(hp||'').replace(/\D/g,'').replace(/^0/,'
 function renderRiwayat(){
  $id('isiRiwayat').innerHTML=riwayat.length?riwayat.map(function(o){
   var selesai=st(o.status)==='SELESAI',batal=st(o.status)==='DIBATALKAN',menunggu=st(o.status).indexOf('MENUNGGU')===0,dr=o.driver?driverMap[o.driver]:null,bintang='',titik=koordinatDriver(dr),kode=o.kode_verifikasi||kodeMap[o.id];
-  if(selesai&&!o.rating)bintang='<div class="bintang">'+[1,2,3,4,5].map(function(n){var on=ratingPilih[o.id]>=n;return '<button class="'+(on?'on':'')+'" onclick="pilihRating(\''+esc(o.id)+'\','+n+')">'+(on?'★':'☆')+'</button>'}).join('')+'</div><button class="btn" onclick="kirimRating(\''+esc(o.id)+'\')">Kirim Penilaian</button>';
+  if(selesai&&!o.rating)bintang='<div class="bintang">'+[1,2,3,4,5].map(function(n){var on=ratingPilih[o.id]>=n;return '<button class="'+(on?'on':'')+'" onclick="pilihRating(\''+esc(o.id)+'\','+n+')">'+(on?'★':'☆')+'</button>'}).join('')+'</div><button class="btn g" onclick="kirimRating(\''+esc(o.id)+'\')">Kirim Penilaian</button>';
   if(selesai)bintang+='<button class="btn w" onclick="kirimKomplain(\''+esc(o.id)+'\')">Sampaikan Keluhan</button>';
   return '<div class="item"><b>'+ikonLayanan(o.layanan)+' '+esc(o.layanan)+'</b> '+tagStatus(o.status)+'<br><span class="titikJemput"></span> '+esc(o.dari)+'<br>'+ikon('pin')+' '+esc(o.ke)+(o.catatan?'<br>'+ikon('note')+' '+esc(o.catatan):'')+'<br><b>'+rp(o.harga)+'</b>'
    +(!selesai&&!batal&&kode?'<div class="kode"><small>Kode Verifikasi Penyelesaian Pesanan<br>Sampaikan secara langsung kepada driver setelah pesanan selesai. Dilarang memberikan kode ini melalui WhatsApp atau telepon.</small><b>'+esc(kode)+'</b></div>':'')
    +(o.driver?'<br>Driver: <b>'+esc(o.driver)+'</b>'+(dr&&dr.plat?' • Nomor Plat <b>'+esc(dr.plat)+'</b>':'')+(dr&&dr.layanan?' • '+esc(dr.layanan):'')+(dr&&dr.foto?'<img src="'+esc(dr.foto)+'" onerror="this.remove()">':'')
      +(!selesai&&!batal?'<button class="btn" onclick="bukaHal(\'beranda\');setTimeout(function(){lihatDriver(true)},200)">'+ikonLayanan(o.layanan)+'Lihat Driver pada Peta</button>'+(titik?'':'<p class="desc" style="margin-top:8px">Lokasi driver belum terkirim.</p>'):'')
-     +(dr&&dr.hp?'<button class="btn" onclick="waNomor(\''+esc(dr.hp)+'\',\'Halo, saya pelanggan ZOPRESS.\')">'+ikon('chat')+'Hubungi Driver</button>':''):'<br>Menunggu driver...')
+     +(dr&&dr.hp?'<button class="btn g" onclick="waNomor(\''+esc(dr.hp)+'\',\'Halo, saya pelanggan ZOPRESS.\')">'+ikon('chat')+'Hubungi Driver</button>':''):'<br>Menunggu driver...')
    +(o.rating?'<br>★ Penilaian Anda: '+esc(o.rating):'')+(o.komplain?'<br>Keluhan: '+esc(o.komplain):'')
    +(!selesai&&!batal?'<button class="btn r" onclick="sos(\''+esc(o.id)+'\')">SOS</button>':'')
    +(menunggu?'<button class="btn w" onclick="batalkanOrder(\''+esc(o.id)+'\')">Batalkan Pesanan</button>':'')+bintang+'</div>';
