@@ -3,60 +3,75 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#673AB7">
-<title>Sales - ZOPRESS</title>
+<meta name="theme-color" content="#663BB6">
+<title>ZOPRESS Sales - Cepat Aman Terpercaya</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="logo.png">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:Inter,Arial,sans-serif;background:#F3EEFF;color:#1F1B2E}
-.wrap{max-width:480px;margin:0 auto;padding:0 16px 36px}
-.header{background:linear-gradient(160deg,#673AB7 62%,#43A047 62%);color:#fff;padding:26px 20px 46px;margin:0 -16px;border-radius:0 0 30px 30px;display:flex;align-items:center;gap:14px}
-.logo{width:58px;height:58px;border-radius:50%;flex-shrink:0;overflow:hidden;border:2.5px solid #43A047;background:#673AB7}
+body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:linear-gradient(168deg,#663BB6 58%,#43A047 58%);background-attachment:fixed;min-height:100vh;color:#1F1B2E;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 36px}
+.header{color:#fff;padding:22px 2px 52px;display:flex;align-items:center;gap:13px}
+.logo{width:56px;height:56px;border-radius:50%;flex-shrink:0;overflow:hidden;border:2.5px solid #43A047;background:#663BB6}
 .logo img{width:100%;height:100%;object-fit:cover;display:block}
 .header h1{margin:0;font-size:29px;line-height:1}.header h1 span{color:#43A047}
-.header p{margin:6px 0 0;font-size:10px;letter-spacing:3px;font-weight:700;color:#fff}
-.box{background:#fff;border-radius:22px;padding:22px;margin-top:14px;box-shadow:0 8px 24px rgba(103,58,183,.12)}
-.box.utama{margin-top:-30px;position:relative;z-index:2}
-.judul{color:#673AB7;font-weight:900;font-size:16px;margin:0 0 4px}
+.header p{margin:6px 0 0;font-size:10px;letter-spacing:2.5px;font-weight:800}
+.box{background:#fff;border:1px solid #E5E7EB;border-radius:18px;padding:22px;margin-top:16px}
+.box.utama{margin-top:-34px;position:relative;z-index:2}
+.judul{color:#663BB6;font-weight:900;font-size:22px;margin:4px 0}
 .desc{color:#6B7280;font-size:13px;line-height:1.6;margin:0}
-.lbl{font-size:12px;font-weight:800;display:block;margin:16px 0 7px}
-input,select{width:100%;padding:15px;border:1.5px solid #D1C4E9;border-radius:15px;background:#F3EEFF;font-size:16px;outline:none;color:#1F1B2E}
-input:focus,select:focus{border-color:#673AB7;background:#fff}
+.lbl{font-size:13px;font-weight:800;display:block;margin:18px 0 8px;color:#374151}
+input,select{width:100%;padding:16px;border:1.5px solid #D1D5DB;border-radius:14px;background:#fff;font-size:16px;outline:none;color:#1F1B2E;font-family:inherit}
+input:focus,select:focus{border-color:#663BB6}
 input[type=file]{padding:12px;font-size:13px}
 #pinSales{text-align:center;letter-spacing:10px;font-weight:900}
-.pratinjau{width:100%;border-radius:15px;margin-top:8px;display:none}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;padding:15px;border:0;border-radius:15px;background:#673AB7;color:#fff;font-weight:800;font-size:14px;margin-top:10px;cursor:pointer;text-decoration:none}
-.btn:disabled{opacity:.6}
-.g{background:#43A047}.r{background:#D32F2F}
-.w{background:#F3EEFF;color:#673AB7;border:1.5px solid #D1C4E9}
-.angka{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}
-.angka div{background:#F3EEFF;border-radius:16px;padding:14px 4px;text-align:center}
-.angka b{display:block;color:#673AB7;font-size:15px;word-break:break-word}
-.angka small{color:#6B7280;font-size:10px;display:block;margin-top:3px}
-.bar{height:12px;background:#EDE7F6;border-radius:20px;overflow:hidden;margin-top:8px}
+.pratinjau{width:100%;border-radius:14px;margin-top:8px;display:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border:0;border-radius:14px;background:#663BB6;color:#fff;font-weight:800;font-size:15px;margin-top:12px;cursor:pointer;text-decoration:none;font-family:inherit}
+.btn:disabled{background:#D1D5DB;cursor:not-allowed}
+.g{background:#43A047}.r{background:#fff;color:#D32F2F;border:1.5px solid #FECACA}
+.w{background:#F3F0FA;color:#663BB6;border:1.5px solid #DDD3F3}
+.angka{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.angka div{background:#F9FAFB;border:1px solid #E5E7EB;border-radius:14px;padding:14px 4px;text-align:center}
+.angka b{display:block;color:#663BB6;font-size:15px;word-break:break-word}
+.angka small{color:#6B7280;font-size:11px;font-weight:700;display:block;margin-top:4px}
+.bar{height:12px;background:#F3F0FA;border-radius:20px;overflow:hidden;margin-top:8px}
 .bar div{height:100%;background:#43A047}
-.item{border:1.5px solid #D1C4E9;border-radius:18px;padding:16px;margin-top:12px;font-size:13px;line-height:1.7}
-.tag{display:inline-block;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:900;background:#FFF3E0;color:#8D6E00}
-.tag.hijau{background:#E8F5E9;color:#2E7D32}
-.tag.merah{background:#FFEBEE;color:#D32F2F}
-.komisi{background:#E8F5E9;border:1.5px solid #43A047;border-radius:16px;padding:14px 16px;margin-top:14px;font-size:13px;line-height:1.9}
-.komisi b{color:#2E7D32}
+.item{border:1px solid #E5E7EB;border-radius:16px;padding:16px;margin-top:12px;font-size:13px;line-height:1.7;word-break:break-word}
+.tag{display:inline-block;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:900;background:#FFFBEB;color:#92400E}
+.tag.hijau{background:#E8F5E9;color:#43A047}
+.tag.merah{background:#FEF2F2;color:#D32F2F}
+.komisi{background:#F2FCF2;border:1px solid #43A047;border-radius:14px;padding:14px 16px;margin-top:14px;font-size:13px;line-height:1.9}
+.komisi b{color:#43A047}
 .menu{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
-.menu a{background:#fff;border:1.5px solid #D1C4E9;border-radius:17px;padding:15px 4px;text-align:center;text-decoration:none;color:#1F1B2E;font-size:12px;font-weight:700}
-.menu a span{display:flex;align-items:center;justify-content:center;height:30px;font-size:22px;margin-bottom:5px}
-.menu a.aktif{border-color:#673AB7;color:#673AB7;background:#F3EEFF}
-.versi{text-align:center;color:#8B84A3;font-size:11px;margin:18px 0 0;line-height:1.7}
+.menu a{background:#fff;border:1.5px solid #DDD3F3;border-radius:17px;padding:15px 4px;text-align:center;text-decoration:none;color:#1F1B2E;font-size:12px;font-weight:700}
+.menu a span{display:flex;align-items:center;justify-content:center;height:30px;margin-bottom:5px;color:#663BB6}
+.menu a span .ic{width:26px;height:26px}
+.menu a.aktif{border-color:#663BB6;color:#663BB6;background:#F3F0FA}
+.versi{text-align:center;color:#fff;font-size:11px;margin:18px 0 0;line-height:1.7;font-weight:700}
 .sembunyi{display:none}
-.aturan{font-size:13px;line-height:1.8;color:#374151;max-height:55vh;overflow:auto}
-.aturan b{color:#673AB7}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#1F1B2E;color:#fff;padding:14px 18px;border-radius:16px;font-size:13px;font-weight:700;max-width:90vw;text-align:center;z-index:99;transition:.3s;opacity:0}
+.aturan{font-size:13px;line-height:1.8;color:#374151;max-height:55vh;overflow:auto;margin-top:14px}
+.aturan b{color:#663BB6}.aturan p{margin:0 0 12px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#1F1B2E;color:#fff;padding:14px 18px;border-radius:14px;font-size:13px;font-weight:700;max-width:90vw;text-align:center;z-index:99;transition:.3s;opacity:0;pointer-events:none}
 #toast.tampil{transform:translateX(-50%);opacity:1}
-#toast.sukses{background:#2E7D32}#toast.gagal{background:#D32F2F}
+#toast.sukses{background:#43A047}#toast.gagal{background:#D32F2F}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2.5-7.5Z"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6Z"/><path d="M14 2v4h4M9 12h6M9 16h6"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2-6"/><path d="M20 3v5h-5"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L20 8l-4-4L4 16Z"/><path d="m14 6 4 4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-motor" viewBox="0 0 24 24"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M5 17h4l3-7h4l3 7M9 10H6M15 6h3l1 4"/></symbol>
+<symbol id="i-crown" viewBox="0 0 24 24"><path d="m3 18-1-9 5 4 5-7 5 7 5-4-1 9Z"/><path d="M3 21h18"/></symbol>
+<symbol id="i-handshake" viewBox="0 0 24 24"><path d="m8 12 4 4a2 2 0 0 0 3 0l1-1M3 8l5-3 4 3 4-3 5 3-3 5-2-1M3 8l4 7a2 2 0 0 0 3 0"/></symbol>
+</svg>
 <div class="wrap">
 <div class="header">
 <div class="logo"><img src="logo.png" alt="ZOPRESS"></div>
@@ -64,46 +79,47 @@ input[type=file]{padding:12px;font-size:13px}
 </div>
 
 <div id="halLogin" class="box utama">
-<p class="judul">🤝 Sales ZOPRESS</p>
-<p class="desc">Sales wajib terdaftar dan disetujui Pusat sebelum bisa mendaftarkan driver, warung, dan toko.</p>
+<p class="judul">Sales ZOPRESS</p>
+<p class="desc">Sales wajib terdaftar dan disetujui Pusat sebelum dapat mendaftarkan driver, warung, dan toko.</p>
 <label class="lbl">Nama Sales</label>
 <input id="namaSales" placeholder="Nama sesuai KTP">
-<label class="lbl">Nomor HP Sales</label>
+<label class="lbl">Nomor WhatsApp Sales</label>
 <input id="hpSales" placeholder="08xxxxxxxxxx" inputmode="numeric">
 <label class="lbl">PIN 4 Digit</label>
 <input id="pinSales" type="password" placeholder="••••" inputmode="numeric" maxlength="4">
-<p class="desc" style="margin-top:8px">Belum punya PIN? Buat PIN baru, nanti dipakai login.</p>
+<p class="desc" style="margin-top:8px">Belum memiliki PIN? Silakan buat PIN baru untuk digunakan saat masuk.</p>
 <div id="bagianDaftar" class="sembunyi">
-<label class="lbl">📸 Foto KTP Sales, wajib untuk daftar</label>
+<label class="lbl">Foto KTP Sales, wajib untuk pendaftaran</label>
 <input type="file" id="fileKtpSales" accept="image/*" capture="environment" onchange="pilihFoto(this,'ktpSales')">
 <img id="prevKtpSales" class="pratinjau">
-<button class="btn g" id="btnDaftar" onclick="daftarSales()">📤 Daftar Jadi Sales</button>
+<button class="btn g" id="btnDaftar" onclick="daftarSales()"><svg class="ic"><use href="#i-send"/></svg>Daftar Menjadi Sales</button>
 </div>
-<button class="btn g" id="btnMasuk" onclick="masuk()">Masuk / Cek Status →</button>
+<button class="btn g" id="btnMasuk" onclick="masuk()">Masuk / Periksa Status</button>
 <button class="btn w" onclick="lupaPin()">Lupa PIN?</button>
-<button class="btn w" style="color:#D32F2F;border-color:#D32F2F" onclick="bukaAturan()">🔴 Baca Aturan Sales</button>
+<button class="btn w" onclick="bukaAturan()"><svg class="ic"><use href="#i-doc"/></svg>Peraturan Sales</button>
 <p class="desc" id="statusSales" style="margin-top:12px;text-align:center"></p>
 </div>
 
 <div id="halAturan" class="box utama sembunyi">
-<p class="judul" style="color:#D32F2F">🔴 Aturan Sales ZOPRESS</p>
+<p class="judul">Peraturan Sales ZOPRESS</p>
+<p class="desc">Wajib dibaca dan disetujui oleh seluruh sales.</p>
 <div class="aturan">
-<p><b>1. Sales Terdaftar</b><br>Wajib daftar pakai KTP asli, PIN rahasia, dan disetujui Pusat sebelum bekerja.</p>
-<p><b>2. Tugas Sales</b><br>Merekrut driver semua layanan ZoRide, ZoCar, ZoFood, ZoSend, ZoJastip, warung ZoFood, toko ZoJastip. Yang mengaktifkan hanya Pusat.</p>
-<p><b>3. Pendaftaran Gratis</b><br>Dilarang pungli. Pelanggaran: dinonaktifkan, komisi hangus.</p>
-<p><b>4. Data dan Foto Asli</b><br>Foto diambil langsung di lokasi, GPS wajib aktif, dilarang data fiktif dan foto internet.</p>
-<p><b>5. Komisi</b><br>Rp25.000 per data disetujui Pusat, insentif harian Rp10.000 untuk 5 data disetujui, mingguan Rp50.000 untuk 30 data disetujui, dibayar cash Sabtu.</p>
-<p><b>6. Target</b><br>5 data terverifikasi per hari, 30 per minggu.</p>
-<p><b>7. Rahasia Data</b><br>Foto KTP, PIN, dan nomor HP dilarang disebar.</p>
-<p><b>8. Sanksi</b><br>Tidak aktif 30 hari dapat dinonaktifkan.</p>
+<p><b>1. Sales Terdaftar</b><br>Sales wajib mendaftar menggunakan KTP asli, PIN bersifat rahasia, dan wajib disetujui Pusat sebelum bekerja.</p>
+<p><b>2. Tugas Sales</b><br>Sales bertugas merekrut driver seluruh layanan ZoRide, ZoCar, ZoFood, ZoSend, dan ZoJastip, warung ZoFood, serta toko ZoJastip. Pengaktifan hanya dilakukan oleh Pusat.</p>
+<p><b>3. Pendaftaran Gratis</b><br>Sales dilarang melakukan pungutan liar. Pelanggaran berakibat akun dinonaktifkan dan komisi hangus.</p>
+<p><b>4. Data dan Foto Asli</b><br>Foto wajib diambil secara langsung di lokasi, GPS wajib aktif, dan sales dilarang menggunakan data fiktif serta foto dari internet.</p>
+<p><b>5. Komisi</b><br>Komisi sebesar Rp25.000 per data yang disetujui Pusat, insentif harian Rp10.000 untuk 5 data yang disetujui, dan insentif mingguan Rp50.000 untuk 30 data yang disetujui, dibayar tunai setiap hari Sabtu.</p>
+<p><b>6. Target</b><br>Target sales adalah 5 data terverifikasi per hari dan 30 data terverifikasi per minggu.</p>
+<p><b>7. Kerahasiaan Data</b><br>Foto KTP, PIN, dan nomor WhatsApp dilarang disebarluaskan.</p>
+<p><b>8. Sanksi</b><br>Sales yang tidak aktif selama 30 hari dapat dinonaktifkan.</p>
 </div>
-<button class="btn w" onclick="tutupAturan()">← Kembali</button>
+<button class="btn w" onclick="tutupAturan()">Kembali</button>
 </div>
 
 <div id="halApp" class="sembunyi">
 <div class="box utama">
-<p class="judul" id="salam">Halo, Sales 🤝</p>
-<p class="desc">Status: <b style="color:#2E7D32">DISETUJUI PUSAT</b>. Komisi dihitung dari data disetujui Pusat.</p>
+<p class="judul" id="salam">Selamat Datang, Sales</p>
+<p class="desc">Status: <b style="color:#43A047">DISETUJUI PUSAT</b>. Komisi dihitung dari data yang disetujui Pusat.</p>
 <div class="angka">
 <div><b id="totalKirim">0</b><small>Total Terkirim</small></div>
 <div><b id="totalSetuju">0</b><small>Disetujui</small></div>
@@ -116,7 +132,7 @@ input[type=file]{padding:12px;font-size:13px}
 <label class="lbl">Target Minggu Ini, 30 data disetujui</label>
 <div class="bar"><div id="barMingguan" style="width:0%"></div></div>
 <p class="desc" id="teksMingguan" style="margin-top:6px">0 dari 30 data disetujui</p>
-<button class="btn w" onclick="muatRiwayat()">🔄 Perbarui dari Pusat</button>
+<button class="btn w" onclick="muatRiwayat()"><svg class="ic"><use href="#i-refresh"/></svg>Perbarui dari Pusat</button>
 </div>
 
 <div class="box" id="boxForm">
@@ -134,10 +150,10 @@ input[type=file]{padding:12px;font-size:13px}
 </div>
 <label class="lbl" id="labelNama">Nama Driver</label>
 <input id="nama" placeholder="Nama lengkap">
-<label class="lbl">Nomor HP / WhatsApp</label>
+<label class="lbl">Nomor WhatsApp</label>
 <input id="hp" placeholder="08xxxxxxxxxx" inputmode="numeric">
 <div id="bagianPlat">
-<label class="lbl">Plat Nomor</label>
+<label class="lbl">Nomor Plat Kendaraan</label>
 <input id="plat" placeholder="B 1234 ABC" style="text-transform:uppercase">
 </div>
 <div id="bagianMitra" class="sembunyi">
@@ -149,44 +165,44 @@ input[type=file]{padding:12px;font-size:13px}
 <label class="lbl">Alamat / Area</label>
 <input id="alamat" placeholder="Contoh: Pondok Gede, Bekasi">
 <div id="fotoDriver">
-<label class="lbl">📸 Foto KTP Driver, wajib</label>
+<label class="lbl">Foto KTP Driver, wajib</label>
 <input type="file" id="fileKtp" accept="image/*" capture="environment" onchange="pilihFoto(this,'ktp')">
 <img id="prevKtp" class="pratinjau">
-<label class="lbl">📸 Foto SIM Driver, wajib</label>
+<label class="lbl">Foto SIM Driver, wajib</label>
 <input type="file" id="fileSim" accept="image/*" capture="environment" onchange="pilihFoto(this,'sim')">
 <img id="prevSim" class="pratinjau">
-<label class="lbl">📸 Foto Driver, wajib</label>
+<label class="lbl">Foto Driver, wajib</label>
 <input type="file" id="fileFoto" accept="image/*" capture="environment" onchange="pilihFoto(this,'foto')">
 <img id="prevFoto" class="pratinjau">
 </div>
 <div id="fotoMitra" class="sembunyi">
-<label class="lbl">📸 Foto Tempat dari Depan, wajib</label>
+<label class="lbl">Foto Tempat dari Depan, wajib</label>
 <input type="file" id="fileTempat" accept="image/*" capture="environment" onchange="pilihFoto(this,'tempat')">
 <img id="prevTempat" class="pratinjau">
-<label class="lbl" id="labelFoto2">📸 Foto Menu, wajib</label>
+<label class="lbl" id="labelFoto2">Foto Menu, wajib</label>
 <input type="file" id="fileKedua" accept="image/*" capture="environment" onchange="pilihFoto(this,'kedua')">
 <img id="prevKedua" class="pratinjau">
 </div>
-<button class="btn g" id="btnKirim" onclick="kirim()">📤 Kirim ke Pusat</button>
+<button class="btn g" id="btnKirim" onclick="kirim()"><svg class="ic"><use href="#i-send"/></svg>Kirim ke Pusat</button>
 <div id="hasilKirim"></div>
 </div>
 
 <div class="box">
 <p class="judul">Riwayat Kiriman Saya</p>
-<p class="desc">Ditarik langsung dari data Pusat berdasarkan nomor HP sales kamu.</p>
+<p class="desc">Data diambil langsung dari Pusat berdasarkan nomor WhatsApp sales Anda.</p>
 <div id="daftar"></div>
-<button class="btn w" style="color:#D32F2F;border-color:#D32F2F" onclick="bukaAturan()">🔴 Aturan Sales</button>
+<button class="btn w" onclick="bukaAturan()"><svg class="ic"><use href="#i-doc"/></svg>Peraturan Sales</button>
 </div>
 <button class="btn w" onclick="keluar()">Keluar</button>
 </div>
 
 <div class="menu">
-<a href="index.html"><span>🛵</span>Pelanggan</a>
-<a href="app-driver.html"><span>👮</span>Driver</a>
-<a href="pusat.html"><span>👑</span>Pusat</a>
-<a class="aktif" href="zopress-sales.html"><span>🤝</span>Sales</a>
+<a href="index.html"><span><svg class="ic"><use href="#i-motor"/></svg></span>Pelanggan</a>
+<a href="app-driver.html"><span><svg class="ic"><use href="#i-motor"/></svg></span>Driver</a>
+<a href="pusat.html"><span><svg class="ic"><use href="#i-crown"/></svg></span>Pusat</a>
+<a class="aktif" href="zopress-sales.html"><span><svg class="ic"><use href="#i-handshake"/></svg></span>Sales</a>
 </div>
-<p class="versi">ZOPRESS Sales 3.7 Profesional<br>Lupa PIN • Kirim Ulang • Komisi Dibayar • GPS</p>
+<p class="versi">ZOPRESS Sales 3.8 • Lupa PIN • Kirim Ulang • Komisi • GPS</p>
 </div>
 <div id="toast"></div>
 
@@ -194,11 +210,13 @@ input[type=file]{padding:12px;font-size:13px}
 var KOMISI_PER_DATA=25000,INSENTIF_HARIAN=10000,INSENTIF_MINGGUAN=50000;
 var sb=supabase.createClient('https://cgbmeqosbbpfigboirgm.supabase.co','sb_publishable_HNTCFqm0xjAVgWwb1rELBg_eTzV7cd0');
 function $id(i){return document.getElementById(i)}
+function ikon(nama){return '<svg class="ic"><use href="#i-'+nama+'"/></svg>'}
 function ambil(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function simpan(k,v){localStorage.setItem(k,JSON.stringify(v))}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function st(s){return String(s||'').trim().toUpperCase()}
 function rp(n){return 'Rp'+Number(n||0).toLocaleString('id-ID')}
+function normalHp(hp){hp=String(hp||'').replace(/\D/g,'');if(hp.indexOf('62')===0)hp='0'+hp.slice(2);return hp}
 function acakPin(pin,hp){var h=0,s=hp+':'+pin+':ZOPRESS-SALES';for(var i=0;i<s.length;i++)h=((h<<5)-h+s.charCodeAt(i))|0;return String(h)}
 function disetujui(status){return ['AKTIF','DISETUJUI','APPROVED'].indexOf(st(status))>=0}
 var toastTimer;
@@ -213,49 +231,49 @@ async function muatWaPusat(){
 }
 function wa(hp,pesan){window.open('https://wa.me/'+String(hp).replace(/\D/g,'').replace(/^0/,'62')+'?text='+encodeURIComponent(pesan),'_blank')}
 async function lupaPin(){
- var hp=$id('hpSales').value.trim().replace(/\D/g,'');
- if(hp.length<10)return toast('Isi Nomor HP Sales dulu.','gagal');
+ var hp=normalHp($id('hpSales').value);
+ if(hp.length<10)return toast('Silakan isi nomor WhatsApp sales terlebih dahulu.','gagal');
  await muatWaPusat();
- if(!waPusat)return toast('Nomor WA Pusat belum diatur di Pengaturan Pusat.','gagal');
- wa(waPusat,'Halo Pusat ZOPRESS, saya Sales lupa PIN. Nomor HP saya: '+hp+'. Tolong reset PIN saya.');
+ if(!waPusat)return toast('Nomor WhatsApp Pusat belum diatur.','gagal');
+ wa(waPusat,'Halo Pusat ZOPRESS, saya Sales lupa PIN. Nomor WhatsApp saya: '+hp+'. Mohon reset PIN saya.');
 }
 function dataLogin(){
  var nama=$id('namaSales').value.trim();
- var hp=$id('hpSales').value.trim().replace(/\D/g,'');
+ var hp=normalHp($id('hpSales').value);
  var pin=$id('pinSales').value.trim();
  if(nama.length<3){toast('Nama sales belum lengkap.','gagal');return null}
- if(hp.length<10){toast('Nomor HP sales belum valid.','gagal');return null}
+ if(hp.length<10){toast('Nomor WhatsApp sales belum valid.','gagal');return null}
  if(!/^\d{4}$/.test(pin)){toast('PIN harus 4 digit angka.','gagal');return null}
  return {nama:nama,hp:hp,pin:pin};
 }
 async function masuk(){
  var d=dataLogin();if(!d)return;
- $id('statusSales').textContent='Mengecek status ke Pusat...';
+ $id('statusSales').textContent='Memeriksa status ke Pusat...';
  var r=await sb.from('sales_zopress').select('nama,hp,status,alasan_ditolak,pin_hash,terakhir_dibayar').eq('hp',d.hp).maybeSingle();
- if(r.error){$id('statusSales').textContent='';return toast('Gagal cek: '+r.error.message,'gagal')}
+ if(r.error){$id('statusSales').textContent='';return toast('Gagal memeriksa status: '+r.error.message,'gagal')}
  if(!r.data){
   $id('bagianDaftar').classList.remove('sembunyi');
-  $id('statusSales').textContent='Kamu belum terdaftar. Upload foto KTP, lalu daftar.';
+  $id('statusSales').textContent='Anda belum terdaftar. Silakan unggah foto KTP, kemudian daftar.';
   return;
  }
  var hash=acakPin(d.pin,d.hp);
  if(r.data.pin_hash&&String(r.data.pin_hash)!==hash){
-  $id('statusSales').textContent='❌ PIN salah. Pakai tombol Lupa PIN kalau lupa.';
+  $id('statusSales').textContent='PIN salah. Silakan gunakan tombol Lupa PIN apabila lupa.';
   return toast('PIN salah.','gagal');
  }
  if(!r.data.pin_hash){
   await sb.from('sales_zopress').update({pin_hash:hash}).eq('hp',d.hp);
  }
  if(st(r.data.status)==='MENUNGGU'){
-  $id('statusSales').textContent='⏳ Pendaftaran kamu MENUNGGU persetujuan Pusat.';
+  $id('statusSales').textContent='Pendaftaran Anda MENUNGGU persetujuan Pusat.';
   return;
  }
  if(st(r.data.status)==='DITOLAK'){
-  $id('statusSales').textContent='❌ Ditolak Pusat: '+(r.data.alasan_ditolak||'data tidak valid');
+  $id('statusSales').textContent='Ditolak Pusat: '+(r.data.alasan_ditolak||'data tidak valid');
   return;
  }
  if(st(r.data.status)==='DIBLOKIR'){
-  $id('statusSales').textContent='❌ Akun sales kamu dinonaktifkan Pusat.';
+  $id('statusSales').textContent='Akun sales Anda dinonaktifkan Pusat.';
   return;
  }
  sales={nama:r.data.nama,hp:r.data.hp,terakhir_dibayar:r.data.terakhir_dibayar||null};
@@ -264,19 +282,19 @@ async function masuk(){
 }
 async function daftarSales(){
  var d=dataLogin();if(!d)return;
- if(!foto.ktpSales)return toast('Foto KTP sales wajib.','gagal');
+ if(!foto.ktpSales)return toast('Foto KTP sales wajib diunggah.','gagal');
  var btn=$id('btnDaftar');btn.disabled=true;btn.textContent='Mengirim...';
  var r=await sb.from('sales_zopress').insert({
   nama:d.nama,hp:d.hp,foto_ktp:foto.ktpSales,status:'MENUNGGU',pin_hash:acakPin(d.pin,d.hp)
  });
- btn.disabled=false;btn.textContent='📤 Daftar Jadi Sales';
+ btn.disabled=false;btn.innerHTML=ikon('send')+'Daftar Menjadi Sales';
  if(r.error){
-  if(r.error.code==='23505')return toast('Nomor HP ini sudah terdaftar jadi sales.','gagal');
-  return toast('Gagal daftar: '+r.error.message,'gagal');
+  if(r.error.code==='23505')return toast('Nomor WhatsApp ini sudah terdaftar sebagai sales.','gagal');
+  return toast('Gagal mendaftar: '+r.error.message,'gagal');
  }
  $id('bagianDaftar').classList.add('sembunyi');
- $id('statusSales').textContent='✅ Terkirim. MENUNGGU persetujuan Pusat, cek lagi nanti.';
- toast('Pendaftaran sales terkirim ke Pusat.','sukses');
+ $id('statusSales').textContent='Pendaftaran berhasil terkirim. Status MENUNGGU persetujuan Pusat, silakan periksa kembali nanti.';
+ toast('Pendaftaran sales berhasil terkirim ke Pusat.','sukses');
 }
 function keluar(){localStorage.removeItem('zopress_sales');sales=null;tampil()}
 function bukaAturan(){$id('halLogin').classList.add('sembunyi');$id('halApp').classList.add('sembunyi');$id('halAturan').classList.remove('sembunyi');window.scrollTo(0,0)}
@@ -289,7 +307,7 @@ function gantiJenis(){
  $id('bagianMitra').classList.toggle('sembunyi',j==='driver');
  $id('fotoMitra').classList.toggle('sembunyi',j==='driver');
  $id('labelNama').textContent=j==='driver'?'Nama Driver':j==='warung'?'Nama Warung':'Nama Toko';
- $id('labelFoto2').textContent=j==='warung'?'📸 Foto Menu, wajib':'📸 Foto Barang, wajib';
+ $id('labelFoto2').textContent=j==='warung'?'Foto Menu, wajib':'Foto Barang, wajib';
 }
 function pilihFoto(input,kunci){
  var file=input.files[0];if(!file)return;
@@ -310,7 +328,7 @@ function tampil(){
  $id('halAturan').classList.add('sembunyi');
  $id('halLogin').classList.toggle('sembunyi',!!sales);
  $id('halApp').classList.toggle('sembunyi',!sales);
- if(sales){$id('salam').textContent='Halo, '+sales.nama+' 🤝';gantiJenis();muatRiwayat();muatWaPusat()}
+ if(sales){$id('salam').textContent='Selamat Datang, '+sales.nama;gantiJenis();muatRiwayat();muatWaPusat()}
 }
 async function segarkanSales(){
  if(!sales)return;
@@ -369,7 +387,7 @@ function tampilRiwayat(){
  +'Insentif harian: <b>'+rp(insentifHarian)+'</b> ('+harian+'/5 data disetujui hari ini)<br>'
  +'Insentif mingguan: <b>'+rp(insentifMingguan)+'</b> ('+mingguan+'/30 data disetujui minggu ini)<br>'
  +'Total belum dibayar: <b>'+rp(totalKomisi)+'</b><br>'
- +(batasBayar?'Terakhir dibayar Pusat: <b>'+esc(batasBayar.toLocaleString('id-ID'))+'</b>':'Belum ada catatan pembayaran dari Pusat.');
+ +(batasBayar?'Terakhir dibayar Pusat: <b>'+esc(batasBayar.toLocaleString('id-ID'))+'</b>':'Belum terdapat catatan pembayaran dari Pusat.');
  $id('barHarian').style.width=Math.min(100,harian/5*100)+'%';
  $id('teksHarian').textContent=harian+' dari 5 data disetujui hari ini';
  $id('barMingguan').style.width=Math.min(100,mingguan/30*100)+'%';
@@ -380,11 +398,11 @@ function tampilRiwayat(){
   +'<br>'+esc(x.jenis)+' • '+esc(x.hp)
   +(x.kode?'<br>Kode Driver: <b>'+esc(x.kode)+'</b>':'')
   +(x.alasan?'<br><span style="color:#D32F2F">Alasan: '+esc(x.alasan)+'</span>':'')
-  +(disetujui(x.status)?'<br>Komisi: <b style="color:#2E7D32">'+rp(KOMISI_PER_DATA)+'</b> '+(sudahDibayar?'✅ Sudah dibayar':'⏳ Belum dibayar'):'')
+  +(disetujui(x.status)?'<br>Komisi: <b style="color:#43A047">'+rp(KOMISI_PER_DATA)+'</b> '+(sudahDibayar?'Sudah dibayar':'Belum dibayar'):'')
   +'<br><span style="color:#6B7280;font-size:12px">'+(x.tanggal?esc(new Date(x.tanggal).toLocaleString('id-ID')):'')+'</span>'
-  +(st(x.status)==='DITOLAK'?'<button class="btn w" onclick="perbaiki('+i+')">✏️ Perbaiki & Kirim Ulang</button>':'')
+  +(st(x.status)==='DITOLAK'?'<button class="btn w" onclick="perbaiki('+i+')">'+ikon('edit')+'Perbaiki dan Kirim Ulang</button>':'')
   +'</div>';
- }).join(''):'<p class="desc" style="margin-top:12px">Belum ada kiriman.</p>';
+ }).join(''):'<p class="desc" style="margin-top:12px">Belum terdapat kiriman.</p>';
 }
 function perbaiki(i){
  var x=riwayatData[i];if(!x)return;
@@ -394,9 +412,9 @@ function perbaiki(i){
  if(x.sumber==='driver'&&x.layanan)$id('layanan').value=x.layanan;
  $id('nama').value=x.nama||'';
  $id('hp').value=x.hp||'';
- $id('infoKirimUlang').innerHTML='<b style="color:#D32F2F">Perbaiki data ditolak:</b> '+esc(x.alasan||'cek lagi data dan foto')+'. Upload foto baru, lalu kirim ulang.';
+ $id('infoKirimUlang').innerHTML='<b style="color:#D32F2F">Perbaiki data yang ditolak:</b> '+esc(x.alasan||'silakan periksa kembali data dan foto')+'. Silakan unggah foto baru, kemudian kirim ulang.';
  $id('boxForm').scrollIntoView({behavior:'smooth'});
- toast('Form terisi, perbaiki lalu kirim ulang.');
+ toast('Formulir telah terisi, silakan perbaiki kemudian kirim ulang.');
 }
 function ambilGps(){
  return new Promise(function(resolve){
@@ -424,32 +442,32 @@ async function cekDobelLintas(hp){
 async function kirim(){
  var jenis=$id('jenis').value;
  var nama=$id('nama').value.trim();
- var hp=$id('hp').value.trim().replace(/\D/g,'');
+ var hp=normalHp($id('hp').value);
  var plat=$id('plat').value.trim().toUpperCase();
  var alamat=$id('alamat').value.trim();
  if(nama.length<3)return toast('Nama belum lengkap.','gagal');
- if(hp.length<10)return toast('Nomor HP belum valid.','gagal');
+ if(hp.length<10)return toast('Nomor WhatsApp belum valid.','gagal');
  if(jenis==='driver'){
-  if(plat.length<3)return toast('Plat driver belum diisi.','gagal');
-  if(!foto.ktp)return toast('Foto KTP wajib.','gagal');
-  if(!foto.sim)return toast('Foto SIM wajib.','gagal');
-  if(!foto.foto)return toast('Foto driver wajib.','gagal');
+  if(plat.length<3)return toast('Nomor plat driver belum diisi.','gagal');
+  if(!foto.ktp)return toast('Foto KTP wajib diunggah.','gagal');
+  if(!foto.sim)return toast('Foto SIM wajib diunggah.','gagal');
+  if(!foto.foto)return toast('Foto driver wajib diunggah.','gagal');
  }else{
-  if($id('pemilik').value.trim().length<3)return toast('Nama pemilik wajib.','gagal');
-  if(!foto.tempat)return toast('Foto tempat wajib.','gagal');
-  if(!foto.kedua)return toast(jenis==='warung'?'Foto menu wajib.':'Foto barang wajib.','gagal');
+  if($id('pemilik').value.trim().length<3)return toast('Nama pemilik wajib diisi.','gagal');
+  if(!foto.tempat)return toast('Foto tempat wajib diunggah.','gagal');
+  if(!foto.kedua)return toast(jenis==='warung'?'Foto menu wajib diunggah.':'Foto barang wajib diunggah.','gagal');
  }
- var btn=$id('btnKirim');btn.disabled=true;btn.textContent='Cek data & GPS...';
+ var btn=$id('btnKirim');btn.disabled=true;btn.textContent='Memeriksa data dan GPS...';
  var dobel=await cekDobelLintas(hp);
  if(dobel){
-  btn.disabled=false;btn.textContent='📤 Kirim ke Pusat';
-  return toast('Nomor HP ini sudah terdaftar sebagai '+dobel+', tidak bisa dobel.','gagal');
+  btn.disabled=false;btn.innerHTML=ikon('send')+'Kirim ke Pusat';
+  return toast('Nomor WhatsApp ini sudah terdaftar sebagai '+dobel+', tidak dapat didaftarkan ganda.','gagal');
  }
  var gps=await ambilGps();
  if(!gps)toast('GPS tidak aktif, data tetap dikirim tanpa titik lokasi.','gagal');
  btn.textContent='Mengirim...';
  var hasil,kodeDriver='';
- var lokasi=gps?{lat:gps.lat,lng:gps.lng}:{};
+ var alamatGps=alamat+(gps?' | GPS: https://www.google.com/maps?q='+gps.lat+','+gps.lng:'');
  if(jenis==='driver'){
   kodeDriver='ZD'+hp.slice(-6);
   var dataDriver={
@@ -458,50 +476,48 @@ async function kirim(){
    status:'MENUNGGU',aktif:false,penalti:0,online:false,alasan_ditolak:null,
    sales_nama:sales.nama,sales_hp:sales.hp
   };
-  Object.assign(dataDriver,lokasi);
+  if(gps){dataDriver.lat=gps.lat;dataDriver.lng=gps.lng}
   hasil=hp===kirimUlangHp
    ?await sb.from('drivers').update(dataDriver).eq('hp',hp)
    :await sb.from('drivers').insert(dataDriver);
  }else if(jenis==='warung'){
   var dataWarung={
    nama_warung:nama,pemilik:$id('pemilik').value.trim(),no_wa:hp,
-   alamat:alamat,kategori:$id('kategori').value.trim(),
+   alamat:alamatGps,kategori:$id('kategori').value.trim(),
    foto_tempat:foto.tempat,foto_menu:foto.kedua,
    status:'MENUNGGU',alasan_ditolak:null,sales_nama:sales.nama,sales_hp:sales.hp
   };
-  Object.assign(dataWarung,lokasi);
   hasil=hp===kirimUlangHp
    ?await sb.from('warung_zopress').update(dataWarung).eq('no_wa',hp)
    :await sb.from('warung_zopress').insert(dataWarung);
  }else{
   var dataToko={
    nama_toko:nama,pemilik:$id('pemilik').value.trim(),no_wa:hp,
-   alamat:alamat,kategori:$id('kategori').value.trim(),
+   alamat:alamatGps,kategori:$id('kategori').value.trim(),
    foto_tempat:foto.tempat,foto_barang:foto.kedua,
    status:'MENUNGGU',alasan_ditolak:null,sales_nama:sales.nama,sales_hp:sales.hp
   };
-  Object.assign(dataToko,lokasi);
   hasil=hp===kirimUlangHp
    ?await sb.from('toko_zopress').update(dataToko).eq('no_wa',hp)
    :await sb.from('toko_zopress').insert(dataToko);
  }
- btn.disabled=false;btn.textContent='📤 Kirim ke Pusat';
+ btn.disabled=false;btn.innerHTML=ikon('send')+'Kirim ke Pusat';
  if(hasil.error){
-  if(hasil.error.code==='23505')return toast('Nomor HP ini sudah terdaftar, tidak bisa dobel.','gagal');
-  return toast('Gagal kirim: '+hasil.error.message,'gagal');
+  if(hasil.error.code==='23505')return toast('Nomor WhatsApp ini sudah terdaftar, tidak dapat didaftarkan ganda.','gagal');
+  return toast('Gagal mengirim: '+hasil.error.message,'gagal');
  }
  kirimUlangHp='';
  $id('infoKirimUlang').textContent='';
- $id('hasilKirim').innerHTML='<div class="item" style="border-color:#43A047;font-weight:700">Terkirim ke Pusat, status MENUNGGU.'
- +(gps?'<br>📍 GPS lokasi tercatat.':'<br>GPS tidak tercatat.')
- +(kodeDriver?'<br>Kode Driver: '+kodeDriver+'<br>Kasih kode ini ke driver, login setelah Pusat mengaktifkan.':'')
+ $id('hasilKirim').innerHTML='<div class="item" style="border-color:#43A047;font-weight:700">Data berhasil terkirim ke Pusat, status MENUNGGU.'
+ +(gps?'<br>Titik GPS lokasi tercatat.':'<br>Titik GPS tidak tercatat.')
+ +(kodeDriver?'<br>Kode Driver: '+kodeDriver+'<br>Silakan sampaikan kode ini kepada driver, driver dapat masuk setelah Pusat mengaktifkan akun.':'')
  +'</div>';
  ['nama','hp','plat','pemilik','kategori','alamat'].forEach(function(i){$id(i).value=''});
  ['fileKtp','fileSim','fileFoto','fileTempat','fileKedua'].forEach(function(i){$id(i).value=''});
  ['prevKtp','prevSim','prevFoto','prevTempat','prevKedua'].forEach(function(i){$id(i).style.display='none'});
  foto.ktp='';foto.sim='';foto.foto='';foto.tempat='';foto.kedua='';
  muatRiwayat();
- toast('Terkirim ke Pusat, menunggu persetujuan.','sukses');
+ toast('Data berhasil terkirim ke Pusat, menunggu persetujuan.','sukses');
 }
 tampil();muatWaPusat();
 </script>
