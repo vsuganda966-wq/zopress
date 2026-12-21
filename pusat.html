@@ -90,6 +90,7 @@ input:focus,select:focus{border-color:#663BB6;background:#fff}
 <symbol id="i-crown" viewBox="0 0 24 24"><path d="m3 18-1-9 5 4 5-7 5 7 5-4-1 9Z"/><path d="M3 21h18"/></symbol>
 <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m8 12 4 4a2 2 0 0 0 3 0l1-1M3 8l5-3 4 3 4-3 5 3-3 5-2-1M3 8l4 7a2 2 0 0 0 3 0"/></symbol>
 <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
 </svg>
 <div class="top"><button class="burger" onclick="bukaMenu()"><svg class="ic"><use href="#i-menu"/></svg></button><div class="logo"><img src="logo.png" alt="ZOPRESS"></div><div><h1 id="judulAtas">PUSAT <span>ZOPRESS</span></h1><p id="subAtas">CEPAT • AMAN • TERPERCAYA</p></div></div>
 <div class="overlay" id="overlay" onclick="tutupMenu()"></div>
@@ -116,7 +117,8 @@ input:focus,select:focus{border-color:#663BB6;background:#fff}
 <div id="halLogin" class="box"><h2 class="judul">PUSAT ZOPRESS</h2><p class="desc">Owner, Admin 1, dan Admin 2 masuk menggunakan PIN masing-masing.</p><label class="lbl">PIN 4 Digit</label><input id="pinOwner" type="password" placeholder="••••" inputmode="numeric" maxlength="4" onkeydown="if(event.key==='Enter')login()"><button class="btn g" onclick="login()">Masuk</button><p class="desc" style="margin-top:12px;text-align:center">PIN salah 3 kali, akses terkunci selama 1 menit.</p></div>
 <div id="halApp" class="sembunyi"><div class="box"><h2 class="judul" id="judulHal">Monitoring</h2><p class="desc" id="descHal"></p><input id="cari" placeholder="Cari nama atau nomor WhatsApp" oninput="render(true)"></div><div id="isi"></div><button class="btn w" onclick="muatSemua(true)"><svg class="ic"><use href="#i-refresh"/></svg>Perbarui Data</button></div>
 <div class="menu"><a href="index.html"><span><svg class="ic"><use href="#i-motor"/></svg></span>Pelanggan</a><a href="app-driver.html"><span><svg class="ic"><use href="#i-motor"/></svg></span>Driver</a><a class="aktif" href="pusat.html"><span><svg class="ic"><use href="#i-crown"/></svg></span><span id="menuBawahPeran">Pusat</span></a><a href="zopress-sales.html"><span><svg class="ic"><use href="#i-handshake"/></svg></span>Sales</a></div>
-<p class="versi" id="versi">PUSAT ZOPRESS 6.5</p></div>
+<p class="versi" id="versi">PUSAT ZOPRESS 6.6</p></div>
+<input type="file" id="fileFotoDriver" accept="image/*" class="sembunyi" onchange="prosesFotoDriver(this)">
 <div id="toast"></div>
 <script>
 function $id(i){return document.getElementById(i)}
@@ -131,9 +133,9 @@ var MENU_PERAN={
  ADMIN2:['monitoring','dashboard','keuangan','tarif','promo','aktivitas']
 };
 var LABEL_PERAN={
- OWNER:{judul:'OWNER <span>- PUSAT</span>',sub:'SUPER ADMIN • CEPAT • AMAN • TERPERCAYA',brand:'ZOPRESS • SUPER ADMIN',bawah:'Owner',versi:'OWNER - PUSAT 6.5 • Super Admin'},
- ADMIN1:{judul:'ADMIN 1 <span>- OPERASIONAL</span>',sub:'OPERASIONAL • CEPAT • AMAN • TERPERCAYA',brand:'ZOPRESS • ADMIN 1 OPERASIONAL',bawah:'Admin 1',versi:'ADMIN 1 OPERASIONAL 6.5'},
- ADMIN2:{judul:'ADMIN 2 <span>- KEUANGAN</span>',sub:'KEUANGAN • CEPAT • AMAN • TERPERCAYA',brand:'ZOPRESS • ADMIN 2 KEUANGAN',bawah:'Admin 2',versi:'ADMIN 2 KEUANGAN 6.5'}
+ OWNER:{judul:'OWNER <span>- PUSAT</span>',sub:'SUPER ADMIN • CEPAT • AMAN • TERPERCAYA',brand:'ZOPRESS • SUPER ADMIN',bawah:'Owner',versi:'OWNER - PUSAT 6.6 • Super Admin'},
+ ADMIN1:{judul:'ADMIN 1 <span>- OPERASIONAL</span>',sub:'OPERASIONAL • CEPAT • AMAN • TERPERCAYA',brand:'ZOPRESS • ADMIN 1 OPERASIONAL',bawah:'Admin 1',versi:'ADMIN 1 OPERASIONAL 6.6'},
+ ADMIN2:{judul:'ADMIN 2 <span>- KEUANGAN</span>',sub:'KEUANGAN • CEPAT • AMAN • TERPERCAYA',brand:'ZOPRESS • ADMIN 2 KEUANGAN',bawah:'Admin 2',versi:'ADMIN 2 KEUANGAN 6.6'}
 };
 function bolehBuka(nama){return !!peran&&MENU_PERAN[peran].indexOf(nama)>=0}
 function terapkanPeran(){
@@ -144,7 +146,7 @@ function terapkanPeran(){
   $id('brandJudul').innerHTML='PUSAT <span>ZOPRESS</span>';
   $id('brandSub').textContent='ZOPRESS';
   $id('menuBawahPeran').textContent='Pusat';
-  $id('versi').textContent='PUSAT ZOPRESS 6.5';
+  $id('versi').textContent='PUSAT ZOPRESS 6.6';
   document.title='PUSAT ZOPRESS';
   return;
  }
@@ -213,7 +215,8 @@ async function ambilTabel(nama){
   if(r.error){
    r=await sb.from(nama).select('*').limit(1000);
    if(r.error)throw new Error(nama+': '+r.error.message);
-   return{data:(r.data||[]).slice().sort(function(a,b){return new Date(b.created_at||0)-new Date(a.created_at||0)}),error:''};
+   var data=(r.data||[]).slice().sort(function(a,b){return new Date(b.created_at||0)-new Date(a.created_at||0)});
+   return{data:data,error:''};
   }
   return{data:r.data||[],error:''};
  }catch(e){
@@ -262,7 +265,7 @@ async function catat(teks){
 }
 function bunyi(){if(navigator.vibrate)navigator.vibrate([300,100,300]);if(!bunyiAktif||!audioCtx)return;[0,.35,.7].forEach(function(j){var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=880;o.connect(g);g.connect(audioCtx.destination);g.gain.value=.25;o.start(audioCtx.currentTime+j);o.stop(audioCtx.currentTime+j+.25)})}
 function aktifkanBunyi(){bunyiAktif=true;try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume()}catch(e){}bunyi();toast('Bunyi pesanan baru aktif','sukses');render(true)}
-var INFO={monitoring:['Monitoring','Pantau pesanan, driver, dan pendapatan.'],dashboard:['Dashboard','Ringkasan dan laporan sesuai tugas.'],verifikasi:['Verifikasi','Setujui atau tolak data baru.'],order:['Order / Dispatch','Seluruh pesanan, penugasan driver manual, dan blokir pelanggan.'],komplain:['Komplain dan Rating','Rating dan komplain pelanggan.'],tim:['Akun Tim','Owner, Admin 1, dan Admin 2.'],merchant:['Merchant','Warung dan toko, termasuk perubahan data.'],driver:['Driver','Seluruh driver, termasuk perubahan data.'],tarif:['Tarif dan Komisi','Tarif dasar, tarif per layanan, dan pembagian hasil.'],keuangan:['Keuangan','Setoran driver dan komisi sales.'],promo:['Promo','Promo dan voucher pelanggan.'],pengaturan:['Pengaturan','WhatsApp, rekening, QRIS, NIB, area layanan, dan pelanggan diblokir. Khusus Owner.'],aktivitas:['Aktivitas','Catatan tindakan Owner dan Admin.']};
+var INFO={monitoring:['Monitoring','Pantau pesanan, driver, dan pendapatan.'],dashboard:['Dashboard','Ringkasan dan laporan sesuai tugas.'],verifikasi:['Verifikasi','Setujui atau tolak data baru.'],order:['Order / Dispatch','Seluruh pesanan, penugasan driver manual, dan blokir pelanggan.'],komplain:['Komplain dan Rating','Rating dan komplain pelanggan.'],tim:['Akun Tim','Owner, Admin 1, dan Admin 2.'],merchant:['Merchant','Warung dan toko, termasuk perubahan data.'],driver:['Driver','Seluruh driver, termasuk perubahan data dan foto dokumen.'],tarif:['Tarif dan Komisi','Tarif dasar, tarif per layanan, dan pembagian hasil.'],keuangan:['Keuangan','Setoran driver dan komisi sales.'],promo:['Promo','Promo dan voucher pelanggan.'],pengaturan:['Pengaturan','WhatsApp, rekening, QRIS, NIB, area layanan, dan pelanggan diblokir. Khusus Owner.'],aktivitas:['Aktivitas','Catatan tindakan Owner dan Admin.']};
 function buka(nama){
  if(!bolehBuka(nama))return toast('Menu itu bukan tugas '+namaPeran(),'gagal');
  hal=nama;tutupMenu();terapkanPeran();render(true);window.scrollTo(0,0);
@@ -406,11 +409,64 @@ async function batalkanOrder(id){
   toast('Pesanan berhasil dibatalkan','sukses');muatSemua();
  }catch(e){toast(e.message||'Gagal membatalkan pesanan','gagal')}
 }
-function dokumenLengkap(d){return !!(d.foto&&d.foto_ktp&&d.foto_sim)}
+var DOKUMEN_DRIVER=[
+ {kolom:'foto',label:'Foto Driver'},
+ {kolom:'foto_ktp',label:'Foto KTP'},
+ {kolom:'foto_sim',label:'Foto SIM'}
+];
+function dokumenKurang(d){
+ return DOKUMEN_DRIVER.filter(function(x){return !d[x.kolom]});
+}
+function tombolFotoDriver(d){
+ if(!bisaVerifikasi())return '';
+ return DOKUMEN_DRIVER.map(function(x){
+  var ada=!!d[x.kolom];
+  return '<button class="btn '+(ada?'w':'k')+'" onclick="pilihFotoDriver(\''+kutip(d.hp)+'\',\''+x.kolom+'\',\''+x.label+'\')">'+ikon('camera')+(ada?'Ganti ':'Tambah ')+x.label+'</button>';
+ }).join('');
+}
+var fotoDriverTujuan=null;
+function pilihFotoDriver(hp,kolom,label){
+ if(!bisaVerifikasi())return toast('Upload foto driver tugas Admin 1 / Owner','gagal');
+ fotoDriverTujuan={hp:hp,kolom:kolom,label:label};
+ var input=$id('fileFotoDriver');
+ input.value='';
+ input.click();
+}
+function prosesFotoDriver(input){
+ var file=input.files&&input.files[0];
+ if(!file||!fotoDriverTujuan)return;
+ if(file.type.indexOf('image/')!==0)return toast('File harus berupa gambar','gagal');
+ var tujuan=fotoDriverTujuan;
+ toast('Memproses '+tujuan.label+'...');
+ var pembaca=new FileReader();
+ pembaca.onload=function(){
+  var img=new Image();
+  img.onload=function(){
+   var maks=900;
+   var skala=Math.min(1,maks/Math.max(img.width,img.height));
+   var canvas=document.createElement('canvas');
+   canvas.width=Math.max(1,Math.round(img.width*skala));
+   canvas.height=Math.max(1,Math.round(img.height*skala));
+   var ctx=canvas.getContext('2d');
+   ctx.drawImage(img,0,0,canvas.width,canvas.height);
+   var hasil=canvas.toDataURL('image/jpeg',0.72);
+   var isi={};isi[tujuan.kolom]=hasil;
+   ubahBaris('drivers',isi,'hp',tujuan.hp,tujuan.label+' berhasil disimpan','mengupload '+tujuan.label.toLowerCase()+' driver '+tujuan.hp);
+  };
+  img.onerror=function(){toast('Foto tidak dapat dibaca','gagal')};
+  img.src=pembaca.result;
+ };
+ pembaca.onerror=function(){toast('Foto tidak dapat dibaca','gagal')};
+ pembaca.readAsDataURL(file);
+}
 function kartuDriver(d){
  var menunggu=st(d.status)==='MENUNGGU';
- var h='<div class="item"><b>'+esc(d.nama)+'</b> '+tag(d.status)+'<br>'+esc(d.hp)+' • '+esc(d.layanan||'ZoRide')+' • '+esc(d.plat||'-')+(d.online?' • <b style="color:#43A047">● ONLINE</b>':' • Offline')+(d.kode?'<br>Kode: <b>'+esc(d.kode)+'</b>':'')+(d.sales_nama?'<br>Sales: '+esc(d.sales_nama):'')+'<br>Penalti: <b style="color:#D32F2F">'+Number(d.penalti||0)+'</b> poin'+(dokumenLengkap(d)?'':'<br><span style="color:#D32F2F;font-weight:800">Dokumen tidak lengkap</span>')+(d.alasan_ditolak?'<br><span style="color:#D32F2F">'+esc(d.alasan_ditolak)+'</span>':'')+foto(d)+'<button class="btn w" onclick="waHp(\''+kutip(d.hp)+'\')">'+ikon('chat')+'Hubungi Driver</button>';
- if(bisaVerifikasi())h+='<button class="btn w" onclick="editDriver(\''+kutip(d.hp)+'\')">'+ikon('edit')+'Ubah Data Driver</button>';
+ var kurang=dokumenKurang(d);
+ var statusDokumen=kurang.length
+  ?'<br><span style="color:#D32F2F;font-weight:800">Belum ada: '+kurang.map(function(x){return x.label}).join(', ')+'</span>'
+  :'<br><span style="color:#43A047;font-weight:800">Dokumen lengkap</span>';
+ var h='<div class="item"><b>'+esc(d.nama)+'</b> '+tag(d.status)+'<br>'+esc(d.hp)+' • '+esc(d.layanan||'ZoRide')+' • '+esc(d.plat||'-')+(d.online?' • <b style="color:#43A047">● ONLINE</b>':' • Offline')+(d.kode?'<br>Kode: <b>'+esc(d.kode)+'</b>':'')+(d.sales_nama?'<br>Sales: '+esc(d.sales_nama):'')+'<br>Penalti: <b style="color:#D32F2F">'+Number(d.penalti||0)+'</b> poin'+statusDokumen+(d.alasan_ditolak?'<br><span style="color:#D32F2F">'+esc(d.alasan_ditolak)+'</span>':'')+foto(d)+'<button class="btn w" onclick="waHp(\''+kutip(d.hp)+'\')">'+ikon('chat')+'Hubungi Driver</button>';
+ if(bisaVerifikasi())h+=tombolFotoDriver(d)+'<button class="btn w" onclick="editDriver(\''+kutip(d.hp)+'\')">'+ikon('edit')+'Ubah Data Driver</button>';
  if(!bisaVerifikasi())h+='<p class="desc" style="margin-top:10px">Tugas Admin 1 / Owner.</p>';
  else if(menunggu)h+='<div class="duo"><button class="btn r" onclick="tolak(\'drivers\',\''+kutip(d.hp)+'\',\'hp\')">Tolak</button><button class="btn g" onclick="ubahDriver(\''+kutip(d.hp)+'\',\'AKTIF\')">Setujui</button></div>';
  else if(disetujui(d.status))h+='<div class="duo"><button class="btn k" onclick="penalti(\''+kutip(d.hp)+'\')">'+ikon('alert')+'Penalti +1</button><button class="btn w" onclick="resetPenalti(\''+kutip(d.hp)+'\')">Reset Penalti</button></div><div class="duo"><button class="btn k" onclick="ubahDriver(\''+kutip(d.hp)+'\',\'SUSPEND\')">Suspend</button>'+(peran==='OWNER'?'<button class="btn r" onclick="ubahDriver(\''+kutip(d.hp)+'\',\'DIBLOKIR\')">Blokir</button>':'')+'</div>';
@@ -515,7 +571,7 @@ function render(paksa){
  else if(hal==='verifikasi'){var d=drivers.filter(function(x){return st(x.status)==='MENUNGGU'}).filter(cocok),w=warung.filter(function(x){return st(x.status)==='MENUNGGU'}).filter(cocok),t=toko.filter(function(x){return st(x.status)==='MENUNGGU'}).filter(cocok),s=salesList.filter(function(x){return st(x.status)==='MENUNGGU'}).filter(cocok);h+='<div class="box"><b>Driver Menunggu ('+d.length+')</b>'+(d.length?d.map(kartuDriver).join(''):'<p class="desc" style="margin-top:10px">Tidak terdapat data.</p>')+'</div><div class="box"><b>Merchant Menunggu ('+(w.length+t.length)+')</b>'+w.map(function(x){return kartuMerchant(x,'warung_zopress',x.nama_warung)}).join('')+t.map(function(x){return kartuMerchant(x,'toko_zopress',x.nama_toko)}).join('')+((w.length+t.length)?'':'<p class="desc" style="margin-top:10px">Tidak terdapat data.</p>')+'</div><div class="box"><b>Sales Menunggu ('+s.length+')</b>'+(s.length?s.map(kartuSales).join(''):'<p class="desc" style="margin-top:10px">Tidak terdapat data.</p>')+'</div>'}
  else if(hal==='order'){var lo=orders.filter(cocok);h+='<div class="box"><b>Seluruh Pesanan ('+lo.length+')</b>'+(lo.length?lo.slice(0,30).map(kartuOrder).join(''):'<p class="desc" style="margin-top:10px">Belum terdapat pesanan.</p>')+'</div>'}
  else if(hal==='komplain'){var lk=orders.filter(function(o){return o.rating||o.komplain}).filter(cocok);h+='<div class="box"><b>Rating dan Komplain ('+lk.length+')</b>'+(lk.length?lk.map(kartuOrder).join(''):'<p class="desc" style="margin-top:10px">Belum terdapat rating atau komplain.</p>')+'</div>'}
- else if(hal==='tim')h+='<div class="box"><div class="item"><b>OWNER</b><br>Seluruh akses, tarif, promo, pengaturan, blokir permanen, dan membuka blokir.</div><div class="item"><b>Admin 1 Operasional</b><br>Pesanan, verifikasi, penalti, suspend, blokir pelanggan, reset PIN sales, dan perubahan data. Tanpa akses keuangan.</div><div class="item"><b>Admin 2 Keuangan</b><br>Setoran driver, komisi sales, dan laporan keuangan. Tarif dan promo hanya lihat. Tanpa verifikasi.</div></div>';
+ else if(hal==='tim')h+='<div class="box"><div class="item"><b>OWNER</b><br>Seluruh akses, tarif, promo, pengaturan, blokir permanen, dan membuka blokir.</div><div class="item"><b>Admin 1 Operasional</b><br>Pesanan, verifikasi, penalti, suspend, blokir pelanggan, reset PIN sales, upload foto dokumen driver, dan perubahan data. Tanpa akses keuangan.</div><div class="item"><b>Admin 2 Keuangan</b><br>Setoran driver, komisi sales, dan laporan keuangan. Tarif dan promo hanya lihat. Tanpa verifikasi.</div></div>';
  else if(hal==='merchant'){var lw=warung.filter(cocok),lt=toko.filter(cocok);h+='<div class="box"><b>Warung ('+lw.length+')</b>'+(lw.length?lw.map(function(x){return kartuMerchant(x,'warung_zopress',x.nama_warung)}).join(''):'<p class="desc" style="margin-top:10px">Belum terdapat warung.</p>')+'</div><div class="box"><b>Toko ('+lt.length+')</b>'+(lt.length?lt.map(function(x){return kartuMerchant(x,'toko_zopress',x.nama_toko)}).join(''):'<p class="desc" style="margin-top:10px">Belum terdapat toko.</p>')+'</div>'}
  else if(hal==='driver'){var ld=drivers.filter(cocok);h+='<div class="box"><b>Seluruh Driver ('+ld.length+')</b>'+(ld.length?ld.map(kartuDriver).join(''):'<p class="desc" style="margin-top:10px">Belum terdapat driver.</p>')+'</div>'}
  else if(hal==='tarif'){h+='<div class="box"><div class="item"><b>Tarif Dasar</b><br>'+rp(tarifDasar)+'</div><div class="item"><b>Tarif ZoRide per KM</b><br>'+rp(pengaturan.tarif_zoride||2000)+'</div><div class="item"><b>Tarif ZoCar per KM</b><br>'+rp(pengaturan.tarif_zocar||4000)+'</div><div class="item"><b>Tarif ZoSend per KM</b><br>'+rp(pengaturan.tarif_zosend||2000)+'</div><div class="item"><b>Tarif ZoFood per KM</b><br>'+rp(pengaturan.tarif_zofood||2000)+'</div><div class="item"><b>Tarif ZoJastip per KM</b><br>'+rp(pengaturan.tarif_zojastip||2500)+'</div><div class="item"><b>Pembagian Hasil</b><br>Driver 85% • Owner 15%</div><div class="item"><b>Komisi Merchant</b><br>0% / 3% / 5%</div><div class="item"><b>Komisi Sales</b><br>Rp25.000 per data yang disetujui + insentif harian Rp10.000 + insentif mingguan Rp50.000</div>'+(peran==='OWNER'?'<label class="lbl">Tarif Dasar (Rp)</label><input id="tarifDasar" inputmode="numeric" value="'+esc(tarifDasar)+'"><label class="lbl">Tarif ZoRide per KM (Rp)</label><input id="tarif_zoride" inputmode="numeric" value="'+esc(pengaturan.tarif_zoride||2000)+'"><label class="lbl">Tarif ZoCar per KM (Rp)</label><input id="tarif_zocar" inputmode="numeric" value="'+esc(pengaturan.tarif_zocar||4000)+'"><label class="lbl">Tarif ZoSend per KM (Rp)</label><input id="tarif_zosend" inputmode="numeric" value="'+esc(pengaturan.tarif_zosend||2000)+'"><label class="lbl">Tarif ZoFood per KM (Rp)</label><input id="tarif_zofood" inputmode="numeric" value="'+esc(pengaturan.tarif_zofood||2000)+'"><label class="lbl">Tarif ZoJastip per KM (Rp)</label><input id="tarif_zojastip" inputmode="numeric" value="'+esc(pengaturan.tarif_zojastip||2500)+'"><button class="btn g" id="btnSimpanTarif" onclick="simpanTarif()">Simpan Tarif</button>':'<p class="desc" style="margin-top:10px">Lihat saja. Perubahan tarif khusus Owner.</p>')+'</div>'}
