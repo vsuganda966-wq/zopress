@@ -202,7 +202,7 @@ input[type=file]{padding:12px;font-size:13px}
 <a href="pusat.html"><span><svg class="ic"><use href="#i-crown"/></svg></span>Pusat</a>
 <a class="aktif" href="zopress-sales.html"><span><svg class="ic"><use href="#i-handshake"/></svg></span>Sales</a>
 </div>
-<p class="versi">ZOPRESS Sales 3.9 • Komisi Akurat • Anti Dobel • GPS Wajib</p>
+<p class="versi">ZOPRESS Sales 4.0 • Komisi Akurat • Anti Dobel • GPS Wajib</p>
 </div>
 <div id="toast"></div>
 
@@ -218,6 +218,7 @@ function st(s){return String(s||'').trim().toUpperCase()}
 function rp(n){return 'Rp'+Number(n||0).toLocaleString('id-ID')}
 function normalHp(hp){hp=String(hp||'').replace(/\D/g,'');if(hp.indexOf('62')===0)hp='0'+hp.slice(2);return hp}
 function hpValid(hp){return /^08\d{8,11}$/.test(hp)}
+function namaSama(a,b){return String(a||'').trim().toLowerCase().replace(/\s+/g,' ')===String(b||'').trim().toLowerCase().replace(/\s+/g,' ')}
 function acakPinLama(pin,hp){var h=0,s=hp+':'+pin+':ZOPRESS-SALES';for(var i=0;i<s.length;i++)h=((h<<5)-h+s.charCodeAt(i))|0;return String(h)}
 async function hashPin(pin,hp){
  try{
@@ -267,15 +268,22 @@ async function masuk(){
    $id('statusSales').textContent='Anda belum terdaftar. Silakan unggah foto KTP, kemudian daftar.';
    return;
   }
-  var hashBaru=await hashPin(d.pin,d.hp);
+  if(!namaSama(d.nama,r.data.nama)){
+   $id('statusSales').textContent='Nama tidak sama dengan data Pusat. Tulis nama persis seperti saat mendaftar.';
+   return toast('Nama tidak cocok.','gagal');
+  }
   var tersimpan=String(r.data.pin_hash||'');
-  if(tersimpan&&tersimpan!==hashBaru&&tersimpan!==acakPinLama(d.pin,d.hp)){
+  if(!tersimpan){
+   $id('statusSales').textContent='Akun Anda belum memiliki PIN. Demi keamanan, PIN tidak dapat dibuat sendiri. Silakan hubungi Pusat untuk reset PIN.';
+   return toast('PIN belum diatur Pusat.','gagal');
+  }
+  var hashBaru=await hashPin(d.pin,d.hp);
+  if(tersimpan!==hashBaru&&tersimpan!==acakPinLama(d.pin,d.hp)){
    $id('statusSales').textContent='PIN salah. Silakan gunakan tombol Lupa PIN apabila lupa.';
    return toast('PIN salah.','gagal');
   }
   if(tersimpan!==hashBaru){
-   var up=await sb.from('sales_zopress').update({pin_hash:hashBaru}).eq('hp',d.hp).select('hp');
-   if(up.error)throw up.error;
+   try{await sb.from('sales_zopress').update({pin_hash:hashBaru}).eq('hp',d.hp)}catch(e){}
   }
   var status=st(r.data.status);
   if(status==='MENUNGGU'){$id('statusSales').textContent='Pendaftaran Anda MENUNGGU persetujuan Pusat.';return}
@@ -319,7 +327,12 @@ function bersihkanForm(){
  kirimUlangHp='';kirimUlangSumber='';
  $id('infoKirimUlang').textContent='';$id('hasilKirim').innerHTML='';
 }
-function keluar(){localStorage.removeItem('zopress_sales');sales=null;bersihkanForm();tampil()}
+function keluar(){
+ localStorage.removeItem('zopress_sales');sales=null;bersihkanForm();
+ $id('namaSales').value='';$id('hpSales').value='';$id('statusSales').textContent='';
+ $id('bagianDaftar').classList.add('sembunyi');
+ tampil();
+}
 function bukaAturan(){$id('halLogin').classList.add('sembunyi');$id('halApp').classList.add('sembunyi');$id('halAturan').classList.remove('sembunyi');window.scrollTo(0,0)}
 function tutupAturan(){$id('halAturan').classList.add('sembunyi');tampil()}
 function gantiJenis(){
@@ -332,28 +345,31 @@ function gantiJenis(){
  $id('labelNama').textContent=j==='driver'?'Nama Driver':j==='warung'?'Nama Warung':'Nama Toko';
  $id('labelFoto2').textContent=j==='warung'?'Foto Menu, wajib':'Foto Barang, wajib';
 }
-function pilihFoto(input,kunci){
+async function pilihFoto(input,kunci){
  var file=input.files[0];if(!file)return;
- var url=URL.createObjectURL(file);
- var img=new Image();
- img.onload=function(){
-  try{
-   var skala=Math.min(1,900/Math.max(img.width,img.height));
-   var c=document.createElement('canvas');
-   c.width=Math.max(1,Math.round(img.width*skala));c.height=Math.max(1,Math.round(img.height*skala));
-   c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-   foto[kunci]=c.toDataURL('image/jpeg',0.7);
-   var prev=$id('prev'+kunci.charAt(0).toUpperCase()+kunci.slice(1));
-   prev.src=foto[kunci];prev.style.display='block';
-   toast('Foto siap.','sukses');
-  }catch(e){toast('Foto gagal diproses, silakan foto ulang.','gagal')}
-  URL.revokeObjectURL(url);input.value='';
- };
- img.onerror=function(){
-  URL.revokeObjectURL(url);input.value='';
+ try{
+  var sumber;
+  if(window.createImageBitmap){
+   try{sumber=await createImageBitmap(file,{imageOrientation:'from-image'})}
+   catch(e){sumber=await createImageBitmap(file)}
+  }else{
+   sumber=await new Promise(function(resolve,reject){
+    var url=URL.createObjectURL(file);var img=new Image();
+    img.onload=function(){resolve(img)};img.onerror=reject;img.src=url;
+   });
+  }
+  var skala=Math.min(1,900/Math.max(sumber.width,sumber.height));
+  var c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(sumber.width*skala));c.height=Math.max(1,Math.round(sumber.height*skala));
+  c.getContext('2d').drawImage(sumber,0,0,c.width,c.height);
+  foto[kunci]=c.toDataURL('image/jpeg',0.7);
+  var prev=$id('prev'+kunci.charAt(0).toUpperCase()+kunci.slice(1));
+  prev.src=foto[kunci];prev.style.display='block';
+  toast('Foto siap.','sukses');
+ }catch(e){
   toast('Format foto tidak didukung (misal HEIC). Ubah pengaturan kamera ke JPG / Paling Kompatibel, lalu foto ulang.','gagal');
- };
- img.src=url;
+ }
+ input.value='';
 }
 function tampil(){
  $id('halAturan').classList.add('sembunyi');
@@ -377,11 +393,8 @@ async function segarkanSales(){
  $id('salam').textContent='Selamat Datang, '+sales.nama;
  return true;
 }
-async function ambilTabel(tabel,kolom,kolomHp){
- var r=await sb.from(tabel).select(kolom+',disetujui_pada').eq('sales_hp',sales.hp).order('created_at',{ascending:false}).limit(1000);
- if(r.error){
-  r=await sb.from(tabel).select(kolom).eq('sales_hp',sales.hp).order('created_at',{ascending:false}).limit(1000);
- }
+async function ambilTabel(tabel,kolom){
+ var r=await sb.from(tabel).select(kolom+',disetujui_pada').eq('sales_hp',sales.hp).order('created_at',{ascending:false}).limit(5000);
  if(r.error)throw new Error(tabel+': '+r.error.message);
  return r.data||[];
 }
@@ -397,13 +410,13 @@ async function muatRiwayat(){
   ]);
   riwayatData=[];
   hasil[0].forEach(function(x){
-   riwayatData.push({sumber:'driver',jenis:'Driver '+(x.layanan||''),layanan:x.layanan||'ZoRide',nama:x.nama,hp:x.hp,kode:x.kode||'',status:x.status||'MENUNGGU',alasan:x.alasan_ditolak||'',tanggal:x.created_at,tanggalSetuju:x.disetujui_pada||x.created_at});
+   riwayatData.push({sumber:'driver',jenis:'Driver '+(x.layanan||''),layanan:x.layanan||'ZoRide',nama:x.nama,hp:x.hp,kode:x.kode||'',status:x.status||'MENUNGGU',alasan:x.alasan_ditolak||'',tanggal:x.created_at,tanggalSetuju:x.disetujui_pada||null});
   });
   hasil[1].forEach(function(x){
-   riwayatData.push({sumber:'warung',jenis:'Warung ZoFood',nama:x.nama_warung,hp:x.no_wa,kode:'',status:x.status||'MENUNGGU',alasan:x.alasan_ditolak||'',tanggal:x.created_at,tanggalSetuju:x.disetujui_pada||x.created_at});
+   riwayatData.push({sumber:'warung',jenis:'Warung ZoFood',nama:x.nama_warung,hp:x.no_wa,kode:'',status:x.status||'MENUNGGU',alasan:x.alasan_ditolak||'',tanggal:x.created_at,tanggalSetuju:x.disetujui_pada||null});
   });
   hasil[2].forEach(function(x){
-   riwayatData.push({sumber:'toko',jenis:'Toko ZoJastip',nama:x.nama_toko,hp:x.no_wa,kode:'',status:x.status||'MENUNGGU',alasan:x.alasan_ditolak||'',tanggal:x.created_at,tanggalSetuju:x.disetujui_pada||x.created_at});
+   riwayatData.push({sumber:'toko',jenis:'Toko ZoJastip',nama:x.nama_toko,hp:x.no_wa,kode:'',status:x.status||'MENUNGGU',alasan:x.alasan_ditolak||'',tanggal:x.created_at,tanggalSetuju:x.disetujui_pada||null});
   });
   riwayatData.sort(function(a,b){return new Date(b.tanggal||0)-new Date(a.tanggal||0)});
   tampilRiwayat();
@@ -426,6 +439,17 @@ function awalMinggu(d){
  x.setDate(x.getDate()-hari);
  return x;
 }
+function hitungInsentif(belumDibayar,ambilAwal,target,nilai){
+ var kelompok={};
+ belumDibayar.forEach(function(x){
+  if(!x.tanggalSetuju)return;
+  var kunci=ambilAwal(x.tanggalSetuju).getTime();
+  kelompok[kunci]=(kelompok[kunci]||0)+1;
+ });
+ var kali=0;
+ Object.keys(kelompok).forEach(function(k){if(kelompok[k]>=target)kali++});
+ return {kali:kali,total:kali*nilai};
+}
 function tampilRiwayat(){
  var list=riwayatData;
  var setuju=list.filter(function(x){return disetujui(x.status)});
@@ -437,16 +461,16 @@ function tampilRiwayat(){
  var harian=setuju.filter(function(x){return x.tanggalSetuju&&awalHari(x.tanggalSetuju).getTime()===hariIni.getTime()}).length;
  var mingguan=setuju.filter(function(x){var t=x.tanggalSetuju?new Date(x.tanggalSetuju):null;return t&&t>=senin&&t<mingguDepan}).length;
  var komisiData=belumDibayar.length*KOMISI_PER_DATA;
- var insentifHarian=(harian>=5&&(!batasBayar||batasBayar<hariIni))?INSENTIF_HARIAN:0;
- var insentifMingguan=(mingguan>=30&&(!batasBayar||batasBayar<senin))?INSENTIF_MINGGUAN:0;
- var totalKomisi=komisiData+insentifHarian+insentifMingguan;
+ var insH=hitungInsentif(belumDibayar,awalHari,5,INSENTIF_HARIAN);
+ var insM=hitungInsentif(belumDibayar,awalMinggu,30,INSENTIF_MINGGUAN);
+ var totalKomisi=komisiData+insH.total+insM.total;
  $id('totalKirim').textContent=list.length;
  $id('totalSetuju').textContent=setuju.length;
  $id('totalKomisi').textContent=rp(totalKomisi);
  $id('rincianKomisi').innerHTML='<b>Rincian Komisi Belum Dibayar</b><br>'
  +belumDibayar.length+' data disetujui x '+rp(KOMISI_PER_DATA)+' = <b>'+rp(komisiData)+'</b><br>'
- +'Insentif harian: <b>'+rp(insentifHarian)+'</b> ('+harian+'/5 data disetujui hari ini)<br>'
- +'Insentif mingguan: <b>'+rp(insentifMingguan)+'</b> ('+mingguan+'/30 data disetujui minggu ini, Senin-Minggu)<br>'
+ +'Insentif harian: <b>'+rp(insH.total)+'</b> ('+insH.kali+' hari mencapai 5 data, belum dibayar)<br>'
+ +'Insentif mingguan: <b>'+rp(insM.total)+'</b> ('+insM.kali+' minggu mencapai 30 data, belum dibayar)<br>'
  +'Total belum dibayar: <b>'+rp(totalKomisi)+'</b><br>'
  +(batasBayar?'Terakhir dibayar Pusat: <b>'+esc(batasBayar.toLocaleString('id-ID'))+'</b>':'Belum terdapat catatan pembayaran dari Pusat.');
  $id('barHarian').style.width=Math.min(100,harian/5*100)+'%';
@@ -467,15 +491,16 @@ function tampilRiwayat(){
 }
 function perbaiki(i){
  var x=riwayatData[i];if(!x)return;
+ bersihkanForm();
  kirimUlangHp=x.hp;kirimUlangSumber=x.sumber;
  $id('jenis').value=x.sumber;
  gantiJenis();
  if(x.sumber==='driver'&&x.layanan)$id('layanan').value=x.layanan;
  $id('nama').value=x.nama||'';
  $id('hp').value=x.hp||'';
- $id('infoKirimUlang').innerHTML='<b style="color:#D32F2F">Perbaiki data yang ditolak:</b> '+esc(x.alasan||'silakan periksa kembali data dan foto')+'. Silakan unggah foto baru, kemudian kirim ulang.';
+ $id('infoKirimUlang').innerHTML='<b style="color:#D32F2F">Perbaiki data yang ditolak:</b> '+esc(x.alasan||'silakan periksa kembali data dan foto')+'. Isi ulang semua kolom dan unggah foto baru, kemudian kirim ulang.';
  $id('boxForm').scrollIntoView({behavior:'smooth'});
- toast('Formulir telah terisi, silakan perbaiki kemudian kirim ulang.');
+ toast('Formulir dibersihkan, silakan isi ulang lalu kirim.');
 }
 function ambilGps(){
  return new Promise(function(resolve){
@@ -503,9 +528,12 @@ async function cekDobelLintas(hp,jenis){
  }
  return '';
 }
-async function buatKodeDriver(hp){
+async function buatKodeDriver(){
+ var huruf='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
  for(var coba=0;coba<10;coba++){
-  var kode='ZD'+hp.slice(-6)+String(Math.floor(10+Math.random()*90));
+  var kode='ZD';
+  var acak=new Uint8Array(8);crypto.getRandomValues(acak);
+  for(var i=0;i<8;i++)kode+=huruf[acak[i]%huruf.length];
   var r=await sb.from('drivers').select('kode').eq('kode',kode).limit(1);
   if(r.error)throw r.error;
   if(!r.data||!r.data.length)return kode;
@@ -545,11 +573,11 @@ async function kirim(){
   var alamatGps=alamat+' | GPS: https://www.google.com/maps?q='+gps.lat+','+gps.lng;
   var kirimUlang=(hp===kirimUlangHp&&jenis===kirimUlangSumber);
   if(jenis==='driver'){
-   kodeDriver=await buatKodeDriver(hp);
+   kodeDriver=await buatKodeDriver();
    var dataDriver={
-    nama:nama,hp:hp,kode:kodeDriver,layanan:$id('layanan').value,plat:plat,
+    nama:nama,hp:hp,kode:kodeDriver,layanan:$id('layanan').value,plat:plat,alamat:alamatGps,
     foto:foto.foto,foto_ktp:foto.ktp,foto_sim:foto.sim,
-    status:'MENUNGGU',aktif:false,penalti:0,online:false,alasan_ditolak:null,
+    status:'MENUNGGU',aktif:false,penalti:0,online:false,alasan_ditolak:null,disetujui_pada:null,
     sales_nama:sales.nama,sales_hp:sales.hp,lat:gps.lat,lng:gps.lng
    };
    hasil=kirimUlang
@@ -560,7 +588,7 @@ async function kirim(){
     nama_warung:nama,pemilik:$id('pemilik').value.trim(),no_wa:hp,
     alamat:alamatGps,kategori:$id('kategori').value.trim(),
     foto_tempat:foto.tempat,foto_menu:foto.kedua,
-    status:'MENUNGGU',alasan_ditolak:null,sales_nama:sales.nama,sales_hp:sales.hp
+    status:'MENUNGGU',alasan_ditolak:null,disetujui_pada:null,sales_nama:sales.nama,sales_hp:sales.hp
    };
    hasil=kirimUlang
     ?await sb.from('warung_zopress').update(dataWarung).eq('no_wa',hp).eq('sales_hp',sales.hp).eq('status','DITOLAK').select('no_wa')
@@ -570,7 +598,7 @@ async function kirim(){
     nama_toko:nama,pemilik:$id('pemilik').value.trim(),no_wa:hp,
     alamat:alamatGps,kategori:$id('kategori').value.trim(),
     foto_tempat:foto.tempat,foto_barang:foto.kedua,
-    status:'MENUNGGU',alasan_ditolak:null,sales_nama:sales.nama,sales_hp:sales.hp
+    status:'MENUNGGU',alasan_ditolak:null,disetujui_pada:null,sales_nama:sales.nama,sales_hp:sales.hp
    };
    hasil=kirimUlang
     ?await sb.from('toko_zopress').update(dataToko).eq('no_wa',hp).eq('sales_hp',sales.hp).eq('status','DITOLAK').select('no_wa')
