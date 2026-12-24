@@ -38,8 +38,9 @@ h2.judul{margin:4px 0;font-size:22px;color:#663BB6}
 .kartu small{color:#6B7280;font-size:11px;display:block;font-weight:700;text-transform:uppercase}
 .kartu b{font-size:24px;display:block;margin-top:7px;color:#663BB6}.kartu span{font-size:11px;color:#43A047;font-weight:800}
 .lbl{font-size:13px;font-weight:800;display:block;margin:18px 0 8px}
-input,select{width:100%;padding:16px;border:1.5px solid #C5B3E6;border-radius:16px;background:#F1EAF9;font-size:16px;outline:none;color:#1F1B2E;font-family:inherit}
-input:focus,select:focus{border-color:#663BB6;background:#fff}
+input,select,textarea{width:100%;padding:16px;border:1.5px solid #C5B3E6;border-radius:16px;background:#F1EAF9;font-size:16px;outline:none;color:#1F1B2E;font-family:inherit;line-height:1.7}
+input:focus,select:focus,textarea:focus{border-color:#663BB6;background:#fff}
+textarea{resize:vertical}
 #pinOwner{text-align:center;letter-spacing:10px;font-weight:900}#cari{margin-top:14px;background:#fff}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border:0;border-radius:16px;background:#663BB6;color:#fff;font-weight:800;font-size:15px;margin-top:12px;cursor:pointer;font-family:inherit}
 .btn:disabled{background:#D1D5DB;cursor:not-allowed}
@@ -91,6 +92,7 @@ input:focus,select:focus{border-color:#663BB6;background:#fff}
 <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m8 12 4 4a2 2 0 0 0 3 0l1-1M3 8l5-3 4 3 4-3 5 3-3 5-2-1M3 8l4 7a2 2 0 0 0 3 0"/></symbol>
 <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></symbol>
 <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6Z"/><path d="M14 2v4h4M9 12h6M9 16h6"/></symbol>
 </svg>
 <div class="top"><button class="burger" onclick="bukaMenu()"><svg class="ic"><use href="#i-menu"/></svg></button><div class="logo"><img src="logo.png" alt="ZOPRESS"></div><div><h1 id="judulAtas">PUSAT <span>ZOPRESS</span></h1><p id="subAtas">CEPAT • AMAN • TERPERCAYA</p></div></div>
 <div class="overlay" id="overlay" onclick="tutupMenu()"></div>
@@ -117,7 +119,7 @@ input:focus,select:focus{border-color:#663BB6;background:#fff}
 <div id="halLogin" class="box"><h2 class="judul">PUSAT ZOPRESS</h2><p class="desc">Masuk pakai akun Pusat dari Supabase, lalu PIN sesuai peran.</p><label class="lbl">Email Pusat</label><input id="emailPusat" type="email" placeholder="email@zopress.id" autocomplete="username"><label class="lbl">Password Pusat</label><input id="passPusat" type="password" placeholder="Password" autocomplete="current-password"><label class="lbl">PIN Peran 4 Digit</label><input id="pinOwner" type="password" placeholder="••••" inputmode="numeric" maxlength="4" onkeydown="if(event.key==='Enter')login()"><button class="btn g" id="btnLogin" onclick="login()">Masuk</button><p class="desc" style="margin-top:12px;text-align:center">Salah 3 kali, akses terkunci selama 1 menit.</p></div>
 <div id="halApp" class="sembunyi"><div class="box"><h2 class="judul" id="judulHal">Monitoring</h2><p class="desc" id="descHal"></p><input id="cari" placeholder="Cari nama atau nomor WhatsApp" oninput="render(true)"></div><div id="isi"></div><button class="btn w" onclick="muatSemua(true)"><svg class="ic"><use href="#i-refresh"/></svg>Perbarui Data</button></div>
 <div class="menu"><a href="index.html"><span><svg class="ic"><use href="#i-motor"/></svg></span>Pelanggan</a><a href="app-driver.html"><span><svg class="ic"><use href="#i-motor"/></svg></span>Driver</a><a class="aktif" href="pusat.html"><span><svg class="ic"><use href="#i-crown"/></svg></span><span id="menuBawahPeran">Pusat</span></a><a href="zopress-sales.html"><span><svg class="ic"><use href="#i-handshake"/></svg></span>Sales</a></div>
-<p class="versi" id="versi">PUSAT ZOPRESS 6.8</p></div>
+<p class="versi" id="versi">PUSAT ZOPRESS 6.9</p></div>
 <input type="file" id="fileFotoDriver" accept="image/*" class="sembunyi" onchange="prosesFotoDriver(this)">
 <div id="toast"></div>
 <script>
@@ -135,9 +137,9 @@ var MENU_PERAN={
  ADMIN2:['monitoring','dashboard','keuangan','tarif','promo','aktivitas']
 };
 var LABEL_PERAN={
- OWNER:{judul:'OWNER <span>- PUSAT</span>',sub:'SUPER ADMIN • CEPAT • AMAN • TERPERCAYA',brand:'ZOPRESS • SUPER ADMIN',bawah:'Owner',versi:'OWNER - PUSAT 6.8 • Super Admin'},
- ADMIN1:{judul:'ADMIN 1 <span>- OPERASIONAL</span>',sub:'OPERASIONAL • CEPAT • AMAN • TERPERCAYA',brand:'ZOPRESS • ADMIN 1 OPERASIONAL',bawah:'Admin 1',versi:'ADMIN 1 OPERASIONAL 6.8'},
- ADMIN2:{judul:'ADMIN 2 <span>- KEUANGAN</span>',sub:'KEUANGAN • CEPAT • AMAN • TERPERCAYA',brand:'ZOPRESS • ADMIN 2 KEUANGAN',bawah:'Admin 2',versi:'ADMIN 2 KEUANGAN 6.8'}
+ OWNER:{judul:'OWNER <span>- PUSAT</span>',sub:'SUPER ADMIN • CEPAT • AMAN • TERPERCAYA',brand:'ZOPRESS • SUPER ADMIN',bawah:'Owner',versi:'OWNER - PUSAT 6.9 • Super Admin'},
+ ADMIN1:{judul:'ADMIN 1 <span>- OPERASIONAL</span>',sub:'OPERASIONAL • CEPAT • AMAN • TERPERCAYA',brand:'ZOPRESS • ADMIN 1 OPERASIONAL',bawah:'Admin 1',versi:'ADMIN 1 OPERASIONAL 6.9'},
+ ADMIN2:{judul:'ADMIN 2 <span>- KEUANGAN</span>',sub:'KEUANGAN • CEPAT • AMAN • TERPERCAYA',brand:'ZOPRESS • ADMIN 2 KEUANGAN',bawah:'Admin 2',versi:'ADMIN 2 KEUANGAN 6.9'}
 };
 function bolehBuka(nama){return !!peran&&MENU_PERAN[peran].indexOf(nama)>=0}
 function terapkanPeran(){
@@ -148,7 +150,7 @@ function terapkanPeran(){
   $id('brandJudul').innerHTML='PUSAT <span>ZOPRESS</span>';
   $id('brandSub').textContent='ZOPRESS';
   $id('menuBawahPeran').textContent='Pusat';
-  $id('versi').textContent='PUSAT ZOPRESS 6.8';
+  $id('versi').textContent='PUSAT ZOPRESS 6.9';
   document.title='PUSAT ZOPRESS';
   return;
  }
@@ -301,7 +303,43 @@ async function catat(teks){
 }
 function bunyi(){if(navigator.vibrate)navigator.vibrate([300,100,300]);if(!bunyiAktif||!audioCtx)return;[0,.35,.7].forEach(function(j){var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=880;o.connect(g);g.connect(audioCtx.destination);g.gain.value=.25;o.start(audioCtx.currentTime+j);o.stop(audioCtx.currentTime+j+.25)})}
 function aktifkanBunyi(){bunyiAktif=true;try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume()}catch(e){}bunyi();toast('Bunyi pesanan baru aktif','sukses');render(true)}
-var INFO={monitoring:['Monitoring','Pantau pesanan, driver, dan pendapatan.'],dashboard:['Dashboard','Ringkasan dan laporan sesuai tugas.'],verifikasi:['Verifikasi','Setujui atau tolak data baru.'],order:['Order / Dispatch','Seluruh pesanan, penugasan driver manual, dan blokir pelanggan.'],komplain:['Komplain dan Rating','Rating dan komplain pelanggan.'],tim:['Akun Tim','Owner, Admin 1, dan Admin 2.'],merchant:['Merchant','Warung dan toko, termasuk perubahan data.'],driver:['Driver','Seluruh driver, termasuk perubahan data dan foto dokumen.'],tarif:['Tarif dan Komisi','Tarif dasar, tarif per layanan, dan pembagian hasil.'],keuangan:['Keuangan','Setoran driver dan komisi sales.'],promo:['Promo','Promo dan voucher pelanggan.'],pengaturan:['Pengaturan','WhatsApp, rekening, QRIS, NIB, area layanan, dan pelanggan diblokir. Khusus Owner.'],aktivitas:['Aktivitas','Catatan tindakan Owner dan Admin.']};
+var TEKS_KETENTUAN_MERCHANT=[
+'KETENTUAN MERCHANT ZOPRESS',
+'',
+'1. Data Merchant',
+'Merchant wajib mendaftar menggunakan data asli, meliputi nama warung/toko, nama pemilik, nomor WhatsApp aktif, alamat, kategori, foto tempat, serta foto menu atau barang. Pengaktifan merchant hanya dilakukan oleh Pusat ZOPRESS.',
+'',
+'2. Menu, Barang, dan Harga',
+'Merchant wajib memastikan nama menu/barang, harga, dan ketersediaan stok yang ditampilkan sesuai keadaan sebenarnya. Menu atau barang yang habis wajib segera dilaporkan kepada Pusat agar tidak mengecewakan pelanggan.',
+'',
+'3. Jam Operasional',
+'Merchant wajib memberi tahu Pusat apabila warung/toko tutup, libur, atau berubah jam operasionalnya.',
+'',
+'4. Pesanan Pelanggan',
+'Pesanan yang masuk wajib disiapkan dengan benar, bersih, utuh, dan sesuai jumlah yang dipesan pelanggan. Merchant dilarang mengganti menu/barang tanpa persetujuan pelanggan.',
+'',
+'5. Kebersihan dan Keamanan',
+'Merchant wajib menjaga kebersihan tempat, makanan, minuman, dan barang yang dijual. Merchant dilarang menjual barang ilegal, barang berbahaya, obat tanpa resep dokter, makanan/minuman kedaluwarsa, serta barang yang dilarang bagi anak di bawah umur.',
+'',
+'6. Harga dan Komisi',
+'Harga yang dibayar pelanggan adalah harga yang tertera pada aplikasi. Komisi merchant kepada ZOPRESS sebesar 0%, 3%, atau 5% sesuai ketentuan yang ditetapkan Pusat untuk masing-masing merchant. Merchant dilarang meminta pembayaran tambahan di luar aplikasi.',
+'',
+'7. Pembayaran',
+'Pembayaran pelanggan dilakukan sesuai metode yang tertera pada aplikasi. Merchant dilarang meminta pelanggan mentransfer ke rekening pribadi di luar ketentuan ZOPRESS.',
+'',
+'8. Larangan',
+'Merchant dilarang menggunakan data palsu, foto milik pihak lain, memanipulasi harga, membuat pesanan palsu, serta berkata kasar atau mengancam pelanggan dan driver.',
+'',
+'9. Sanksi',
+'Pelanggaran dapat dikenai peringatan, penonaktifan sementara, atau pemblokiran permanen oleh Pusat ZOPRESS.',
+'',
+'10. Perubahan Ketentuan',
+'Pusat ZOPRESS berhak mengubah ketentuan ini. Ketentuan terbaru yang tersimpan di Pusat berlaku bagi seluruh merchant.',
+'',
+'11. Persetujuan',
+'Dengan mendaftar sebagai merchant ZOPRESS, pemilik warung/toko dianggap telah membaca, memahami, dan menyetujui seluruh Ketentuan Merchant ZOPRESS.'
+].join('\n');
+var INFO={monitoring:['Monitoring','Pantau pesanan, driver, dan pendapatan.'],dashboard:['Dashboard','Ringkasan dan laporan sesuai tugas.'],verifikasi:['Verifikasi','Setujui atau tolak data baru.'],order:['Order / Dispatch','Seluruh pesanan, penugasan driver manual, dan blokir pelanggan.'],komplain:['Komplain dan Rating','Rating dan komplain pelanggan.'],tim:['Akun Tim','Owner, Admin 1, dan Admin 2.'],merchant:['Merchant','Warung dan toko, termasuk perubahan data.'],driver:['Driver','Seluruh driver, termasuk perubahan data dan foto dokumen.'],tarif:['Tarif dan Komisi','Tarif dasar, tarif per layanan, dan pembagian hasil.'],keuangan:['Keuangan','Setoran driver dan komisi sales.'],promo:['Promo','Promo dan voucher pelanggan.'],pengaturan:['Pengaturan','WhatsApp, rekening, QRIS, NIB, area layanan, Ketentuan Merchant, dan pelanggan diblokir. Khusus Owner.'],aktivitas:['Aktivitas','Catatan tindakan Owner dan Admin.']};
 function buka(nama){
  if(!bolehBuka(nama))return toast('Menu itu bukan tugas '+namaPeran(),'gagal');
  hal=nama;tutupMenu();terapkanPeran();render(true);window.scrollTo(0,0);
@@ -644,7 +682,7 @@ function render(paksa){
  }
  else if(hal==='pengaturan'){
   if(peran!=='OWNER')h+='<div class="box"><p class="desc">Hanya Owner.</p></div>';
-  else{var blokir=daftarBlokir();h+='<div class="box"><label class="lbl">Nomor WhatsApp Owner / Pusat</label><input id="waOwner" inputmode="numeric" placeholder="08xxxxxxxxxx" value="'+esc(pengaturan.wa_pusat||'')+'"><button class="btn g" onclick="simpanWa()">Simpan WhatsApp</button><label class="lbl">Rekening Resmi ZOPRESS</label><input id="rekening" placeholder="Contoh: BCA 1234567890 a.n. ZOPRESS" value="'+esc(pengaturan.rekening||'')+'"><label class="lbl">QRIS Resmi ZOPRESS</label><input id="qris" placeholder="Nomor atau keterangan QRIS resmi" value="'+esc(pengaturan.qris||'')+'"><button class="btn g" onclick="simpanPembayaran()">Simpan Rekening dan QRIS</button><label class="lbl">NIB</label><input id="nib" placeholder="Nomor NIB" value="'+esc(pengaturan.nib||ambil('zopress_nib',''))+'"><button class="btn g" onclick="simpanNib()">Simpan NIB</button><label class="lbl">Area Layanan</label><input id="areaLayanan" placeholder="Contoh: Jakarta Timur, Bekasi" value="'+esc(pengaturan.area_layanan||'')+'"><button class="btn g" onclick="simpanArea()">Simpan Area Layanan</button></div><div class="box"><b>Pelanggan Diblokir ('+blokir.length+')</b>'+(blokir.length?blokir.map(function(hp){return '<div class="item"><b>'+esc(hp)+'</b> '+tag('DIBLOKIR')+'<button class="btn g" onclick="bukaBlokirPelanggan(\''+kutip(hp)+'\')">'+ikon('check')+'Buka Blokir Pelanggan</button></div>'}).join(''):'<p class="desc" style="margin-top:10px">Tidak terdapat pelanggan yang diblokir.</p>')+'</div>'}
+  else{var blokir=daftarBlokir();h+='<div class="box"><label class="lbl">Nomor WhatsApp Owner / Pusat</label><input id="waOwner" inputmode="numeric" placeholder="08xxxxxxxxxx" value="'+esc(pengaturan.wa_pusat||'')+'"><button class="btn g" onclick="simpanWa()">Simpan WhatsApp</button><label class="lbl">Rekening Resmi ZOPRESS</label><input id="rekening" placeholder="Contoh: BCA 1234567890 a.n. ZOPRESS" value="'+esc(pengaturan.rekening||'')+'"><label class="lbl">QRIS Resmi ZOPRESS</label><input id="qris" placeholder="Nomor atau keterangan QRIS resmi" value="'+esc(pengaturan.qris||'')+'"><button class="btn g" onclick="simpanPembayaran()">Simpan Rekening dan QRIS</button><label class="lbl">NIB</label><input id="nib" placeholder="Nomor NIB" value="'+esc(pengaturan.nib||ambil('zopress_nib',''))+'"><button class="btn g" onclick="simpanNib()">Simpan NIB</button><label class="lbl">Area Layanan</label><input id="areaLayanan" placeholder="Contoh: Jakarta Timur, Bekasi" value="'+esc(pengaturan.area_layanan||'')+'"><button class="btn g" onclick="simpanArea()">Simpan Area Layanan</button></div><div class="box"><b>'+ikon('doc')+' Ketentuan Merchant</b><p class="desc" style="margin-top:8px">Teks ini yang nanti ditampilkan ke warung/toko di aplikasi sales. Versi '+(pengaturan.ketentuan_merchant_versi||'belum tersimpan')+(pengaturan.ketentuan_merchant_diubah?' • Terakhir diubah '+esc(new Date(pengaturan.ketentuan_merchant_diubah).toLocaleString('id-ID')):'')+'</p><label class="lbl">Isi Ketentuan Merchant</label><textarea id="ketentuanMerchant" rows="20">'+esc(pengaturan.ketentuan_merchant||TEKS_KETENTUAN_MERCHANT)+'</textarea><button class="btn g" id="btnSimpanKetentuanMerchant" onclick="simpanKetentuanMerchant()">Simpan Ketentuan Merchant</button></div><div class="box"><b>Pelanggan Diblokir ('+blokir.length+')</b>'+(blokir.length?blokir.map(function(hp){return '<div class="item"><b>'+esc(hp)+'</b> '+tag('DIBLOKIR')+'<button class="btn g" onclick="bukaBlokirPelanggan(\''+kutip(hp)+'\')">'+ikon('check')+'Buka Blokir Pelanggan</button></div>'}).join(''):'<p class="desc" style="margin-top:10px">Tidak terdapat pelanggan yang diblokir.</p>')+'</div>'}
  }
  else if(hal==='aktivitas'){
   var list=[];try{list=JSON.parse(pengaturan.aktivitas||'[]')}catch(e){}
@@ -676,6 +714,24 @@ async function simpanBanyakPengaturan(daftar){
  }finally{
   sedangSimpan=false;
  }
+}
+async function simpanKetentuanMerchant(){
+ if(peran!=='OWNER')return toast('Ketentuan Merchant hanya dapat diubah Owner','gagal');
+ var teks=$id('ketentuanMerchant').value.trim();
+ if(teks.length<100)return toast('Isi Ketentuan Merchant terlalu pendek, silakan periksa kembali','gagal');
+ if(!confirm('Simpan Ketentuan Merchant ini sebagai versi baru?'))return;
+ var versi=Number(pengaturan.ketentuan_merchant_versi||0)+1;
+ var btn=$id('btnSimpanKetentuanMerchant');
+ if(btn){btn.disabled=true;btn.textContent='Menyimpan...'}
+ var ok=await simpanBanyakPengaturan([
+  ['ketentuan_merchant',teks],
+  ['ketentuan_merchant_versi',String(versi)],
+  ['ketentuan_merchant_diubah',new Date().toISOString()]
+ ]);
+ if(!ok){render(true);return}
+ await catat('mengubah Ketentuan Merchant menjadi versi '+versi);
+ toast('Ketentuan Merchant versi '+versi+' berhasil disimpan','sukses');
+ render(true);
 }
 async function simpanArea(){var v=$id('areaLayanan').value.trim();if(await simpanPengaturan('area_layanan',v,'Area layanan berhasil disimpan')){await catat('mengatur area layanan: '+v);muatSemua(true)}}
 async function simpanTarif(){
