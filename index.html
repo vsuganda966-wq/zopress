@@ -7,6 +7,7 @@
 <title>ZOPRESS - Cepat Aman Terpercaya</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="logo.png">
+<link rel="manifest" href='data:application/manifest+json,{"name":"ZOPRESS","short_name":"ZOPRESS","display":"standalone","background_color":"%23663BB6","theme_color":"%23663BB6","icons":[{"src":"logo.png","sizes":"512x512","type":"image/png"}]}'>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
@@ -14,7 +15,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:linear-gradient(168deg,#663BB6 58%,#43A047 58%);background-attachment:fixed;min-height:100vh;color:#1F1B2E;padding-bottom:86px}
 .top{color:#fff;padding:22px 18px 52px;display:flex;align-items:center;gap:13px}
-.logo{width:56px;height:56px;border-radius:50%;overflow:hidden;border:2.5px solid #43A047;flex-shrink:0;background:#663BB6}
+.logo{width:56px;height:56px;border-radius:50%;overflow:hidden;border:2.5px solid #43A047;flex-shrink:0;background:#663BB6;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#fff}
 .logo img{width:100%;height:100%;object-fit:cover;display:block}
 .top h1{margin:0;font-size:29px;line-height:1}.top h1 span{color:#43A047}
 .top p{margin:6px 0 0;font-size:10px;letter-spacing:2.5px;font-weight:800}
@@ -29,7 +30,7 @@ input,select,textarea{width:100%;padding:16px;border:1.5px solid #D1D5DB;border-
 textarea{min-height:82px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:#663BB6}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border:0;border-radius:14px;background:#663BB6;color:#fff;font-weight:800;font-size:15px;margin-top:12px;cursor:pointer;text-decoration:none}
-.btn:disabled{background:#D1D5DB;cursor:not-allowed}
+.btn:disabled{background:#D1D5DB;cursor:not-allowed;color:#fff}
 .g{background:#43A047}
 .r{background:#fff;color:#D32F2F;border:1.5px solid #FECACA}.w{background:#F3F0FA;color:#663BB6;border:1.5px solid #DDD3F3}
 .menu{display:flex;align-items:center;gap:10px;width:100%;padding:16px;border:1.5px solid #E5E7EB;border-radius:14px;background:#fff;color:#374151;font-size:14px;margin-top:12px;cursor:pointer;text-align:left;font-family:inherit}
@@ -48,11 +49,18 @@ input:focus,select:focus,textarea:focus{border-color:#663BB6}
 .chip button{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #E5E7EB;background:#fff;color:#374151;border-radius:20px;padding:9px 13px;font-size:12px;font-weight:800;cursor:pointer}
 .chip button .ic{width:16px;height:16px}
 .chip button.on{background:#663BB6;border-color:#663BB6;color:#fff}
+.saran{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.saran:empty{margin-top:0}
+.saran button{text-align:left;border:1.5px solid #DDD3F3;background:#F3F0FA;color:#374151;border-radius:12px;padding:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
 .item{border:1px solid #E5E7EB;border-radius:16px;padding:16px;margin-top:12px;font-size:13px;line-height:1.7;background:#fff;word-break:break-word}
+.item.tutup{opacity:.65}
 .item img{width:100%;border-radius:12px;margin-top:8px}
 .item .ic{width:16px;height:16px;vertical-align:-3px;color:#663BB6}
 .tag{display:inline-block;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:900;background:#F3F0FA;color:#663BB6}
 .tag.hijau{background:#E8F5E9;color:#43A047}.tag.kuning{background:#FFFBEB;color:#92400E}.tag.merah{background:#FEF2F2;color:#D32F2F}
+.tahap{display:flex;gap:6px;margin-top:12px}
+.tahap span{flex:1;text-align:center;font-size:10px;font-weight:800;color:#9CA3AF;border-top:4px solid #E5E7EB;padding-top:6px;line-height:1.4}
+.tahap span.on{color:#663BB6;border-top-color:#663BB6}
 .harga{background:#F9FAFB;border:1px dashed #663BB6;border-radius:14px;padding:16px;margin-top:16px;text-align:center}
 .harga small{color:#6B7280;font-weight:700}.harga b{display:block;font-size:28px;color:#663BB6;margin-top:4px}
 .kode{background:#FFFBEB;border:1px dashed #F59E0B;border-radius:14px;padding:14px;margin-top:12px;text-align:center}
@@ -100,9 +108,10 @@ input:focus,select:focus,textarea:focus{border-color:#663BB6}
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/></symbol>
 <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6"/></symbol>
 <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10 21a2 2 0 0 0 4 0"/></symbol>
 </svg>
 
-<div class="top"><div class="logo"><img src="logo.png" alt="ZOPRESS"></div><div><h1>ZO<span>PRESS</span></h1><p>CEPAT • AMAN • TERPERCAYA</p></div></div>
+<div class="top"><div class="logo">Z<img src="logo.png" alt="ZOPRESS" onerror="this.remove()" style="position:absolute;width:56px;height:56px"></div><div><h1>ZO<span>PRESS</span></h1><p>CEPAT • AMAN • TERPERCAYA</p></div></div>
 <div class="wrap">
 
 <div id="halLuar">
@@ -127,16 +136,19 @@ input:focus,select:focus,textarea:focus{border-color:#663BB6}
   <div id="infoDriver"></div>
   <div class="chip"><button id="chipDari" class="on" onclick="modePeta('dari')"><span class="titikJemput"></span>Titik Jemput</button><button id="chipKe" onclick="modePeta('ke')"><svg class="ic titikTujuan"><use href="#i-pin"/></svg>Tujuan</button><button onclick="pakaiGps()"><svg class="ic"><use href="#i-target"/></svg>Lokasi Saya</button></div>
   <div id="map"></div>
-  <label class="lbl"><span class="titikJemput"></span>Titik Jemput</label><input id="dari" placeholder="Contoh: Harapan Indah, Bekasi">
+  <label class="lbl"><span class="titikJemput"></span>Titik Jemput</label><input id="dari" placeholder="Contoh: Harapan Indah, Bekasi" autocomplete="off">
+  <div class="saran" id="saranDari"></div>
   <div class="chip" id="chipAlamatDari"></div>
   <button class="btn w" onclick="cariAlamat('dari')">Cari Alamat Jemput pada Peta</button>
-  <label class="lbl"><svg class="ic titikTujuan"><use href="#i-pin"/></svg>Tujuan</label><input id="ke" placeholder="Contoh: Stasiun Kranji">
+  <label class="lbl"><svg class="ic titikTujuan"><use href="#i-pin"/></svg>Tujuan</label><input id="ke" placeholder="Contoh: Stasiun Kranji" autocomplete="off">
+  <div class="saran" id="saranKe"></div>
   <div class="chip" id="chipAlamatKe"></div>
   <button class="btn w" onclick="cariAlamat('ke')">Cari Alamat Tujuan pada Peta</button>
   <input id="jarak" type="hidden">
   <label class="lbl">Metode Pembayaran</label>
   <select id="bayar" onchange="infoBayar()"><option value="Tunai">Tunai kepada Driver</option><option value="Transfer">Transfer</option><option value="QRIS">QRIS</option></select>
   <div id="boxBayar" class="sembunyi"></div>
+  <div id="boxBukti" class="sembunyi"><label class="lbl">Bukti Pembayaran</label><input id="buktiBayar" type="file" accept="image/*"><p class="desc" style="margin-top:8px">Unggah foto bukti transfer atau QRIS apabila sudah membayar.</p></div>
   <label class="lbl">Catatan</label><textarea id="catatan" placeholder="Catatan tambahan untuk driver"></textarea>
   <label class="lbl">Kode Voucher (apabila tersedia)</label><input id="voucher" placeholder="Kode voucher" oninput="hitung()">
   <div class="harga"><small>Perkiraan Tarif</small><b id="hargaTampil">Rp0</b><small id="hargaRinci">Tentukan titik pada peta</small></div>
@@ -145,13 +157,14 @@ input:focus,select:focus,textarea:focus{border-color:#663BB6}
 <div id="halRiwayat" class="sembunyi"><div class="box"><h2 class="judul">Riwayat Pesanan</h2><p class="desc">Pesanan dari nomor WhatsApp Anda.</p><div id="isiRiwayat"></div><button class="btn w" onclick="muatRiwayat(true)"><svg class="ic"><use href="#i-refresh"/></svg>Perbarui</button></div></div>
 <div id="halPromo" class="sembunyi">
  <div class="box ungu"><h2 class="judul">Promo</h2><p class="desc" id="promoBesar">Belum terdapat promo yang tersedia.</p></div>
- <div class="box"><h2 class="judul">Cara Penggunaan</h2><p class="desc">Masukkan kode voucher pada halaman Beranda sebelum membuat pesanan. Voucher hanya berlaku apabila masih aktif.</p></div>
+ <div class="box"><h2 class="judul">Cara Penggunaan</h2><p class="desc">Masukkan kode voucher pada halaman Beranda sebelum membuat pesanan. Voucher hanya berlaku apabila masih aktif dan belum pernah digunakan.</p></div>
 </div>
 <div id="halAkun" class="sembunyi">
  <div class="box"><h2 class="judul">Akun Saya</h2>
   <label class="lbl">Nama Lengkap</label><input id="editNama" placeholder="Nama lengkap">
   <label class="lbl">Nomor WhatsApp</label><input id="editHp" placeholder="08xxxxxxxxxx" inputmode="numeric">
   <button class="btn g" onclick="simpanEditAkun()">Simpan Perubahan</button>
+  <button class="menu" onclick="aktifkanNotif()"><svg class="ic"><use href="#i-bell"/></svg><b>Aktifkan Notifikasi Pesanan</b><span>›</span></button>
   <button class="menu" onclick="bukaAlamat()"><svg class="ic"><use href="#i-pin"/></svg><b>Alamat Tersimpan</b><span>›</span></button>
   <div id="boxAlamat" class="sembunyi">
    <label class="lbl"><svg class="ic"><use href="#i-home"/></svg>Rumah</label><input id="alamatRumah" placeholder="Alamat rumah">
@@ -180,7 +193,7 @@ input:focus,select:focus,textarea:focus{border-color:#663BB6}
   <button class="btn w" onclick="tutupSyarat()">Tutup</button>
 </div></div>
 
-<p class="versi">ZOPRESS Pelanggan 3.1 • Cepat • Aman • Terpercaya</p>
+<p class="versi">ZOPRESS Pelanggan 3.2 • Cepat • Aman • Terpercaya</p>
 </div>
 <nav class="nav sembunyi" id="navBawah">
 <button data-nav="beranda" class="on" onclick="bukaHal('beranda')"><span><svg class="ic"><use href="#i-home"/></svg></span>Beranda</button>
@@ -201,14 +214,35 @@ function kutip(s){return esc(String(s==null?'':s).replace(/\\/g,'\\\\').replace(
 function ambil(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function simpan(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function disetujui(s){return ['AKTIF','DISETUJUI','APPROVED','BUKA','OPEN','1','TRUE','YA'].indexOf(st(s))>=0}
+function warungBuka(w){
+ if(!w)return false;
+ if(st(w.status)==='TUTUP'||st(w.status)==='CLOSED')return false;
+ if(w.buka!=null&&!disetujui(w.buka)&&st(w.buka)!=='')return false;
+ var jamBuka=w.jam_buka||w.buka_jam,jamTutup=w.jam_tutup||w.tutup_jam;
+ if(jamBuka&&jamTutup){
+  var now=new Date(),menit=now.getHours()*60+now.getMinutes();
+  function keMenit(j){var p=String(j).split(':');return Number(p[0])*60+Number(p[1]||0)}
+  var b=keMenit(jamBuka),t=keMenit(jamTutup);
+  if(b<=t)return menit>=b&&menit<t;
+  return menit>=b||menit<t;
+ }
+ return disetujui(w.status);
+}
+function menuHabis(m){
+ if(!m)return true;
+ if(st(m.status)==='HABIS'||st(m.status)==='TUTUP')return true;
+ if(m.tersedia!=null&&st(m.tersedia)!==''&&!disetujui(m.tersedia))return true;
+ if(m.stok!=null&&m.stok!==''&&Number(m.stok)<=0)return true;
+ return false;
+}
 function ikonLayanan(nama){return ikon(st(nama)==='ZOCAR'?'car':st(nama)==='ZOSEND'?'package':st(nama)==='ZOFOOD'?'food':st(nama)==='ZOJASTIP'?'bag':'motor')}
 function emojiKendaraan(nama){return st(nama)==='ZOCAR'?'🚗':'🛵'}
 function normalHp(hp){hp=String(hp||'').replace(/\D/g,'');if(hp.indexOf('62')===0)hp='0'+hp.slice(2);return hp}
 function hpValid(hp){return /^08\d{8,11}$/.test(hp)}
 var sb=null;
 try{sb=supabase.createClient('https://cgbmeqosbbpfigboirgm.supabase.co','sb_publishable_HNTCFqm0xjAVgWwb1rELBg_eTzV7cd0')}catch(e){sb=null}
-var akun=ambil('zopress_pelanggan',null),alamatTersimpan=ambil('zopress_alamat',{rumah:'',kantor:''}),kodeMap=ambil('zopress_kode',{});
-var pengaturan={},riwayat=[],ratingPilih={},driverList=[],warungList=[],menuList=[],menuCart={},warungPilihId=null,riwayatTerakhir='',ruteToken=0;
+var akun=ambil('zopress_pelanggan',null),alamatTersimpan=ambil('zopress_alamat',{rumah:'',kantor:''}),kodeMap=ambil('zopress_kode',{}),voucherTerpakai=ambil('zopress_voucher_terpakai',[]);
+var pengaturan={},riwayat=[],ratingPilih={},driverList=[],warungList=[],menuList=[],menuCart={},warungPilihId=null,riwayatTerakhir='',ruteToken=0,statusTerakhir={},saranTimer={};
 var DAFTAR=[{nama:'ZoRide',ikon:'motor',perKm:2000},{nama:'ZoCar',ikon:'car',perKm:4000},{nama:'ZoSend',ikon:'package',perKm:2000},{nama:'ZoFood',ikon:'food',perKm:2000},{nama:'ZoJastip',ikon:'bag',perKm:2500}];
 var layananPilih='ZoRide',map=null,markerDari=null,markerKe=null,markerDriver=null,garis=null,mode='dari',titikDari=null,titikKe=null;
 function daftarBlokir(){try{var l=JSON.parse(pengaturan.blokir_pelanggan||'[]');return Array.isArray(l)?l.map(normalHp):[]}catch(e){return[]}}
@@ -217,8 +251,20 @@ function tampilBlokir(){var box=$id('boxBlokir');if(box)box.classList.toggle('se
 function bukaSyarat(){$id('boxSyarat').classList.remove('sembunyi');$id('boxSyarat').scrollIntoView({behavior:'smooth'})}
 function tutupSyarat(){$id('boxSyarat').classList.add('sembunyi')}
 function bukaAlamat(){$id('boxAlamat').classList.toggle('sembunyi')}
+async function aktifkanNotif(){
+ if(!('Notification' in window))return toast('Perangkat tidak mendukung notifikasi','gagal');
+ var izin=await Notification.requestPermission();
+ toast(izin==='granted'?'Notifikasi pesanan aktif':'Notifikasi belum diizinkan',izin==='granted'?'sukses':'gagal');
+}
+function kirimNotif(judul,isi){
+ toast(judul+': '+isi,'sukses');
+ if('Notification' in window&&Notification.permission==='granted'){
+  try{new Notification(judul,{body:isi,icon:'logo.png'})}catch(e){}
+ }
+}
 function infoBayar(){
  var m=$id('bayar').value,box=$id('boxBayar');
+ $id('boxBukti').classList.toggle('sembunyi',m==='Tunai');
  if(m==='Tunai'){box.className='sembunyi';box.innerHTML='';return}
  var tujuan=m==='Transfer'?(pengaturan.rekening||pengaturan.nomor_rekening||''):(pengaturan.qris||pengaturan.nomor_qris||'');
  box.className='driverLive';
@@ -304,6 +350,27 @@ function lihatDriver(geser){
  if(geser&&map){map.setView([titik.lat,titik.lng],16);if(markerDriver)markerDriver.openPopup()}
 }
 async function cariAlamat(m){var q=$id(m).value.trim();if(q.length<3)return toast('Silakan masukkan alamat terlebih dahulu','gagal');toast('Mencari alamat...');try{var r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=id&q='+encodeURIComponent(q));var data=await r.json();if(!data||!data.length)return toast('Alamat tidak ditemukan, silakan tentukan titik '+(m==='dari'?'jemput':'tujuan')+' pada peta','gagal');setTitik(m,Number(data[0].lat),Number(data[0].lon),false);if(map)map.setView([Number(data[0].lat),Number(data[0].lon)],15);toast('Alamat ditemukan pada peta','sukses')}catch(e){toast('Gagal mencari alamat, silakan tentukan titik pada peta','gagal')}}
+function saranAlamat(m){
+ clearTimeout(saranTimer[m]);
+ var q=$id(m).value.trim(),box=$id(m==='dari'?'saranDari':'saranKe');
+ if(q.length<4||q.indexOf('GPS:')===0){box.innerHTML='';return}
+ saranTimer[m]=setTimeout(async function(){
+  try{
+   var r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=id&q='+encodeURIComponent(q));
+   var data=await r.json();
+   box.innerHTML=(data||[]).map(function(d){
+    return '<button onclick="pilihSaran(\''+m+'\',\''+kutip(d.display_name)+'\','+Number(d.lat)+','+Number(d.lon)+')">'+esc(d.display_name)+'</button>';
+   }).join('');
+  }catch(e){box.innerHTML=''}
+ },600);
+}
+function pilihSaran(m,nama,lat,lng){
+ $id(m).value=nama;
+ $id(m==='dari'?'saranDari':'saranKe').innerHTML='';
+ setTitik(m,lat,lng,false);
+ if(map)map.setView([lat,lng],15);
+ hitung();
+}
 function pakaiGps(){if(!navigator.geolocation)return toast('Perangkat tidak mendukung GPS','gagal');toast('Mencari lokasi Anda...');navigator.geolocation.getCurrentPosition(function(pos){setTitik('dari',pos.coords.latitude,pos.coords.longitude,true);if(map)map.setView([pos.coords.latitude,pos.coords.longitude],16);toast('Lokasi berhasil ditemukan','sukses')},function(){toast('Lokasi tidak dapat diakses, silakan masukkan alamat secara manual','gagal')},{enableHighAccuracy:true,timeout:10000})}
 function tarifDasar(){var n=Number(pengaturan.tarif_dasar);return n>0?n:8000}
 function perKm(){
@@ -323,6 +390,7 @@ function daftarVoucher(){
 }
 function potonganVoucher(total){
  var kode=st($id('voucher').value);if(!kode)return 0;
+ if(voucherTerpakai.indexOf(kode)>=0)return 0;
  var v=daftarVoucher().find(function(x){return x.kode===kode});
  return v?Math.round(total*v.persen/100):0;
 }
@@ -341,15 +409,25 @@ function hitung(){
 }
 function renderLayanan(){$id('layanan').innerHTML=DAFTAR.map(function(l){return '<button class="'+(l.nama===layananPilih?'on':'')+'" onclick="pilihLayanan(\''+l.nama+'\')"><span>'+ikon(l.ikon)+'</span>'+l.nama+'</button>'}).join('');$id('boxWarung').classList.toggle('sembunyi',layananPilih!=='ZoFood')}
 function pilihLayanan(nama){layananPilih=nama;if(nama!=='ZoFood'){menuCart={};warungPilihId=null}renderLayanan();renderWarung();hitung()}
-async function muatWarung(){if(!sb)return;try{var a=await sb.from('warung_zopress').select('*').limit(100),b=await sb.from('menu_warung').select('*').limit(300);warungList=((a.data)||[]).filter(function(w){return disetujui(w.status)});menuList=(b.data)||[]}catch(e){}renderWarung()}
+async function muatWarung(){
+ if(!sb)return;
+ try{
+  var a=await sb.from('warung_zopress').select('*').limit(100),b=await sb.from('menu_warung').select('*').limit(300);
+  warungList=((a.data)||[]).filter(function(w){return disetujui(w.status)||st(w.status)==='TUTUP'||st(w.status)==='CLOSED'});
+  menuList=(b.data)||[];
+ }catch(e){}
+ renderWarung();
+}
 function renderWarung(){
  if(layananPilih!=='ZoFood')return;
  $id('isiWarung').innerHTML=warungList.length?warungList.map(function(w){
+  var buka=warungBuka(w);
   var menus=menuList.filter(function(m){return String(m.warung_id)===String(w.id)});
-  return '<div class="item"><b>'+esc(w.nama_warung)+'</b>'+(w.alamat?'<br>'+esc(w.alamat):'')
+  var jam=(w.jam_buka&&w.jam_tutup)?'<br>Jam buka '+esc(w.jam_buka)+' - '+esc(w.jam_tutup):'';
+  return '<div class="item'+(buka?'':' tutup')+'"><b>'+esc(w.nama_warung)+'</b> <span class="tag '+(buka?'hijau':'merah')+'">'+(buka?'BUKA':'TUTUP')+'</span>'+(w.alamat?'<br>'+esc(w.alamat):'')+jam
   +(menus.length?menus.map(function(m){
-    var c=menuCart[String(m.id)],on=!!c;
-    return '<button class="btn '+(on?'g':'w')+'" onclick="pilihMenu(\''+kutip(m.id)+'\')">'+esc(m.nama_menu)+' • '+rp(m.harga)+(on?' ✓':'')+'</button>'
+    var c=menuCart[String(m.id)],on=!!c,habis=menuHabis(m);
+    return '<button class="btn '+(on?'g':'w')+'" '+((!buka||habis)?'disabled':'')+' onclick="pilihMenu(\''+kutip(m.id)+'\')">'+esc(m.nama_menu)+' • '+rp(m.harga)+(habis?' • HABIS':on?' ✓':'')+'</button>'
     +(on?'<div class="qty"><button onclick="ubahQty(\''+kutip(m.id)+'\',-1)">−</button><b>'+c.qty+' porsi • '+rp((Number(m.harga)||0)*c.qty)+'</b><button onclick="ubahQty(\''+kutip(m.id)+'\',1)">+</button></div>':'');
    }).join(''):'<p class="desc" style="margin-top:8px">Menu belum tersedia, silakan tulis pesanan pada catatan.</p>')
   +'</div>';
@@ -365,6 +443,9 @@ function ubahQty(id,d){
 function pilihMenu(id){
  var m=menuList.find(function(x){return String(x.id)===String(id)});
  if(!m)return;
+ var w=warungList.find(function(x){return String(x.id)===String(m.warung_id)});
+ if(!warungBuka(w))return toast('Warung sedang tutup','gagal');
+ if(menuHabis(m))return toast('Menu tersebut habis','gagal');
  if(menuCart[String(id)]){delete menuCart[String(id)];if(!isiCart().length)warungPilihId=null;renderWarung();hitung();return}
  if(warungPilihId!=null&&String(warungPilihId)!==String(m.warung_id)){
   if(!confirm('Menu dari warung lain akan mengganti pilihan sebelumnya. Lanjutkan?'))return;
@@ -372,7 +453,6 @@ function pilihMenu(id){
  }
  warungPilihId=m.warung_id;
  menuCart[String(id)]={menu:m,qty:1};
- var w=warungList.find(function(x){return String(x.id)===String(m.warung_id)});
  if(w){
   if(w.nama_warung)$id('dari').value=w.nama_warung+(w.alamat?', '+w.alamat:'');
   var titik=koordinatDari(w);
@@ -424,7 +504,8 @@ async function simpanEditAkun(){
 }
 function bersihkanFormOrder(){
  ['dari','ke','catatan','voucher'].forEach(function(i){$id(i).value=''});
- $id('jarak').value='';$id('bayar').value='Tunai';infoBayar();
+ $id('saranDari').innerHTML='';$id('saranKe').innerHTML='';
+ $id('jarak').value='';$id('bayar').value='Tunai';$id('buktiBayar').value='';infoBayar();
  menuCart={};warungPilihId=null;titikDari=null;titikKe=null;ruteToken++;
  if(map){
   if(markerDari){map.removeLayer(markerDari);markerDari=null}
@@ -435,16 +516,29 @@ function bersihkanFormOrder(){
 }
 function keluarAkun(){
  if(!confirm('Apakah Anda yakin ingin keluar?'))return;
- akun=null;riwayat=[];driverList=[];riwayatTerakhir='';
+ akun=null;riwayat=[];driverList=[];riwayatTerakhir='';statusTerakhir={};
  try{localStorage.removeItem('zopress_pelanggan')}catch(e){}
  $id('nama').value='';$id('hp').value='';$id('setuju').checked=false;
  tutupSyarat();$id('boxAlamat').classList.add('sembunyi');
  bersihkanFormOrder();lihatDriver(false);renderAkun();window.scrollTo(0,0);toast('Anda telah keluar','sukses');
 }
+async function unggahBukti(){
+ var file=$id('buktiBayar').files[0];
+ if(!file)return '';
+ var nama=Date.now()+'-'+Math.random().toString(36).slice(2)+'-'+file.name.replace(/[^\w.\-]/g,'_');
+ var r=await sb.storage.from('bukti-bayar').upload(nama,file);
+ if(r.error)throw new Error('Bukti bayar gagal diunggah. Bucket bukti-bayar belum siap di Supabase.');
+ return sb.storage.from('bukti-bayar').getPublicUrl(nama).data.publicUrl;
+}
 async function buatOrder(){
  if(!akun||!akun.hp)return toast('Silakan daftar terlebih dahulu','gagal');
- await muatPengaturan();
+ await muatPengaturan();await muatWarung();
  if(pelangganDiblokir(akun.hp)){tampilBlokir();hitung();return toast('Akun Anda diblokir. Silakan menghubungi Pusat Bantuan.','gagal')}
+ for(var i=0;i<isiCart().length;i++){
+  var c=isiCart()[i],w=warungList.find(function(x){return String(x.id)===String(c.menu.warung_id)});
+  if(!warungBuka(w))return toast('Warung sedang tutup, pesanan tidak dapat dibuat','gagal');
+  if(menuHabis(c.menu))return toast('Menu '+c.menu.nama_menu+' habis','gagal');
+ }
  var dari=$id('dari').value.trim(),ke=$id('ke').value.trim();
  if(!dari)return toast('Silakan masukkan titik jemput','gagal');
  if(!ke)return toast('Silakan masukkan tujuan','gagal');
@@ -452,15 +546,18 @@ async function buatOrder(){
  if(!titikKe)return toast('Tujuan belum ada pada peta. Ketuk Cari Alamat Tujuan atau tentukan titik pada peta.','gagal');
  var h=hitung();if(h.jarak<=0)return toast('Silakan tentukan titik pada peta','gagal');
  var kodeVoucher=st($id('voucher').value);
+ if(kodeVoucher&&voucherTerpakai.indexOf(kodeVoucher)>=0)return toast('Kode voucher sudah pernah digunakan','gagal');
  if(kodeVoucher&&!potonganVoucher(h.ongkir))return toast('Kode voucher tidak valid atau sudah tidak aktif','gagal');
  if(!sb)return toast('Koneksi belum siap, silakan muat ulang halaman','gagal');
  if(!confirm('Buat pesanan '+layananPilih+' sebesar '+rp(h.akhir)+' dengan pembayaran '+$id('bayar').value+'?'))return;
  var btn=$id('btnOrder');btn.disabled=true;btn.textContent='Mengirim pesanan...';
  try{
+  var bukti=await unggahBukti();
   var bagian=[];
   isiCart().forEach(function(c){bagian.push('Menu: '+c.menu.nama_menu+' x'+c.qty+' '+rp((Number(c.menu.harga)||0)*c.qty))});
   if($id('catatan').value.trim())bagian.push($id('catatan').value.trim());
   bagian.push('Pembayaran: '+$id('bayar').value);bagian.push('Jarak: '+h.jarak+' KM');
+  if(bukti)bagian.push('Bukti bayar: '+bukti);
   if(kodeVoucher)bagian.push('Voucher '+kodeVoucher+' -'+rp(h.potongan));
   var kodeVerifikasi=String(Math.floor(1000+Math.random()*9000));
   var payload={nama:akun.nama,hp:akun.hp,layanan:layananPilih,dari:dari,ke:ke,catatan:bagian.join(' • '),harga:h.akhir,status:'MENUNGGU DRIVER',kode_verifikasi:kodeVerifikasi};
@@ -470,6 +567,7 @@ async function buatOrder(){
    r=await sb.from('orders').insert(payload).select().single();
   }
   if(r.error)throw r.error;
+  if(kodeVoucher){voucherTerpakai.push(kodeVoucher);simpan('zopress_voucher_terpakai',voucherTerpakai)}
   if(r.data&&r.data.id){kodeMap[r.data.id]=kodeVerifikasi;simpan('zopress_kode',kodeMap)}
   toast('Pesanan berhasil dibuat, sedang mencari driver','sukses');
   bersihkanFormOrder();
@@ -492,6 +590,15 @@ async function batalkanOrder(id){
  }catch(e){toast(e.message||'Gagal membatalkan pesanan','gagal')}
 }
 function tagStatus(s){s=st(s);var k=s==='SELESAI'?'hijau':s==='MENUNGGU DRIVER'||s==='MENUNGGU'?'kuning':s==='DIBATALKAN'?'merah':'';return '<span class="tag '+k+'">'+esc(s||'-')+'</span>'}
+function tahapOrder(o){
+ var s=st(o.status);
+ if(s==='DIBATALKAN')return '';
+ var tahap=['Pesanan Masuk','Driver Ditemukan','Driver Meluncur','Selesai'],aktif=0;
+ if(s==='SELESAI')aktif=3;
+ else if(s.indexOf('MELUNCUR')>=0||s.indexOf('MENUJU')>=0||s.indexOf('DIANTAR')>=0||s.indexOf('JALAN')>=0)aktif=2;
+ else if(o.driver||o.driver_hp||o.driver_id||s.indexOf('DRIVER')>=0&&s.indexOf('MENUNGGU')<0)aktif=1;
+ return '<div class="tahap">'+tahap.map(function(t,i){return '<span class="'+(i<=aktif?'on':'')+'">'+t+'</span>'}).join('')+'</div>';
+}
 async function muatRiwayat(manual){
  if(!akun||!akun.hp||!sb)return;
  try{
@@ -502,7 +609,12 @@ async function muatRiwayat(manual){
    if(r.error)throw r.error;
   }
   var data=(r.data||[]).slice().sort(function(a,b){return new Date(b.created_at||0)-new Date(a.created_at||0)});
-  data.forEach(function(o){if(o.kode_verifikasi)kodeMap[o.id]=String(o.kode_verifikasi)});
+  data.forEach(function(o){
+   if(o.kode_verifikasi)kodeMap[o.id]=String(o.kode_verifikasi);
+   var lama=statusTerakhir[o.id];
+   if(lama&&lama!==st(o.status))kirimNotif('ZOPRESS '+o.layanan,'Status pesanan: '+st(o.status));
+   statusTerakhir[o.id]=st(o.status);
+  });
   simpan('zopress_kode',kodeMap);
   driverList=[];
   var namaDriver=[...new Set(data.map(function(o){return o.driver}).filter(Boolean))];
@@ -533,7 +645,7 @@ function renderRiwayat(){
   var namaDriver=o.driver||(dr?dr.nama:'');
   if(selesai&&!o.rating)bintang='<div class="bintang">'+[1,2,3,4,5].map(function(n){var on=ratingPilih[o.id]>=n;return '<button class="'+(on?'on':'')+'" onclick="pilihRating(\''+kutip(o.id)+'\','+n+')">'+(on?'★':'☆')+'</button>'}).join('')+'</div><button class="btn g" onclick="kirimRating(\''+kutip(o.id)+'\')">Kirim Penilaian</button>';
   if(selesai&&!o.komplain)bintang+='<button class="btn w" onclick="kirimKomplain(\''+kutip(o.id)+'\')">Sampaikan Keluhan</button>';
-  return '<div class="item"><b>'+ikonLayanan(o.layanan)+' '+esc(o.layanan)+'</b> '+tagStatus(o.status)+'<br><span class="titikJemput"></span> '+esc(o.dari)+'<br>'+ikon('pin')+' '+esc(o.ke)+(o.catatan?'<br>'+ikon('note')+' '+esc(o.catatan):'')+'<br><b>'+rp(o.harga)+'</b>'
+  return '<div class="item"><b>'+ikonLayanan(o.layanan)+' '+esc(o.layanan)+'</b> '+tagStatus(o.status)+tahapOrder(o)+'<br><span class="titikJemput"></span> '+esc(o.dari)+'<br>'+ikon('pin')+' '+esc(o.ke)+(o.catatan?'<br>'+ikon('note')+' '+esc(o.catatan):'')+'<br><b>'+rp(o.harga)+'</b>'
    +(!selesai&&!batal&&kode?'<div class="kode"><small>Kode Verifikasi Penyelesaian Pesanan<br>Sampaikan secara langsung kepada driver setelah pesanan selesai. Dilarang memberikan kode ini melalui WhatsApp atau telepon.</small><b>'+esc(kode)+'</b></div>':'')
    +(namaDriver?'<br>Driver: <b>'+esc(namaDriver)+'</b>'+(dr&&dr.plat?' • Nomor Plat <b>'+esc(dr.plat)+'</b>':'')+(dr&&dr.layanan?' • '+esc(dr.layanan):'')+(dr&&dr.foto?'<img src="'+esc(dr.foto)+'" onerror="this.remove()">':'')
      +(!selesai&&!batal?'<button class="btn" onclick="bukaHal(\'beranda\');setTimeout(function(){lihatDriver(true)},200)">'+ikonLayanan(o.layanan)+'Lihat Driver pada Peta</button>'+(titik?'':'<p class="desc" style="margin-top:8px">Lokasi driver belum terkirim.</p>'):'')
@@ -578,9 +690,10 @@ async function muatPengaturan(){
  if(pengaturan.area_layanan)$id('dari').placeholder='Area layanan: '+pengaturan.area_layanan;
  tampilBlokir();infoBayar();hitung();
 }
-$id('dari').addEventListener('input',hitung);$id('ke').addEventListener('input',hitung);
+$id('dari').addEventListener('input',function(){hitung();saranAlamat('dari')});
+$id('ke').addEventListener('input',function(){hitung();saranAlamat('ke')});
 renderLayanan();renderAkun();hitung();infoBayar();muatPengaturan();muatWarung();muatRiwayat();
-setInterval(function(){if(!document.hidden){muatPengaturan();if(akun)muatRiwayat()}},10000);
+setInterval(function(){if(!document.hidden){muatPengaturan();muatWarung();if(akun)muatRiwayat()}},10000);
 </script>
 </body>
 </html>
