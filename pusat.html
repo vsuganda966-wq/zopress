@@ -145,7 +145,7 @@
     <button class="btn r" onclick="keluar()">Keluar Pusat</button>
   </div>
 
-  <p class="versi">ZOPRESS Pusat 1.2 • Owner / Admin</p>
+  <p class="versi">ZOPRESS Pusat 1.3 • Owner / Admin</p>
 </div>
 <div id="toast"></div>
 
@@ -205,6 +205,25 @@ function titikJemput(o) {
   if (!Number(lat) || !Number(lng)) return null;
   return { lat: Number(lat), lng: Number(lng) };
 }
+function fileKeFoto(input) {
+  return new Promise(function (resolve) {
+    var file = input && input.files && input.files[0];
+    if (!file) return resolve(null);
+    var img = new Image();
+    var url = URL.createObjectURL(file);
+    img.onload = function () {
+      var skala = Math.min(1, 900 / Math.max(img.width, img.height));
+      var c = document.createElement('canvas');
+      c.width = Math.round(img.width * skala);
+      c.height = Math.round(img.height * skala);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL('image/jpeg', 0.72));
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); resolve(null); };
+    img.src = url;
+  });
+}
 
 var toastTimer;
 function toast(pesan, tipe) {
@@ -221,13 +240,11 @@ function masuk() {
   if (pin === PIN_OWNER) peran = 'Owner';
   else if (pin === PIN_ADMIN) peran = 'Admin';
   else return toast('PIN salah', 'gagal');
-
   sessionStorage.setItem('zopress_pusat', '1');
   sessionStorage.setItem('zopress_peran', peran);
   tampil();
   toast('Selamat datang, ' + peran, 'sukses');
 }
-
 function keluar() {
   sessionStorage.removeItem('zopress_pusat');
   sessionStorage.removeItem('zopress_peran');
@@ -235,7 +252,6 @@ function keluar() {
   tampil();
   window.scrollTo(0, 0);
 }
-
 function tampil() {
   var login = sessionStorage.getItem('zopress_pusat') === '1';
   peran = sessionStorage.getItem('zopress_peran') || peran;
@@ -245,7 +261,6 @@ function tampil() {
   document.querySelector('[data-tab="blokir"]').style.display = peran === 'Admin' ? 'none' : '';
   if (login) muatSemua();
 }
-
 function bukaTab(nama) {
   if (peran === 'Admin' && (nama === 'atur' || nama === 'blokir')) {
     return toast('Admin tidak bisa membuka bagian ini', 'gagal');
@@ -264,20 +279,16 @@ async function ambil(tabel) {
   if (r.error) { console.log(tabel, r.error.message); return []; }
   return r.data || [];
 }
-
 async function catat(aksi) {
   try { await sb.from('aktivitas').insert({ aktor: peran || 'Pusat', aksi: aksi }); } catch (e) {}
 }
-
 async function muatSemua() {
   $id('infoMuat').textContent = 'Masuk sebagai ' + peran + ' • Memuat data...';
-
   var h = await Promise.all([
     ambil('drivers'), ambil('sales_zopress'), ambil('warung_zopress'),
     ambil('toko_zopress'), ambil('menu_warung'), ambil('orders'),
     ambil('pengaturan'), ambil('aktivitas')
   ]);
-
   D.driver = h[0]; D.sales = h[1]; D.warung = h[2]; D.toko = h[3];
   D.menu = h[4]; D.order = h[5]; D.aktivitas = h[7]; D.pengaturan = {};
   h[6].forEach(function (x) { D.pengaturan[x.kunci] = x.nilai; });
@@ -298,7 +309,6 @@ async function muatSemua() {
   }).length;
   $id('infoMuat').textContent = 'Masuk sebagai ' + peran
         + ' • Terakhir diperbarui ' + new Date().toLocaleString('id-ID');
-
   render();
 }
 
@@ -309,20 +319,17 @@ function cocok(x) {
   if (f && st(x.status) !== f) return false;
   return !q || JSON.stringify(x).toLowerCase().indexOf(q) >= 0;
 }
-
 function urutMenunggu(list) {
   return list.slice().sort(function (a, b) {
     return (st(a.status) === 'MENUNGGU' ? 0 : 1) - (st(b.status) === 'MENUNGGU' ? 0 : 1);
   });
 }
-
 function tag(s) {
   s = st(s);
   var kelas = ['AKTIF', 'DISETUJUI', 'SELESAI', 'BUKA', 'TERSEDIA'].indexOf(s) >= 0 ? 'hijau'
     : ['DITOLAK', 'DIBLOKIR', 'SUSPEND', 'DIBATALKAN', 'TUTUP', 'HABIS'].indexOf(s) >= 0 ? 'merah' : '';
   return '<span class="tag ' + kelas + '">' + esc(s || '-') + '</span>';
 }
-
 function fotoHtml(label, v) {
   if (!v) return '';
   if (String(v).indexOf('data:image') === 0 || String(v).indexOf('http') === 0) {
@@ -340,13 +347,11 @@ async function ubah(tabel, kunci, nilai, data, pesan) {
   toast(pesan || 'Berhasil', 'sukses');
   muatSemua();
 }
-
 function setujui(tabel, kunci, nilai) {
   var data = { status: 'AKTIF', alasan_ditolak: null, disetujui_pada: new Date().toISOString() };
   if (tabel === 'drivers') { data.aktif = true; data.penalti = 0; }
   ubah(tabel, kunci, nilai, data, 'Disetujui Pusat');
 }
-
 function tolak(tabel, kunci, nilai) {
   var alasan = prompt('Alasan ditolak:');
   if (alasan === null) return;
@@ -354,14 +359,12 @@ function tolak(tabel, kunci, nilai) {
   if (tabel === 'drivers') { data.aktif = false; data.online = false; }
   ubah(tabel, kunci, nilai, data, 'Ditolak Pusat');
 }
-
 function blokirAkun(tabel, kunci, nilai) {
   if (!confirm('Blokir akun ini?')) return;
   var data = { status: 'DIBLOKIR' };
   if (tabel === 'drivers') { data.aktif = false; data.online = false; }
   ubah(tabel, kunci, nilai, data, 'Akun diblokir');
 }
-
 function tombolAkun(tabel, kunci, nilai, hp) {
   return '<div class="duo">'
         + '<button class="btn g" onclick="setujui(\'' + tabel + '\',\'' + kunci + '\',\'' + kutip(nilai) + '\')">Setujui / Aktifkan</button>'
@@ -376,7 +379,6 @@ function batasBayarDriver(hp) {
   var v = D.pengaturan['saldo_dibayar_' + normalHp(hp)];
   return v ? new Date(v) : null;
 }
-
 function saldoDriver(x) {
   var batas = batasBayarDriver(x.hp);
   var total = D.order.filter(function (o) {
@@ -385,7 +387,6 @@ function saldoDriver(x) {
   }).reduce(function (a, o) { return a + Number(o.harga || 0); }, 0);
   return Math.round(total * 0.85);
 }
-
 async function tandaiBayarDriver(hp, nama) {
   if (!confirm('Tandai saldo driver ' + nama + ' sudah dibayar sampai sekarang?')) return;
   var r = await sb.from('pengaturan').upsert(
@@ -397,13 +398,11 @@ async function tandaiBayarDriver(hp, nama) {
   toast('Saldo driver ditandai sudah dibayar', 'sukses');
   muatSemua();
 }
-
 function editPlat(hp, platLama) {
   var plat = prompt('Nomor plat baru:', platLama || '');
   if (!plat || !plat.trim()) return;
   ubah('drivers', 'hp', hp, { plat: plat.trim().toUpperCase() }, 'Plat driver diubah');
 }
-
 function renderDriver() {
   return urutMenunggu(D.driver.filter(cocok)).map(function (x) {
     var batas = batasBayarDriver(x.hp);
@@ -445,14 +444,12 @@ async function resetPinSales(hp) {
   ubah('sales_zopress', 'hp', hp, { pin_hash: hash },
     'PIN sales direset, sampaikan PIN baru ke sales');
 }
-
 function tandaiBayarSales(hp) {
   if (!confirm('Tandai komisi sales ini sudah dibayar sampai sekarang?')) return;
   ubah('sales_zopress', 'hp', hp,
     { terakhir_dibayar: new Date().toISOString() },
     'Komisi sales ditandai sudah dibayar');
 }
-
 function renderSales() {
   return urutMenunggu(D.sales.filter(cocok)).map(function (x) {
     var kiriman = D.driver.concat(D.warung, D.toko)
@@ -482,6 +479,91 @@ function renderSales() {
 }
 
 /* ================= MERCHANT ================= */
+function formDaftarMerchant() {
+  return '<p class="judul" style="font-size:18px;margin-top:16px">Daftarkan Warung / Toko</p>'
+        + '<p class="desc">Didaftarkan Pusat, langsung AKTIF.</p>'
+        + '<label class="lbl">Jenis</label>'
+        + '<select id="dmJenis" onchange="gantiJenisMerchant()">'
+        + '<option value="warung">Warung ZoFood</option>'
+        + '<option value="toko">Toko ZoJastip</option></select>'
+        + '<label class="lbl" id="dmNamaLbl">Nama Warung</label>'
+        + '<input id="dmNama" placeholder="Contoh: Warung Berkah">'
+        + '<label class="lbl">Nama Pemilik</label>'
+        + '<input id="dmPemilik" placeholder="Nama pemilik">'
+        + '<label class="lbl">Nomor WhatsApp</label>'
+        + '<input id="dmWa" placeholder="08xxxxxxxxxx" inputmode="numeric">'
+        + '<label class="lbl">Kategori</label>'
+        + '<input id="dmKategori" placeholder="Contoh: Makanan / Sembako">'
+        + '<label class="lbl">Alamat</label>'
+        + '<textarea id="dmAlamat" rows="2" placeholder="Alamat lengkap"></textarea>'
+        + '<div id="dmJam">'
+        + '<label class="lbl">Jam Buka</label><input id="dmBuka" type="time" value="08:00">'
+        + '<label class="lbl">Jam Tutup</label><input id="dmTutup" type="time" value="22:00"></div>'
+        + '<label class="lbl">Foto Tempat</label>'
+        + '<input id="dmFotoTempat" type="file" accept="image/*">'
+        + '<label class="lbl" id="dmFoto2Lbl">Foto Menu</label>'
+        + '<input id="dmFoto2" type="file" accept="image/*">'
+        + '<button class="btn g" id="dmTombol" onclick="daftarMerchant()">Daftarkan Sekarang</button>';
+}
+function gantiJenisMerchant() {
+  var warung = $id('dmJenis').value === 'warung';
+  $id('dmNamaLbl').textContent = warung ? 'Nama Warung' : 'Nama Toko';
+  $id('dmFoto2Lbl').textContent = warung ? 'Foto Menu' : 'Foto Barang';
+  $id('dmJam').style.display = warung ? '' : 'none';
+}
+async function daftarMerchant() {
+  var jenis = $id('dmJenis').value;
+  var nama = $id('dmNama').value.trim();
+  var pemilik = $id('dmPemilik').value.trim();
+  var noWa = normalHp($id('dmWa').value);
+  var kategori = $id('dmKategori').value.trim();
+  var alamat = $id('dmAlamat').value.trim();
+
+  if (nama.length < 3) return toast('Nama warung/toko belum lengkap', 'gagal');
+  if (pemilik.length < 3) return toast('Nama pemilik belum lengkap', 'gagal');
+  if (!/^08\d{8,11}$/.test(noWa)) return toast('Nomor WhatsApp tidak valid', 'gagal');
+  if (alamat.length < 5) return toast('Alamat belum lengkap', 'gagal');
+
+  var sudahAda = D.warung.concat(D.toko).some(function (x) {
+    return normalHp(x.no_wa) === noWa;
+  });
+  if (sudahAda) return toast('Nomor ini sudah terdaftar jadi warung/toko', 'gagal');
+
+  var tombol = $id('dmTombol');
+  tombol.disabled = true;
+  tombol.textContent = 'Menyimpan...';
+
+  var fotoTempat = await fileKeFoto($id('dmFotoTempat'));
+  var foto2 = await fileKeFoto($id('dmFoto2'));
+
+  var data = {
+    pemilik: pemilik, no_wa: noWa, kategori: kategori, alamat: alamat,
+    foto_tempat: fotoTempat, status: 'AKTIF',
+    disetujui_pada: new Date().toISOString(),
+    sales_nama: 'Pusat', sales_hp: null
+  };
+  var tabel;
+  if (jenis === 'warung') {
+    tabel = 'warung_zopress';
+    data.nama_warung = nama;
+    data.foto_menu = foto2;
+    data.jam_buka = $id('dmBuka').value || '08:00';
+    data.jam_tutup = $id('dmTutup').value || '22:00';
+  } else {
+    tabel = 'toko_zopress';
+    data.nama_toko = nama;
+    data.foto_barang = foto2;
+  }
+
+  var r = await sb.from(tabel).insert(data).select('no_wa');
+  tombol.disabled = false;
+  tombol.textContent = 'Daftarkan Sekarang';
+  if (r.error) return toast(r.error.message, 'gagal');
+
+  await catat('Pusat mendaftarkan ' + jenis + ' ' + nama + ' ' + noWa);
+  toast(nama + ' berhasil didaftarkan dan langsung aktif', 'sukses');
+  muatSemua();
+}
 function aturJamWarung(noWa) {
   var buka = prompt('Jam buka, contoh 08:00');
   if (!buka) return;
@@ -491,7 +573,6 @@ function aturJamWarung(noWa) {
     { jam_buka: buka.trim(), jam_tutup: tutup.trim(), status: 'AKTIF' },
     'Jam warung diatur');
 }
-
 function renderMerchant() {
   var warung = urutMenunggu(D.warung.filter(cocok)).map(function (x) {
     return '<div class="item' + (st(x.status) === 'MENUNGGU' ? ' menunggu' : '') + '">'
@@ -523,7 +604,7 @@ function renderMerchant() {
             + '</div>';
   }).join('');
 
-  return warung + toko;
+  return formDaftarMerchant() + warung + toko;
 }
 
 /* ================= MENU ================= */
@@ -532,7 +613,6 @@ function formMenu() {
     return '<option value="' + esc(w.id) + '">'
             + esc(w.nama_warung) + ' (' + esc(st(w.status)) + ')</option>';
   }).join('');
-
   var daftar = D.menu.filter(cocok).map(function (m) {
     var w = D.warung.find(function (x) { return String(x.id) === String(m.warung_id); });
     var habis = st(m.status) === 'HABIS';
@@ -546,14 +626,12 @@ function formMenu() {
             + '<button class="btn r" onclick="hapusMenu(\'' + kutip(m.id) + '\')">Hapus Menu</button></div>'
             + '</div>';
   }).join('');
-
   return '<label class="lbl">Warung</label><select id="menuWarung">' + pilihan + '</select>'
         + '<label class="lbl">Nama Menu</label><input id="menuNama" placeholder="Contoh: Nasi Ayam Geprek">'
         + '<label class="lbl">Harga</label><input id="menuHarga" type="number" inputmode="numeric" placeholder="15000">'
         + '<button class="btn g" onclick="tambahMenu()">Tambah Menu</button>'
         + (daftar || '<p class="desc" style="margin-top:14px">Belum ada menu.</p>');
 }
-
 async function tambahMenu() {
   var warungId = $id('menuWarung').value;
   var nama = $id('menuNama').value.trim();
@@ -561,7 +639,6 @@ async function tambahMenu() {
   if (!warungId) return toast('Pilih warung dulu', 'gagal');
   if (nama.length < 2) return toast('Nama menu belum lengkap', 'gagal');
   if (!harga || harga <= 0) return toast('Harga menu belum benar', 'gagal');
-
   var r = await sb.from('menu_warung')
     .insert({ warung_id: warungId, nama_menu: nama, harga: harga, status: 'TERSEDIA' })
     .select('id');
@@ -570,11 +647,9 @@ async function tambahMenu() {
   toast('Menu ditambahkan', 'sukses');
   muatSemua();
 }
-
 function ubahMenuStatus(id, status) {
   ubah('menu_warung', 'id', id, { status: status }, 'Status menu jadi ' + status);
 }
-
 async function hapusMenu(id) {
   if (!confirm('Hapus menu ini?')) return;
   var r = await sb.from('menu_warung').delete().eq('id', id).select('id');
@@ -589,7 +664,6 @@ function buktiBayar(o) {
   var m = String(o.catatan || '').match(/Bukti bayar:\s*(https?:\/\/\S+)/);
   return m ? m[1] : '';
 }
-
 function driverOnlineUntuk(o) {
   var titik = titikJemput(o);
   return D.driver
@@ -603,10 +677,7 @@ function driverOnlineUntuk(o) {
         });
     })
     .map(function (d) {
-      return {
-        driver: d,
-        jarak: titik ? jarakKm(d.lat, d.lng, titik.lat, titik.lng) : null
-      };
+      return { driver: d, jarak: titik ? jarakKm(d.lat, d.lng, titik.lat, titik.lng) : null };
     })
     .sort(function (a, b) {
       if (a.jarak == null && b.jarak == null) return 0;
@@ -615,31 +686,26 @@ function driverOnlineUntuk(o) {
       return a.jarak - b.jarak;
     });
 }
-
 async function tugaskanOrder(id) {
   var v = $id('tugas_' + id).value;
   if (!v) return toast('Pilih driver online dulu', 'gagal');
   var p = v.split('|');
   if (!confirm('Tugaskan order ini ke ' + p[0] + '?')) return;
-
   var r = await sb.from('orders')
     .update({ driver: p[0], driver_hp: p[1], status: 'DRIVER DITUGASKAN' })
     .eq('id', id).eq('status', 'MENUNGGU DRIVER').select('id');
   if (r.error) return toast(r.error.message, 'gagal');
   if (!r.data || !r.data.length) return toast('Order sudah diambil driver lain', 'gagal');
-
   await catat('Tugaskan order ' + id + ' ke ' + p[0]);
   toast('Order ditugaskan ke ' + p[0], 'sukses');
   muatSemua();
 }
-
 function ubahOrder(id, status) {
   if (!confirm('Ubah status order jadi ' + status + '?')) return;
   var data = { status: status };
   if (status === 'MENUNGGU DRIVER') { data.driver = null; data.driver_hp = null; }
   ubah('orders', 'id', id, data, 'Status order diubah jadi ' + status);
 }
-
 function renderOrder() {
   return D.order.filter(cocok).map(function (x) {
     var online = driverOnlineUntuk(x);
@@ -650,7 +716,6 @@ function renderOrder() {
                 + (item.jarak != null ? ' • ' + item.jarak.toFixed(1) + ' KM' : '')
                 + ' • ONLINE</option>';
     }).join('');
-
     var bagianTugas = '';
     if (st(x.status) === 'MENUNGGU DRIVER') {
       bagianTugas = pilihan
@@ -660,7 +725,6 @@ function renderOrder() {
         : '<p class="desc" style="margin-top:12px;color:#D32F2F;font-weight:800">'
                     + 'Belum ada driver ' + esc(x.layanan || '') + ' yang online dan bebas.</p>';
     }
-
     return '<div class="item"><b>' + esc(x.layanan) + '</b> ' + tag(x.status)
             + ' <b>' + rp(x.harga) + '</b>'
             + '<br>Pelanggan: ' + esc(x.nama || '') + ' ' + esc(x.hp || '')
@@ -685,28 +749,21 @@ function laporan() {
   var selesai = D.order.filter(function (o) { return st(o.status) === 'SELESAI'; });
   var hariIni = new Date().toDateString();
   var perLayanan = {}, perDriver = {};
-
   selesai.forEach(function (o) {
     perLayanan[o.layanan] = (perLayanan[o.layanan] || 0) + Number(o.harga || 0);
     if (o.driver) perDriver[o.driver] = (perDriver[o.driver] || 0) + 1;
   });
-
   var omzetHari = selesai.filter(function (o) {
     return o.created_at && new Date(o.created_at).toDateString() === hariIni;
   }).reduce(function (a, o) { return a + Number(o.harga || 0); }, 0);
-
   var topDriver = Object.keys(perDriver)
-    .sort(function (a, b) { return perDriver[b] - perDriver[a]; })
-    .slice(0, 10);
-
+    .sort(function (a, b) { return perDriver[b] - perDriver[a]; }).slice(0, 10);
   return '<div class="item"><b>Omzet Hari Ini: ' + rp(omzetHari) + '</b>'
         + '<br>Bagian ZOPRESS 15%: <b>' + rp(Math.round(omzetHari * 0.15)) + '</b></div>'
-
         + '<div class="item"><b>Omzet per Layanan</b>'
         + Object.keys(perLayanan).map(function (k) {
         return '<br>' + esc(k) + ': <b>' + rp(perLayanan[k]) + '</b>';
       }).join('') + '</div>'
-
         + '<div class="item"><b>Driver Paling Aktif</b>'
         + (topDriver.length
         ? topDriver.map(function (n, i) {
@@ -714,7 +771,6 @@ function laporan() {
           }).join('')
         : '<br>Belum ada order selesai')
         + '</div>'
-
         + '<div class="item"><b>Order per Status</b>'
         + ['MENUNGGU DRIVER', 'DRIVER DITUGASKAN', 'MENUJU JEMPUT', 'PERJALANAN', 'SELESAI', 'DIBATALKAN']
         .map(function (s) {
@@ -746,7 +802,6 @@ var KUNCI_ATUR = [
   ['voucher_ultah_persen', 'Persen Voucher Ulang Tahun'],
   ['voucher_ultah_aktif', 'Voucher Ulang Tahun Aktif (ya/tidak)']
 ];
-
 function formPengaturan() {
   return KUNCI_ATUR.map(function (k) {
     return '<label class="lbl">' + k[1] + '</label>'
@@ -762,13 +817,11 @@ function formPengaturan() {
         + '<input id="atur_ketentuan_merchant_versi" value="' + esc(D.pengaturan.ketentuan_merchant_versi || '') + '">'
         + '<button class="btn g" onclick="simpanPengaturan()">Simpan Pengaturan</button>';
 }
-
 async function simpanPengaturan() {
   if (peran === 'Admin') return toast('Admin tidak bisa mengubah Pengaturan', 'gagal');
   var kunci = KUNCI_ATUR.map(function (k) { return k[0]; })
     .concat(['ketentuan_sales', 'ketentuan_sales_versi',
              'ketentuan_merchant', 'ketentuan_merchant_versi']);
-
   for (var i = 0; i < kunci.length; i++) {
     var r = await sb.from('pengaturan').upsert(
       { kunci: kunci[i], nilai: $id('atur_' + kunci[i]).value.trim() },
@@ -788,7 +841,6 @@ function daftarBlokir() {
     return Array.isArray(l) ? l : [];
   } catch (e) { return []; }
 }
-
 function formBlokir() {
   var list = daftarBlokir();
   return '<label class="lbl">Nomor WhatsApp Pelanggan</label>'
@@ -801,7 +853,6 @@ function formBlokir() {
           }).join('')
         : '<p class="desc" style="margin-top:14px">Belum ada pelanggan diblokir.</p>');
 }
-
 async function simpanBlokir(list) {
   if (peran === 'Admin') return toast('Admin tidak bisa mengubah Blokir', 'gagal');
   var r = await sb.from('pengaturan').upsert(
@@ -813,7 +864,6 @@ async function simpanBlokir(list) {
   toast('Daftar blokir tersimpan', 'sukses');
   muatSemua();
 }
-
 function tambahBlokir() {
   var hp = normalHp($id('hpBlokir').value);
   if (!/^08\d{8,11}$/.test(hp)) return toast('Nomor tidak valid', 'gagal');
@@ -821,7 +871,6 @@ function tambahBlokir() {
   if (list.indexOf(hp) < 0) list.push(hp);
   simpanBlokir(list);
 }
-
 function hapusBlokir(hp) {
   simpanBlokir(daftarBlokir().filter(function (x) { return x !== hp; }));
 }
@@ -851,7 +900,6 @@ function render() {
   if (tab === 'blokir') h = peran === 'Admin'
     ? '<p class="desc">Admin tidak bisa membuka Blokir.</p>' : formBlokir();
   if (tab === 'aktivitas') h = renderAktivitas();
-
   $id('isi').innerHTML = h || '<p class="desc" style="margin-top:14px">Belum ada data.</p>';
 }
 
