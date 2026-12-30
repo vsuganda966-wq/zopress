@@ -27,6 +27,9 @@ input:focus,select:focus{border-color:#663BB6}
 input[type=file]{padding:12px;font-size:13px}
 #pinSales{text-align:center;letter-spacing:10px;font-weight:900}
 .pratinjau{width:100%;border-radius:14px;margin-top:8px;display:none}
+.layanan-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.layanan-grid label{display:flex;align-items:center;gap:10px;background:#F3F0FA;border:1.5px solid #DDD3F3;border-radius:14px;padding:14px;font-size:14px;font-weight:800;color:#663BB6;cursor:pointer}
+.layanan-grid input{width:20px;height:20px;accent-color:#663BB6}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border:0;border-radius:14px;background:#663BB6;color:#fff;font-weight:800;font-size:15px;margin-top:12px;cursor:pointer;text-decoration:none;font-family:inherit}
 .btn:disabled{background:#D1D5DB;cursor:not-allowed}
 .g{background:#43A047}.w{background:#F3F0FA;color:#663BB6;border:1.5px solid #DDD3F3}
@@ -133,8 +136,15 @@ input[type=file]{padding:12px;font-size:13px}
 <option value="toko">Toko ZoJastip</option>
 </select>
 <div id="bagianDriver">
-<label class="lbl">Layanan Driver</label>
-<select id="layanan"><option>ZoRide</option><option>ZoCar</option><option>ZoFood</option><option>ZoSend</option><option>ZoJastip</option></select>
+<label class="lbl">Layanan Driver, boleh pilih lebih dari satu</label>
+<div class="layanan-grid">
+<label><input type="checkbox" class="layananDriver" value="ZoRide"> ZoRide</label>
+<label><input type="checkbox" class="layananDriver" value="ZoCar"> ZoCar</label>
+<label><input type="checkbox" class="layananDriver" value="ZoFood"> ZoFood</label>
+<label><input type="checkbox" class="layananDriver" value="ZoSend"> ZoSend</label>
+<label><input type="checkbox" class="layananDriver" value="ZoJastip"> ZoJastip</label>
+</div>
+<p class="desc" style="margin-top:8px">Centang semua yang driver sanggup. ZoCar khusus yang punya mobil.</p>
 </div>
 <label class="lbl" id="labelNama">Nama Driver</label>
 <input id="nama" placeholder="Nama lengkap">
@@ -193,7 +203,7 @@ input[type=file]{padding:12px;font-size:13px}
 <a href="pusat.html"><span><svg class="ic"><use href="#i-crown"/></svg></span>Pusat</a>
 <a class="aktif" href="zopress-sales.html"><span><svg class="ic"><use href="#i-handshake"/></svg></span>Sales</a>
 </div>
-<p class="versi">ZOPRESS Sales 4.2 • Ketentuan Sales dan Merchant dari Pusat • Komisi Akurat • Anti Dobel • GPS Wajib</p>
+<p class="versi">ZOPRESS Sales 4.3 • Driver Banyak Layanan • Komisi Akurat • Anti Dobel • GPS Wajib</p>
 </div>
 <div id="toast"></div>
 
@@ -209,6 +219,8 @@ function st(s){return String(s||'').trim().toUpperCase()}
 function rp(n){return 'Rp'+Number(n||0).toLocaleString('id-ID')}
 function normalHp(hp){hp=String(hp||'').replace(/\D/g,'');if(hp.indexOf('62')===0)hp='0'+hp.slice(2);return hp}
 function hpValid(hp){return /^08\d{8,11}$/.test(hp)}
+function daftarLayanan(s){return String(s||'').split(/[,|]/).map(function(x){return x.trim()}).filter(Boolean)}
+function layananDipilih(){return Array.from(document.querySelectorAll('.layananDriver:checked')).map(function(x){return x.value})}
 function namaSama(a,b){return String(a||'').trim().toLowerCase().replace(/\s+/g,' ')===String(b||'').trim().toLowerCase().replace(/\s+/g,' ')}
 function acakPinLama(pin,hp){var h=0,s=hp+':'+pin+':ZOPRESS-SALES';for(var i=0;i<s.length;i++)h=((h<<5)-h+s.charCodeAt(i))|0;return String(h)}
 async function hashPin(pin,hp){
@@ -356,6 +368,7 @@ async function daftarSales(){
 }
 function bersihkanForm(){
  ['nama','hp','plat','pemilik','kategori','alamat','pinSales'].forEach(function(i){if($id(i))$id(i).value=''});
+ document.querySelectorAll('.layananDriver').forEach(function(x){x.checked=false});
  ['fileKtp','fileSim','fileFoto','fileTempat','fileKedua','fileKtpSales'].forEach(function(i){if($id(i))$id(i).value=''});
  ['prevKtp','prevSim','prevFoto','prevTempat','prevKedua','prevKtpSales'].forEach(function(i){if($id(i))$id(i).style.display='none'});
  if($id('setujuSales'))$id('setujuSales').checked=false;
@@ -460,7 +473,7 @@ async function muatRiwayat(){
   ]);
   riwayatData=[];
   hasil[0].forEach(function(x){
-   riwayatData.push({sumber:'driver',jenis:'Driver '+(x.layanan||''),layanan:x.layanan||'ZoRide',nama:x.nama,hp:x.hp,kode:x.kode||'',status:x.status||'MENUNGGU',alasan:x.alasan_ditolak||'',tanggal:x.created_at,tanggalSetuju:x.disetujui_pada||null});
+   riwayatData.push({sumber:'driver',jenis:'Driver '+daftarLayanan(x.layanan).join(', '),layanan:x.layanan||'ZoRide',nama:x.nama,hp:x.hp,kode:x.kode||'',status:x.status||'MENUNGGU',alasan:x.alasan_ditolak||'',tanggal:x.created_at,tanggalSetuju:x.disetujui_pada||null});
   });
   hasil[1].forEach(function(x){
    riwayatData.push({sumber:'warung',jenis:'Warung ZoFood',nama:x.nama_warung,hp:x.no_wa,kode:'',status:x.status||'MENUNGGU',alasan:x.alasan_ditolak||'',tanggal:x.created_at,tanggalSetuju:x.disetujui_pada||null});
@@ -545,7 +558,10 @@ function perbaiki(i){
  kirimUlangHp=x.hp;kirimUlangSumber=x.sumber;
  $id('jenis').value=x.sumber;
  gantiJenis();
- if(x.sumber==='driver'&&x.layanan)$id('layanan').value=x.layanan;
+ if(x.sumber==='driver'){
+  var punya=daftarLayanan(x.layanan);
+  document.querySelectorAll('.layananDriver').forEach(function(c){c.checked=punya.indexOf(c.value)>=0});
+ }
  $id('nama').value=x.nama||'';
  $id('hp').value=x.hp||'';
  $id('infoKirimUlang').innerHTML='<b style="color:#D32F2F">Perbaiki data yang ditolak:</b> '+esc(x.alasan||'silakan periksa kembali data dan foto')+'. Isi ulang semua kolom dan unggah foto baru, kemudian kirim ulang.';
@@ -597,10 +613,12 @@ async function kirim(){
  var hp=normalHp($id('hp').value);
  var plat=$id('plat').value.trim().toUpperCase();
  var alamat=$id('alamat').value.trim();
+ var layanan=layananDipilih();
  if(nama.length<3)return toast('Nama belum lengkap.','gagal');
  if(!hpValid(hp))return toast('Nomor WhatsApp harus diawali 08 dan 10-13 digit.','gagal');
  if(alamat.length<5)return toast('Alamat / area wajib diisi lengkap.','gagal');
  if(jenis==='driver'){
+  if(!layanan.length)return toast('Pilih minimal 1 layanan driver.','gagal');
   if(plat.length<3)return toast('Nomor plat driver belum diisi.','gagal');
   if(!foto.ktp)return toast('Foto KTP wajib diunggah.','gagal');
   if(!foto.sim)return toast('Foto SIM wajib diunggah.','gagal');
@@ -626,7 +644,7 @@ async function kirim(){
   if(jenis==='driver'){
    kodeDriver=await buatKodeDriver();
    var dataDriver={
-    nama:nama,hp:hp,kode:kodeDriver,layanan:$id('layanan').value,plat:plat,alamat:alamatGps,
+    nama:nama,hp:hp,kode:kodeDriver,layanan:layanan.join(','),plat:plat,alamat:alamatGps,
     foto:foto.foto,foto_ktp:foto.ktp,foto_sim:foto.sim,
     status:'MENUNGGU',aktif:false,penalti:0,online:false,alasan_ditolak:null,disetujui_pada:null,
     sales_nama:sales.nama,sales_hp:sales.hp,lat:gps.lat,lng:gps.lng
@@ -662,7 +680,7 @@ async function kirim(){
   bersihkanForm();
   $id('hasilKirim').innerHTML='<div class="item" style="border-color:#43A047;font-weight:700">Data berhasil terkirim ke Pusat, status MENUNGGU.'
   +'<br>Titik GPS lokasi tercatat.'
-  +(kodeDriver?'<br>Kode Driver: '+esc(kodeDriver)+'<br>Silakan sampaikan kode ini kepada driver, driver dapat masuk setelah Pusat mengaktifkan akun.':'')
+  +(kodeDriver?'<br>Layanan: '+esc(layanan.join(', '))+'<br>Kode Driver: '+esc(kodeDriver)+'<br>Silakan sampaikan kode ini kepada driver, driver dapat masuk setelah Pusat mengaktifkan akun.':'')
   +'</div>';
   muatRiwayat();
   toast('Data berhasil terkirim ke Pusat, menunggu persetujuan.','sukses');
